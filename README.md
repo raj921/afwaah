@@ -69,7 +69,7 @@ Words Saaras still understood, out of what it heard with no crowd. 24 lines in 6
 
 1. **Saaras** (`saaras:v4`) turns the whisper into text, in whichever language it was spoken.
 2. **Prism** (`sarvam-prism`) judges it. Lines about real people, communities or anything that could cause harm are refused, and a person's name is swapped for a job.
-3. For each toy, **Sarvam-105B** (`sarvam-105b`) bends what the toy heard to suit its character, in its own language. Prism judges that too: is it safe, does it make sense, is it still about the same character, and does the voice say what the subtitle says? A toy cannot go back to a word the story already used, and the first toys must stay believable.
+3. For each toy, **Sarvam-105B** (`sarvam-105b`) bends what the toy heard to suit its character, in its own language. Prism judges that too: is it safe, does it make sense, is it still about the same character, and does the voice say what the subtitle says? A toy cannot go back to a word the story already used, and the first toys must stay believable. If no new version passes, or Sarvam-105B is too busy to answer, **Sarvam Translate** (`sarvam-translate:v1`) passes the line on unchanged in the toy's language, so the story still reaches the last toy.
 4. **Bulbul** (`bulbul:v4-flash`) speaks the line.
 5. The recording is mixed with crowd noise, 4 to 8 decibels louder than the voice, and Saaras listens for the next toy. If too little survives, the noise drops. The slips marked "misheard" on screen are Saaras's own, not scripted.
 

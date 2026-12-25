@@ -115,18 +115,26 @@ test('a line that lost most of its words does not get through, however alike it 
   }))
 })
 
-test.each([false, true])('a story reaches the last toy even when every new version is refused (second road: %s)', async (second) => {
+test.each([
+  { second: false, busy: false },
+  { second: true, busy: false },
+  { second: false, busy: true },
+])('a story reaches the last toy when every new version is refused, or the model turns busy after the first toy (%o)', async ({ second, busy }) => {
+  vi.stubGlobal('setTimeout', (done: () => void) => queueMicrotask(done)) // No real waiting between retries.
   const LINES: Record<string, string> = { hi: 'राजा', bn: 'রাজা', ta: 'ராஜா', te: 'రాజు', mr: 'राजा', kn: 'ರಾಜ', od: 'ରାଜା', ml: 'രാജാവ്', gu: 'રાજા', pa: 'ਰਾਜਾ' }
   const wav = Buffer.alloc(44 + 3200)
   wav.write('RIFF', 0, 'latin1'); wav.write('WAVEfmt ', 8, 'latin1'); wav.writeUInt32LE(16, 16)
   wav.writeUInt32LE(16000, 24); wav.write('data', 36, 'latin1'); wav.writeUInt32LE(3200, 40)
   let spoken = ''
+  let translated = 0
   vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
     if (url.endsWith('speech-to-text')) return Response.json({ transcript: spoken })
     const body = JSON.parse(init.body as string)
     if (url.endsWith('text-to-speech')) return (spoken = body.text, Response.json({ audios: [wav.toString('base64')] }))
+    if (url.endsWith('translate')) return (translated++, Response.json({ translated_text: LINES[body.target_language_code.slice(0, 2)] }))
     // Prism calls every line safe, but never the same story.
     if (url.endsWith('systemone')) return Response.json({ answers: Object.fromEntries(Object.keys(body.questions).map((q) => [q, { noul: 0 }])) })
+    if (busy && spoken) return new Response('busy', { status: 429 })
     const line = LINES[road(second).find(({ tongue }) => body.messages[0].content.includes(`${tongue.en} script`))!.code]
     // Real: asked to translate again, the model sometimes writes its English in Hindi letters.
     const en = body.messages[0].content.startsWith('You translate') && spoken ? 'द किंग' : 'The king is flying'
@@ -136,6 +144,7 @@ test.each([false, true])('a story reaches the last toy even when every new versi
   for await (const n of chain('The king is sneezing', new AbortController().signal, second)) news.push(n)
   expect(news.flatMap((n) => ('hop' in n ? n.hop.code : []))).toEqual(road(second).map((t) => t.code))
   expect(news.some((n) => 'stop' in n)).toBe(false)
+  expect(translated).toBe(5) // The first toy has no English to translate from yet.
 })
 
 test('two stories on different roads speak ten languages, each with its own voice', () => {
