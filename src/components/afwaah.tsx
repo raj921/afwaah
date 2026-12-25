@@ -6,11 +6,13 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExtern
 import { survived, through } from '@/lib/broke'
 import type { Hop, Stop, Told } from '@/lib/loop'
 import { PEOPLE } from '@/lib/rumour'
-import { COPY, FLIGHT, HEADLINE, type Lang, LAST, LISTEN, SPEAK, STORY, TONGUES } from '@/lib/story'
+import { COPY, FLIGHT, HEADLINE, type Lang, LAST, LISTEN, SPEAK, spoken, STORY, TONGUES } from '@/lib/story'
+import type { Scores } from '@/lib/scores'
 import { makeVoice } from '@/lib/voice'
 import { LONGEST, record, shrink, spread } from '@/lib/whisper'
 import { cn } from '@/lib/utils'
 import { Button } from './ui/button'
+import { Marks, VoiceTest } from './voice-test'
 
 const World = dynamic(() => import('./world/scene'), {
   ssr: false,
@@ -44,16 +46,14 @@ const swell = (i: number) => ({ fontWeight: 300 + (i / LAST) * 500, fontStretch:
 
 type Turn = Omit<Hop, 'audio'> & { clip: string }
 const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], line, gloss, misheard: null, seconds: 0, moved: 0, clip: `/voices/${code}.mp3` }))
-/** Sarvam calls Odia "od"; browsers and screen readers know it as "or". */
-const spoken = (code: string) => (code === 'od' ? 'or' : code)
 type Mic = Awaited<ReturnType<typeof record>>
 /** Why there is no story: the server's reasons, and the two only the browser knows. */
 type Problem = Stop | 'nomic' | 'nophoto'
-type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended'
+type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended' | 'test'
 
-export function Afwaah() {
+export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scores }) {
   const [lang, setLang] = useState<Lang>('en')
-  const [phase, setPhase] = useState<Phase>('home')
+  const [phase, setPhase] = useState<Phase>(start)
   const [turns, setTurns] = useState(SAMPLE)
   const [step, setStep] = useState(-1)
   /** The last step whose time is up. The next one waits until Sarvam has sent it. */
@@ -122,6 +122,12 @@ export function Afwaah() {
     setStep(to === 'playing' ? 0 : -1)
     setPhase(to)
     return mine.signal
+  }
+  /** The voice test has its own address, so it can be shared. */
+  const turnTo = (to: 'home' | 'test') => {
+    voice.hush()
+    clear(to)
+    history.replaceState(null, '', to === 'test' ? '/test' : '/')
   }
   const listen = async () => {
     const signal = clear('home')
@@ -196,7 +202,8 @@ export function Afwaah() {
     <div lang={lang} className="relative flex min-h-svh flex-col">
       <header className="relative z-10 flex h-20 items-center justify-between px-6 lg:px-12">
         <span className="text-line font-bold">{lang === 'hi' ? 'अफ़वाह' : 'Afwaah'}</span>
-        <div className="flex gap-1 rounded-full bg-background p-1">
+        <div className="flex gap-1 rounded-full bg-background p-1 max-sm:-mr-4 max-sm:gap-0 max-sm:*:px-2">
+          <Button variant="ghost" onClick={() => turnTo(phase === 'test' ? 'home' : 'test')}>{phase === 'test' ? t.story : t.test}</Button>
           <Button variant="ghost" lang={lang === 'en' ? 'hi' : 'en'} onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}>
             {lang === 'en' ? 'हिन्दी' : 'English'}
           </Button>
@@ -213,7 +220,7 @@ export function Afwaah() {
       <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { const [picked] = e.target.files ?? []; e.target.value = ''; if (picked) void show(picked) }} />
 
       <main className="flex flex-1 flex-col lg:justify-center lg:px-12 lg:pb-20">
-        <div ref={world} className={cn('world group relative h-[52svh] shrink-0 cursor-grab transition-opacity duration-150 ease-out active:cursor-grabbing lg:absolute lg:inset-0 lg:h-auto', broke && 'lg:opacity-30')}>
+        <div ref={world} className={cn('world group relative shrink-0 cursor-grab transition-opacity duration-150 ease-out active:cursor-grabbing lg:absolute lg:inset-0 lg:h-auto', phase === 'test' ? 'h-[24svh]' : 'h-[52svh]', (broke || phase === 'test') && 'lg:opacity-30')}>
           {!broken && <div className="absolute inset-x-[8%] top-1/3 h-1/3 animate-pulse rounded-[50%] bg-muted group-has-data-ready:hidden motion-reduce:animate-none lg:right-[4%] lg:left-[40%]" />}
           {broken ? (
             <p className="absolute inset-0 grid place-items-center p-12 text-center text-muted-foreground lg:left-1/2">{t.broken}</p>
@@ -223,7 +230,9 @@ export function Afwaah() {
         </div>
 
         <section className="relative z-10 flex flex-col items-start gap-6 px-6 pb-12 lg:pointer-events-none lg:w-[38%] lg:p-0 lg:*:pointer-events-auto">
-          {playing ? (
+          {phase === 'test' ? (
+            <VoiceTest lang={lang} scores={scores} onWake={voice.wake} onPlay={voice.say} />
+          ) : playing ? (
             <>
               <Telling step={step} turn={turn} lang={lang} heard={heard} told={told} />
               {done && <Button variant="outline" onClick={skip}><SkipForward />{t.skip}</Button>}
@@ -244,6 +253,7 @@ export function Afwaah() {
               <Broke turns={turns} lang={lang} />
               <div className="flex flex-wrap gap-2">
                 <Button onClick={listen}><Mic />{t.another}</Button>
+                <Button variant="outline" onClick={() => turnTo('test')}><AudioLines />{t.test}</Button>
                 <Button variant="outline" onClick={() => setBroke(false)}><ArrowLeft />{t.back}</Button>
               </div>
             </>
@@ -410,7 +420,7 @@ function Broke({ turns, lang }: { turns: Turn[]; lang: Lang }) {
             <li key={r.code} className="flex flex-col gap-1">
               <p className="font-semibold">{r.tongue}</p>
               <p lang={spoken(r.code)} className="text-lead">
-                {r.marks.map((m, n) => <span key={n}>{m.kept ? m.word : <del className="text-rumour">{m.word}</del>} </span>)}
+                <Marks marks={r.marks} />
               </p>
               {r.lost > 0 && <p className="text-muted-foreground">{t.heardAs}: <span lang={spoken(r.code)}>{r.tries[0].text || t.nothing}</span></p>}
               {!through(r.line, last.text) ? <p className="text-muted-foreground">{t.drowned}</p> : r.tries.length > 1 && <p className="text-muted-foreground">{t.eased(last.under)}</p>}

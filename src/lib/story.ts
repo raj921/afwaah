@@ -20,6 +20,9 @@ export const road = (second: boolean): Tongue[] => STORY.map((toy) => (second &&
 /** Every language's name by its code. */
 export const TONGUES = Object.fromEntries([...road(false), ...road(true)].map(({ code, tongue }) => [code, tongue]))
 
+/** Sarvam calls Odia "od"; browsers and screen readers know it as "or". */
+export const spoken = (code: string) => (code === 'od' ? 'or' : code)
+
 export const LAST = STORY.length - 1
 /** What the newsroom screen says in the sample. */
 export const HEADLINE = 'ಸತ್ತಿದ್ದಾರೆ'
@@ -77,6 +80,27 @@ export const COPY = {
     theme: 'Switch between night and morning',
     sound: 'Voices',
     world: 'A toy country of lacquered wooden people. Drag to turn it.',
+    test: 'Voice test',
+    story: 'The story',
+    testTitle: 'Which voice survives the crowd?',
+    testLede: 'For apps that talk to people on a street or at a station. Two Bulbul voices say your line in a loud crowd, and Saaras writes down what is left.',
+    testLine: 'Your auto is waiting at gate number four',
+    testField: 'Your line',
+    testTongue: 'Spoken in',
+    runTest: 'Run the test',
+    testing: 'Two voices are talking over the crowd',
+    winner: (voice: string) => `${voice} got more through.`,
+    tie: 'Both voices got the same amount through.',
+    kept: (n: number, all: number) => `${n} of ${all} words got through`,
+    hear: 'Hear it in the crowd',
+    retest: 'Test another line',
+    fair: 'The crowd is 8 decibels louder than each voice, and the same for all. But v3 has a different speaker, with its own pace, so part of its gap may come from that.',
+    small: 'Four lines per language, not yet checked by native speakers.',
+    table: 'Words that got through in our test of 24 lines',
+    latest: 'Sarvam’s latest TTS model',
+    all: 'All six',
+    test_unclear: 'We could not turn that into a line in this language. Try one short, clear sentence.',
+    test_busy: 'Too many tests right now. Wait a few minutes and try again.',
     broken: 'Your browser could not draw the 3D country. The story still works.',
   },
   hi: {
@@ -127,6 +151,27 @@ export const COPY = {
     theme: 'रात और सुबह के बीच बदलें',
     sound: 'आवाज़ें',
     world: 'लकड़ी के रंगीन खिलौना लोगों का देश। घुमाने के लिए खींचें।',
+    test: 'परख',
+    story: 'कहानी',
+    testTitle: 'भीड़ में कौन सी आवाज़ टिकती है?',
+    testLede: 'उन ऐप के लिए जो सड़क या स्टेशन पर लोगों से बोलते हैं। Bulbul की दो आवाज़ें आपकी बात तेज़ शोर में कहती हैं, और Saaras लिखता है कि क्या बचा।',
+    testLine: 'आपका ऑटो गेट नंबर चार पर खड़ा है',
+    testField: 'आपकी बात',
+    testTongue: 'किस भाषा में',
+    runTest: 'परखिए',
+    testing: 'दो आवाज़ें भीड़ में बोल रही हैं',
+    winner: (voice: string) => `${voice} के ज़्यादा शब्द पहुँचे।`,
+    tie: 'दोनों आवाज़ें बराबर रहीं।',
+    kept: (n: number, all: number) => `${all} में से ${n} शब्द पहुँचे`,
+    hear: 'भीड़ में सुनिए',
+    retest: 'एक और बात परखिए',
+    fair: 'भीड़ हर आवाज़ से 8 डेसिबल तेज़ है, और सबके लिए एक जैसी है। पर v3 में बोलने वाला और उसकी रफ़्तार अलग है, इसलिए कुछ फ़र्क़ उसका भी हो सकता है।',
+    small: 'हर भाषा में चार वाक्य हैं, जिन्हें अभी उस भाषा के लोगों ने नहीं जाँचा है।',
+    table: 'हमारी 24 वाक्यों की परख में कितने शब्द पहुँचे',
+    latest: 'Sarvam का सबसे नया TTS मॉडल',
+    all: 'सभी छह',
+    test_unclear: 'हम इसे इस भाषा में नहीं लिख पाए। एक छोटा और साफ़ वाक्य आज़माइए।',
+    test_busy: 'अभी बहुत सारी परख चल रही हैं। कुछ मिनट बाद फिर कोशिश कीजिए।',
     broken: 'आपका ब्राउज़र 3D देश नहीं दिखा सका। कहानी फिर भी चलेगी।',
   },
 } satisfies Record<Lang, Record<string, string | ((...of: never[]) => string)>>

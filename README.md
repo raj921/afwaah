@@ -16,6 +16,8 @@ In one test, "Our neighbour got a puppy" ended as "Our neighbour is kissing a pu
 
 After a live story, **What broke?** shows which words the crowd swallowed in each language, and what Saaras heard instead.
 
+**[Voice test](https://afwaah.vercel.app/test)** is for anyone choosing a voice for an app that talks to people on a street or at a station. Type a line, pick one of ten languages, and Bulbul v3 and v4 Flash both say it in the same loud crowd. You can play both, and see which words Saaras could still make out. In one test, v3's "Your auto is waiting at gate number 4" was heard as "Your auto booking number 44900", while v4 Flash got every word through.
+
 The first version was built between 22 and 24 December, before the hackathon opened, and committed here on 25 December. Work continues through the build week.
 
 ## Sarvam products
@@ -60,7 +62,7 @@ npm run dev
 To whisper your own line, put `SARVAM_API_KEY` in `.env`. Without it, the sample still works. The key stays on the server.
 
 - `LIVE_RUMOUR=off` turns the live part off.
-- `RUMOURS_PER_DAY` caps how many live stories a server will run in a day (60 if not set).
+- `RUMOURS_PER_DAY` caps how many live stories a server will run in a day, and separately how many voice tests (60 of each if not set).
 
 Checks: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`.
 
@@ -81,7 +83,7 @@ Words Saaras still understood, out of what it heard with no crowd. 24 lines in 6
 | Sarvam's latest TTS model | 97% | 94% | 89% |
 
 - The latest model is no clearer than v4 Flash in noise. Tamil was its hardest language: 58% at the loudest level.
-- v3 spoke with a different speaker, so part of its gap may be the speaker and not the model.
+- v3 spoke with a different speaker, with its own pace, so part of its gap may come from that and not the model.
 - Each language has only four lines, written by the author and not yet checked by native speakers. Every transcript is in `stress/results.json`.
 
 ## The live loop
@@ -94,12 +96,13 @@ Words Saaras still understood, out of what it heard with no crowd. 24 lines in 6
 
 A toy's turn takes about 1 to 3 seconds to make and 7 to play, so the story starts after about 2 seconds, or 4 with a photo, and then stays ahead.
 
-Visitors' recordings, photos and lines are not saved by this site. A photo is made smaller in the browser first, which also removes where and when it was taken. Sarvam's Document AI [keeps uploads for 45 days](https://docs.sarvam.ai/doc-ai/resources/data-retention) by default. Each visitor gets 4 stories in 10 minutes. Counts are kept in each server's memory, so with several servers the limits are looser.
+Visitors' recordings, photos and lines are not saved by this site. A photo is made smaller in the browser first, which also removes where and when it was taken. Sarvam's Document AI [keeps uploads for 45 days](https://docs.sarvam.ai/doc-ai/resources/data-retention) by default. Each visitor gets 4 stories and 4 voice tests in 10 minutes. Counts are kept in each server's memory, so with several servers the limits are looser.
 
 ## How it works
 
 - `src/lib/loop.ts`: the live loop. `src/lib/noise.ts`: the crowd. `src/lib/broke.ts`: which words were lost. `src/lib/limits.ts`: who may run it, and how often.
 - `src/app/api/rumour/route.ts`: checks the request and streams each toy's turn as soon as it is ready.
+- `src/app/api/test/route.ts`: runs one voice test. `src/lib/scores.ts`: turns the saved test results into the table on that page.
 - `src/lib/whisper.ts`: records or shrinks a photo in the browser, and reads that stream.
 - `src/lib/rumour.ts`: who hears the rumour and when. `arrival(person) = min over tellers of (time told + distance / speed)`, within each teller's reach.
 - `src/lib/story.ts`: the toys, their languages and voices, the sample story, and all interface text in English and Hindi.

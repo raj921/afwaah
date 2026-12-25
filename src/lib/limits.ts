@@ -1,3 +1,5 @@
+import type { Stop } from './loop'
+
 const MINUTE = 60_000
 /** A run is about 14 calls to Sarvam-105B (measured over 14 stories), and the account allows 60 a minute. */
 const RULES = { visitor: { runs: 4, per: 10 * MINUTE }, minute: { runs: 4, per: MINUTE }, day: { per: 24 * 60 * MINUTE } }
@@ -16,3 +18,14 @@ export function makeLimits(perDay: number) {
     return true
   }
 }
+
+/** Why a request may not use the live models at all, or null when it may. `largest` is in bytes. */
+export function refused(request: Request, largest: number): [Stop, number] | null {
+  // The switch to turn everything live off without a new release: remove the key, or set LIVE_RUMOUR=off.
+  if (!process.env.SARVAM_API_KEY || process.env.LIVE_RUMOUR === 'off') return ['busy', 503]
+  // Browsers set this header themselves, so another site cannot spend our credit through its visitors.
+  if (request.headers.get('sec-fetch-site') !== 'same-origin') return ['failed', 403]
+  const size = Number(request.headers.get('content-length'))
+  return !size || size > largest ? ['unclear', 413] : null
+}
+export const visitor = (request: Request) => request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local'

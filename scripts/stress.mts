@@ -2,9 +2,9 @@
 // Run: npm run stress -- bulbul:v3 bulbul:v4-flash [--kinds plain,mixed]   Every request costs credits.
 // `latest` is the preview model. Its name is private, so it comes from LATEST_VOICE_MODEL in .env and is never printed or saved.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { survived } from '../src/lib/broke'
 import { hear, speak } from '../src/lib/loop'
-import { crowd } from '../src/lib/noise'
+import { crowd, seeded } from '../src/lib/noise'
+import { type Row, share } from '../src/lib/scores'
 import { STORY } from '../src/lib/story'
 import LINES from './lines.json'
 
@@ -18,19 +18,10 @@ if (args.includes('latest') && !latest) throw new Error('Set LATEST_VOICE_MODEL 
 
 /** Decibels the crowd is louder than the voice. Null is no crowd at all, which shows mistakes that are not the noise's fault. */
 const LEVELS = [null, 0, 4, 8]
-/** The same random numbers for every model, so both voices face the same crowd. */
-const seeded = (seed: number) => () => {
-  seed = (seed + 0x6d2b79f5) | 0
-  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-}
-
 const jobs = args.flatMap((model) => STORY.flatMap(({ code, voice }) =>
   Object.entries(LINES[code as keyof typeof LINES]).filter(([kind]) => !kinds || kinds.includes(kind)).map(([kind, line]) => ({ model, code, kind, line, // The Kannada toy's voice is missing from the latest model, so both v4 models use one they share.
     speaker: model === 'bulbul:v3' ? undefined : code === 'kn' ? 'suchitra_kn_narration' : voice })),
 ))
-type Row = { model: string; code: string; kind: string; line: string; under: number | null; heard: string }
 /** Finished lines are kept between runs, so a rerun only pays for what is missing. Delete the file to start again. */
 const results: Row[] = JSON.parse(await readFile('stress/results.json', 'utf8').catch(() => '[]'))
 const todo = jobs.filter((j) => !results.some((r) => r.model === j.model && r.kind === j.kind && r.line === j.line))
@@ -64,15 +55,10 @@ const work = async () => {
 }
 await Promise.all(Array.from({ length: 6 }, work))
 
-/** Saaras may write "laptop" in Hindi letters or "8:35" in words. That is spelling, not noise, so noisy listens are compared with what it wrote when there was no crowd. */
-const marks = (r: Row) => survived(r.under === null ? r.line : results.find((c) => c.under === null && c.model === r.model && c.line === r.line)!.heard, r.heard)
-const share = (rows: Row[]) => {
-  const all = rows.flatMap(marks)
-  return all.length ? `${Math.round((100 * all.filter((m) => m.kept).length) / all.length)}%` : '-'
-}
-const table = (key: 'code' | 'kind') => Object.fromEntries([...new Set(results.map((r) => r[key]))].flatMap((v) => args.map((model) => [`${v} ${model}`, Object.fromEntries(LEVELS.map((l) => [l === null ? 'no crowd' : `+${l} dB`, share(results.filter((r) => r[key] === v && r.model === model && r.under === l))]))])))
+const cell = (pick: (r: Row) => boolean) => { const kept = share(results, pick); return kept === null ? '-' : `${kept}%` }
+const table = (key: 'code' | 'kind') => Object.fromEntries([...new Set(results.map((r) => r[key]))].flatMap((v) => args.map((model) => [`${v} ${model}`, Object.fromEntries(LEVELS.map((l) => [l === null ? 'no crowd' : `+${l} dB`, cell((r) => r[key] === v && r.model === model && r.under === l)]))])))
 console.log('Words Saaras still made out')
-console.table(Object.fromEntries(args.map((model) => [model, Object.fromEntries(LEVELS.map((l) => [l === null ? 'no crowd' : `+${l} dB`, share(results.filter((r) => r.model === model && r.under === l))]))])))
+console.table(Object.fromEntries(args.map((model) => [model, Object.fromEntries(LEVELS.map((l) => [l === null ? 'no crowd' : `+${l} dB`, cell((r) => r.model === model && r.under === l)]))])))
 console.table(table('code'))
 console.table(table('kind'))
 await mkdir('stress', { recursive: true })

@@ -43,3 +43,11 @@ export function crowd(wav: Buffer, under: number, random = Math.random) {
   for (let i = 0; i < count; i++) out.writeInt16LE(Math.round((wav.readInt16LE(at + i * 2) + noise[i] * gain) * fit), at + i * 2)
   return out
 }
+
+/** The same random numbers for the same seed, so two voices can face the same crowd. */
+export const seeded = (seed: number) => () => {
+  seed = (seed + 0x6d2b79f5) | 0
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+}
