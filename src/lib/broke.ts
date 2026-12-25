@@ -12,8 +12,11 @@ export function alike(a: string, b: string) {
   return x.length + y.length ? (2 * shared) / (x.length + y.length) : 1
 }
 
-/** Enough of the line survived for the next toy to go on with it. */
-export const through = (said: string, heard: string) => words(heard).length > 1 && alike(heard, said) >= 0.55
+/** Enough of the line survived for the next toy to go on with it: it sounds alike, and at least half its words are still there. Sound alone let a line through that had kept 3 words of 9. */
+export const through = (said: string, heard: string) => {
+  const marks = survived(said, heard)
+  return words(heard).length > 1 && alike(heard, said) >= 0.55 && marks.filter((m) => m.kept).length * 2 >= marks.length
+}
 
 /** Saaras may spell a word it heard correctly in another accepted way, so a near match counts as kept. */
 const kept = (a: string, b: string) => a === b || alike(a, b) >= 0.7

@@ -1,6 +1,6 @@
 const MINUTE = 60_000
-/** A run is about 11 calls to Sarvam-105B (measured over 5 stories), and the account allows 60 a minute. */
-const RULES = { visitor: { runs: 4, per: 10 * MINUTE }, minute: { runs: 5, per: MINUTE }, day: { per: 24 * 60 * MINUTE } }
+/** A run is about 14 calls to Sarvam-105B (measured over 14 stories), and the account allows 60 a minute. */
+const RULES = { visitor: { runs: 4, per: 10 * MINUTE }, minute: { runs: 4, per: MINUTE }, day: { per: 24 * 60 * MINUTE } }
 
 /**
  * Says whether one more run may start, and counts it if so.

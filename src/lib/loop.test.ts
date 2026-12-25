@@ -1,9 +1,12 @@
 import * as fc from 'fast-check'
-import { expect, test } from 'vitest'
-import { alike, survived, words } from './broke'
+import { afterEach, expect, test, vi } from 'vitest'
+import { alike, survived, through, words } from './broke'
 import { makeLimits } from './limits'
-import { changed, fresh, same, written } from './loop'
+import { chain, changed, fresh, type News, same, written } from './loop'
 import { crowd, loudness, samples } from './noise'
+import { STORY } from './story'
+
+afterEach(() => { vi.unstubAllGlobals() })
 
 const word = fc.stringMatching(/^[a-zऀ-ह]{1,7}[.,!?]?$/)
 const sentence = fc.array(word, { minLength: 1, maxLength: 9 }).map((w) => w.join(' '))
@@ -61,7 +64,7 @@ test('no visitor and no minute can go over its limit, however the visits arrive'
     }
     expect(ran.length).toBeLessThanOrEqual(30)
     for (const r of ran) {
-      expect(ran.filter((o) => o.at <= r.at && r.at - o.at < 60_000).length).toBeLessThanOrEqual(5)
+      expect(ran.filter((o) => o.at <= r.at && r.at - o.at < 60_000).length).toBeLessThanOrEqual(4)
       expect(ran.filter((o) => o.who === r.who && o.at <= r.at && r.at - o.at < 600_000).length).toBeLessThanOrEqual(4)
     }
   }))
@@ -98,4 +101,38 @@ test('a toy cannot take the story back to a word it already used', () => {
   expect(fresh('My neighbour ate a new fan', 'My neighbour bought a new fan', earlier)).toBe(false)
   expect(fresh('My neighbour ate a new fan', 'My neighbour married a new fan', earlier)).toBe(true)
   fc.assert(fc.property(sentence, sentence, (heard, now) => { expect(fresh(heard, now, [])).toBe(true) }))
+})
+
+test('a line that lost most of its words does not get through, however alike it sounds', () => {
+  // Real, from the live site: 3 words of 9 were left, and the story broke.
+  const [said, heard] = ['தபால்காரர் இன்று காலை நம் ஆசிரியைக்கு ஒரு உயிருள்ள பார்சலை வைத்துவிட்டார்.', 'வாக்கர் என்ற காரை ஆசிரியர் ஒரு உயிருள்ள பாறையாக வைத்துவிட்டார்.']
+  expect(alike(said, heard)).toBeGreaterThan(0.55)
+  expect(through(said, heard)).toBe(false)
+  expect(through(said, said)).toBe(true)
+  fc.assert(fc.property(sentence, sentence, (a, b) => {
+    const marks = survived(a, b)
+    if (through(a, b)) expect(marks.filter((m) => m.kept).length * 2).toBeGreaterThanOrEqual(marks.length)
+  }))
+})
+
+test('a story reaches the last toy even when every new version is refused', async () => {
+  const wav = Buffer.alloc(44 + 3200)
+  wav.write('RIFF', 0, 'latin1'); wav.write('WAVEfmt ', 8, 'latin1'); wav.writeUInt32LE(16, 16)
+  wav.writeUInt32LE(16000, 24); wav.write('data', 36, 'latin1'); wav.writeUInt32LE(3200, 40)
+  let spoken = ''
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+    if (url.endsWith('speech-to-text')) return Response.json({ transcript: spoken })
+    const body = JSON.parse(init.body as string)
+    if (url.endsWith('text-to-speech')) return (spoken = body.text, Response.json({ audios: [wav.toString('base64')] }))
+    // Prism calls every line safe, but never the same story.
+    if (url.endsWith('systemone')) return Response.json({ answers: Object.fromEntries(Object.keys(body.questions).map((q) => [q, { noul: 0 }])) })
+    const { line } = STORY.find(({ tongue }) => body.messages[0].content.includes(`${tongue.en} script`))!
+    // Real: asked to translate again, the model sometimes writes its English in Hindi letters.
+    const en = body.messages[0].content.startsWith('You translate') && spoken ? 'द किंग' : 'The king is flying'
+    return Response.json({ choices: [{ message: { content: JSON.stringify({ heard_en: 'The king is sneezing', heard_hi: 'राजा छींक रहे हैं', en, hi: 'राजा उड़ रहे हैं', line }) } }] })
+  })
+  const news: News[] = []
+  for await (const n of chain('The king is sneezing', new AbortController().signal)) news.push(n)
+  expect(news.filter((n) => 'hop' in n)).toHaveLength(STORY.length)
+  expect(news.some((n) => 'stop' in n)).toBe(false)
 })
