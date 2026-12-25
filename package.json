@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "voices": "npx -y tsx --env-file=.env scripts/voices.mjs",
-    "stress": "npx -y tsx --env-file=.env scripts/stress.mts"
+    "stress": "npx -y tsx --env-file=.env scripts/stress.mts",
+    "dub": "npx -y tsx --env-file=.env scripts/dub.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

@@ -31,8 +31,9 @@ The first version was built between 22 and 24 December, before the hackathon ope
 | Bulbul | Gives each toy its voice |
 | Saaras | Listens for the next toy through the crowd |
 | Sarvam Translate | Passes a line on unchanged when no new version is good enough |
+| Content Studio: Dubbing API | Dubs the demo's narrator into Hindi, in the same voice |
 
-Every call is in `src/lib/loop.ts`.
+The dub is made by `scripts/dub.mts`. Every other call is in `src/lib/loop.ts`.
 
 ## Ten languages
 
@@ -66,6 +67,8 @@ Checks: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`.
 The sample recordings are in `public/voices`. `npm run voices` makes them again.
 
 `npm run stress -- bulbul:v3 bulbul:v4-flash` speaks 24 test lines with each voice model, buries them in the same crowd, and counts the words Saaras can still make out. Add `--kinds plain` for a small run. It uses credits. Add `latest` to include Sarvam's latest TTS model, with its name in `LATEST_VOICE_MODEL` in `.env`. Finished lines are kept in `stress/results.json`, so a rerun only pays for what is missing.
+
+`npm run dub -- narration.wav hi-IN out` dubs a recording or video with Sarvam's Dubbing API and saves the new voice and its subtitles. It costs about ₹40 a minute. For the demo, only the narrator was dubbed: the toys keep their own languages.
 
 ## What the voices survive
 
