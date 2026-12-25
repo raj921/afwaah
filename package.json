@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "voices": "npx -y tsx --env-file=.env scripts/voices.mjs"
+    "voices": "npx -y tsx --env-file=.env scripts/voices.mjs",
+    "stress": "npx -y tsx --env-file=.env scripts/stress.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

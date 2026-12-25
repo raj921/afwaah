@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+/* Devanagari has marks above and below the line, so big Hindi type needs more air. */
+@custom-variant lang-hi (&:lang(hi));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-rumour: var(--rumour);
+  --color-edge: var(--edge);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-latin), var(--font-deva), var(--font-beng), var(--font-taml), var(--font-telu), var(--font-knda), sans-serif;
+  /* Five sizes from one 1.25 ratio: 16, 20, 25, 39, 61 px. */
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-line: 1.5625rem;
+  --text-line--line-height: 1.35;
+  --text-title: 2.4414rem;
+  --text-title--line-height: 1.15;
+  --text-hero: 3.8147rem;
+  --text-hero--line-height: 1.05;
+}
+
+/* Morning */
+:root {
+  --background: #d3e0f0;
+  --foreground: #22234f;
+  --muted: #c1d1e6;
+  --muted-foreground: #454874;
+  --primary: #f3b033;
+  --primary-hover: #e9a11c;
+  --primary-foreground: #22234f;
+  --rumour: #ad1f16;
+  --edge: #6c74a0;
+  --ring: #22234f;
+}
+
+/* Night */
+.dark {
+  --background: #17131f;
+  --foreground: #f8efdc;
+  --muted: #2e2733;
+  --muted-foreground: #d3c6bd;
+  --primary: #f3b033;
+  --primary-hover: #ffc355;
+  --primary-foreground: #22182a;
+  --rumour: #ff8f7d;
+  --edge: #9a8a86;
+  --ring: #f3b033;
+}
+
+@layer base {
+  html { @apply bg-background font-sans; }
+  body { @apply bg-background text-foreground text-body; }
+}
+
+/* On a phone the world melts into the page below it. On a wide screen it is the page, and the text side is dimmed to stay readable. */
+.world {
+  mask-image: linear-gradient(transparent, #000 8%, #000 82%, transparent);
+}
+@media (min-width: 64rem) {
+  .world { mask-image: none; }
+  .world::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to right, color-mix(in srgb, var(--background) 88%, transparent) 12%, color-mix(in srgb, var(--background) 62%, transparent) 34%, transparent 54%);
+  }
+}
