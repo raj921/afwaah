@@ -1,6 +1,6 @@
 # Afwaah
 
-Whisper one harmless line. Six toys pass it on through a noisy crowd, each in a different Indian language, and each changes a word. By the end, a whole toy country believes something else.
+Whisper one harmless line, or show a photo. Six toys pass it on through a noisy crowd, each in a different Indian language, and each changes a word. By the end, a whole toy country believes something else.
 
 ![The toy country at night](docs/night.jpg)
 
@@ -8,15 +8,31 @@ Whisper one harmless line. Six toys pass it on through a noisy crowd, each in a 
 
 ## State
 
-Live: [afwaah.vercel.app](https://afwaah.vercel.app)
+Live: [afwaah.vercel.app](https://afwaah.vercel.app). Demo video: [83 seconds on X](https://x.com/RajKuma39078041/status/2136428337535029293).
 
-You can whisper or type your own line, and the whole chain runs live on Sarvam. There is also a sample story that needs no key: its six lines were written by hand, spoken by Bulbul, and checked with Saaras.
+You can whisper a line, type it, or use a photo of a headline, a sign or anything else, and the whole chain runs live on Sarvam. There is also a sample story that needs no key: its six lines were written by hand, spoken by Bulbul, and checked with Saaras.
 
 In one test, "Our neighbour got a puppy" ended as "Our neighbour is kissing a purple lion".
 
 After a live story, **What broke?** shows which words the crowd swallowed in each language, and what Saaras heard instead.
 
 The first version was built between 22 and 24 December, before the hackathon opened, and committed here on 25 December. Work continues through the build week.
+
+## Sarvam products
+
+| Product | What it does here |
+|---|---|
+| Document AI | Copies the headline off a photo, in the language it is printed in |
+| Token Factory: Gemma 4 | Says what a photo shows when it has no headline, and stands in as the storyteller when Sarvam-105B is busy |
+| Token Factory: EmbeddingGemma 2 | Measures how far each toy moved the meaning, to name the biggest twist |
+| Dictate | Writes down the visitor's whisper, leaving out "umm" and anything they took back |
+| Sarvam-105B | Tells each toy's version of the story |
+| Prism | Judges every line before anyone sees or hears it |
+| Bulbul | Gives each toy its voice |
+| Saaras | Listens for the next toy through the crowd |
+| Sarvam Translate | Passes a line on unchanged when no new version is good enough |
+
+Every call is in `src/lib/loop.ts`.
 
 ## Ten languages
 
@@ -31,7 +47,7 @@ Every story uses six languages, one per toy. Four of the toys speak two, so each
 | Radio jockey | Marathi | Punjabi |
 | News anchor | Kannada | Kannada |
 
-You can whisper your own line in any language Saaras understands. The buttons and text are in English and Hindi.
+You can whisper your own line in any language Dictate understands. The buttons and text are in English and Hindi.
 
 ## Run it
 
@@ -67,21 +83,21 @@ Words Saaras still understood, out of what it heard with no crowd. 24 lines in 6
 
 ## The live loop
 
-1. **Saaras** (`saaras:v4`) turns the whisper into text, in whichever language it was spoken.
+1. **Dictate** turns a whisper into text, in whichever language it was spoken. "Our neighbour, no no, our teacher got a puppy" becomes "Our teacher got a puppy". For a photo, **Document AI** looks for a headline while **Gemma 4** describes the picture. A headline of three words or more is used; otherwise the description is.
 2. **Prism** (`sarvam-prism`) judges it. Lines about real people, communities or anything that could cause harm are refused, and a person's name is swapped for a job.
-3. For each toy, **Sarvam-105B** (`sarvam-105b`) bends what the toy heard to suit its character, in its own language. Prism judges that too: is it safe, does it make sense, is it still about the same character, and does the voice say what the subtitle says? A toy cannot go back to a word the story already used, and the first toys must stay believable. If no new version passes, or Sarvam-105B is too busy to answer, **Sarvam Translate** (`sarvam-translate:v1`) passes the line on unchanged in the toy's language, so the story still reaches the last toy.
-4. **Bulbul** (`bulbul:v4-flash`) speaks the line.
-5. The recording is mixed with crowd noise, 4 to 8 decibels louder than the voice, and Saaras listens for the next toy. If too little survives, the noise drops. The slips marked "misheard" on screen are Saaras's own, not scripted.
+3. For each toy, **Sarvam-105B** (`sarvam-105b`) bends what the toy heard to suit its character, in its own language. Prism judges that too: is it safe, does it make sense, is it still about the same character, and does the voice say what the subtitle says? A toy cannot go back to a word the story already used, and the first toys must stay believable. If Sarvam-105B is too busy to answer, Gemma 4 takes the turn. If no new version passes, or both are busy, **Sarvam Translate** (`sarvam-translate:v1`) passes the line on unchanged in the toy's language, so the story still reaches the last toy.
+4. **Bulbul** (`bulbul:v4-flash`) speaks the line, while **EmbeddingGemma 2** measures how far its meaning moved.
+5. The recording is mixed with crowd noise, 4 to 8 decibels louder than the voice, and **Saaras** (`saaras:v4`) listens for the next toy. If too little survives, the noise drops. The slips marked "misheard" on screen are Saaras's own, not scripted.
 
-A toy's turn takes about 1 to 3 seconds to make and 7 to play, so the story starts after about 2 seconds and then stays ahead.
+A toy's turn takes about 1 to 3 seconds to make and 7 to play, so the story starts after about 2 seconds, or 4 with a photo, and then stays ahead.
 
-Visitors' recordings and lines are not saved by this site. Each visitor gets 4 stories in 10 minutes. Counts are kept in each server's memory, so with several servers the limits are looser.
+Visitors' recordings, photos and lines are not saved by this site. A photo is made smaller in the browser first, which also removes where and when it was taken. Sarvam's Document AI [keeps uploads for 45 days](https://docs.sarvam.ai/doc-ai/resources/data-retention) by default. Each visitor gets 4 stories in 10 minutes. Counts are kept in each server's memory, so with several servers the limits are looser.
 
 ## How it works
 
 - `src/lib/loop.ts`: the live loop. `src/lib/noise.ts`: the crowd. `src/lib/broke.ts`: which words were lost. `src/lib/limits.ts`: who may run it, and how often.
 - `src/app/api/rumour/route.ts`: checks the request and streams each toy's turn as soon as it is ready.
-- `src/lib/whisper.ts`: records in the browser and reads that stream.
+- `src/lib/whisper.ts`: records or shrinks a photo in the browser, and reads that stream.
 - `src/lib/rumour.ts`: who hears the rumour and when. `arrival(person) = min over tellers of (time told + distance / speed)`, within each teller's reach.
 - `src/lib/story.ts`: the toys, their languages and voices, the sample story, and all interface text in English and Hindi.
 - `src/lib/voice.ts`: plays the recordings and measures their loudness, which moves the speaker's mouth and arms.

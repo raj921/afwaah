@@ -1,13 +1,14 @@
 'use client'
-import { ArrowLeft, AudioLines, Keyboard, Mic, Moon, Play, Send, SkipForward, Sun, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, AudioLines, Camera, Keyboard, Mic, Moon, Play, Send, SkipForward, Sun, Volume2, VolumeX } from 'lucide-react'
 import dynamic from 'next/dynamic'
+import Image from 'next/image'
 import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react'
 import { survived, through } from '@/lib/broke'
 import type { Hop, Stop, Told } from '@/lib/loop'
 import { PEOPLE } from '@/lib/rumour'
 import { COPY, FLIGHT, HEADLINE, type Lang, LAST, LISTEN, SPEAK, STORY, TONGUES } from '@/lib/story'
 import { makeVoice } from '@/lib/voice'
-import { LONGEST, record, spread } from '@/lib/whisper'
+import { LONGEST, record, shrink, spread } from '@/lib/whisper'
 import { cn } from '@/lib/utils'
 import { Button } from './ui/button'
 
@@ -42,10 +43,12 @@ function flipTheme() {
 const swell = (i: number) => ({ fontWeight: 300 + (i / LAST) * 500, fontStretch: `${78 + (i / LAST) * 47}%` })
 
 type Turn = Omit<Hop, 'audio'> & { clip: string }
-const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], line, gloss, misheard: null, seconds: 0, clip: `/voices/${code}.mp3` }))
+const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], line, gloss, misheard: null, seconds: 0, moved: 0, clip: `/voices/${code}.mp3` }))
 /** Sarvam calls Odia "od"; browsers and screen readers know it as "or". */
 const spoken = (code: string) => (code === 'od' ? 'or' : code)
 type Mic = Awaited<ReturnType<typeof record>>
+/** Why there is no story: the server's reasons, and the two only the browser knows. */
+type Problem = Stop | 'nomic' | 'nophoto'
 type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended'
 
 export function Afwaah() {
@@ -58,8 +61,11 @@ export function Afwaah() {
   /** Every turn of this story has arrived. */
   const [done, setDone] = useState(true)
   const [told, setTold] = useState<Told | null>(null)
-  const [stop, setStop] = useState<Stop | 'nomic' | null>(null)
+  const [stop, setStop] = useState<Problem | null>(null)
   const [mic, setMic] = useState<Mic | null>(null)
+  /** The visitor's photo, as an address the page can show. */
+  const [photo, setPhoto] = useState<string | null>(null)
+  const file = useRef<HTMLInputElement>(null)
   /** Kept here so a refused line is still in the box to edit. */
   const [line, setLine] = useState('')
   const run = useRef<AbortController | null>(null)
@@ -96,6 +102,7 @@ export function Afwaah() {
   // Leaving the page lets go of the microphone and stops the server's work.
   useEffect(() => () => { void mic?.stop() }, [mic])
   useEffect(() => () => run.current?.abort(), [])
+  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo) }, [photo])
   const fail = useCallback(() => setBroken(true), [])
 
   /** Clears the stage. Whatever was still on its way for the last story is dropped. */
@@ -104,6 +111,7 @@ export function Afwaah() {
     run.current?.abort()
     const mine = (run.current = new AbortController())
     setMic(null)
+    setPhoto(null)
     setTurns(story)
     setDone(story.length > 0)
     setTold(null)
@@ -129,7 +137,7 @@ export function Afwaah() {
       setPhase('text')
     }
   }
-  const tell = async (whisper: Promise<Blob> | string) => {
+  const tell = async (whisper: Promise<Blob> | Blob | string) => {
     const signal = clear('waiting')
     let count = 0
     let end: Stop | null = null
@@ -153,6 +161,20 @@ export function Afwaah() {
     if (!count) setPhase(typeof whisper === 'string' ? 'text' : 'home')
     setDone(true)
   }
+  const show = async (picked: File) => {
+    const before = run.current
+    try {
+      const small = await shrink(picked)
+      // The visitor started something else while the photo was opening.
+      if (run.current !== before) return
+      void tell(small)
+      setPhoto(URL.createObjectURL(small))
+    } catch (error) {
+      console.warn('The photo could not be opened.', error)
+      clear('home')
+      setStop('nophoto')
+    }
+  }
   const skip = () => {
     setStep(turns.length - 1)
     setPhase('ended')
@@ -165,6 +187,8 @@ export function Afwaah() {
   const listening = phase === 'voice' || phase === 'waiting'
   const shown = playing ? step : listening ? 0 : picked
   const live = turns !== SAMPLE
+  /** The toy that moved the story furthest. The sample was not measured, so it has none. */
+  const twist = turns.reduce<Turn | null>((most, turn) => (turn.moved > (most?.moved ?? 0) ? turn : most), null)
   /** The sample was not played through the crowd, so it has nothing to show. */
   const tested = phase === 'ended' && turns.some((turn) => turn.tries.length)
 
@@ -184,6 +208,9 @@ export function Afwaah() {
           </Button>
         </div>
       </header>
+
+      {/* Cleared after each pick, so the same photo can be chosen twice. */}
+      <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { const [picked] = e.target.files ?? []; e.target.value = ''; if (picked) void show(picked) }} />
 
       <main className="flex flex-1 flex-col lg:justify-center lg:px-12 lg:pb-20">
         <div ref={world} className={cn('world group relative h-[52svh] shrink-0 cursor-grab transition-opacity duration-150 ease-out active:cursor-grabbing lg:absolute lg:inset-0 lg:h-auto', broke && 'lg:opacity-30')}>
@@ -207,7 +234,8 @@ export function Afwaah() {
             <Typing lang={lang} stop={stop} line={line} onLine={setLine} onSend={tell} onCancel={() => clear('home')} />
           ) : phase === 'waiting' ? (
             <>
-              <h1 className="text-title font-bold text-balance">{t.leaning}</h1>
+              <h1 className="text-title font-bold text-balance">{photo ? t.looking : t.leaning}</h1>
+              {photo && <Image src={photo} alt={t.yours} width={320} height={240} unoptimized className="h-40 w-auto max-w-full rounded-lg object-contain" />}
               {told ? <Yours told={told} lang={lang} /> : <span className="h-8 w-2/3 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />}
               <Button variant="outline" onClick={() => clear('home')}>{t.cancel}</Button>
             </>
@@ -226,12 +254,14 @@ export function Afwaah() {
                 <>
                   {stop && <p role="status" className="text-lead">{t.quiet}</p>}
                   {told && <Yours told={told} lang={lang} />}
+                  {twist && <p className="text-lead"><span className="text-muted-foreground">{t.twist}:</span> {STORY[turns.indexOf(twist)].who[lang]}</p>}
                   <Chain turns={turns} lang={lang} picked={picked} onPick={pick} />
                 </>
               ) : stop ? <p role="alert" className="max-w-[44ch] text-lead">{t[stop]}</p> : <p className="max-w-[44ch] text-lead text-muted-foreground">{t.lede}</p>}
               <div className="flex flex-wrap gap-2">
                 <Button onClick={listen}><Mic />{phase === 'ended' ? t.another : t.whisper}</Button>
                 {tested && <Button variant="outline" onClick={() => setBroke(true)}><AudioLines />{t.broke}</Button>}
+                <Button variant="outline" onClick={() => file.current?.click()}><Camera />{t.photo}</Button>
                 <Button variant="outline" onClick={() => clear('text')}><Keyboard />{t.type}</Button>
                 <Button variant="ghost" onClick={() => clear('playing', SAMPLE)}><Play />{t.play}</Button>
               </div>
@@ -278,7 +308,7 @@ function Whispering({ mic, lang, onSend, onCancel }: { mic: Mic; lang: Lang; onS
   )
 }
 
-function Typing({ lang, stop, line, onLine, onSend, onCancel }: { lang: Lang; stop: Stop | 'nomic' | null; line: string; onLine: (line: string) => void; onSend: (line: string) => void; onCancel: () => void }) {
+function Typing({ lang, stop, line, onLine, onSend, onCancel }: { lang: Lang; stop: Problem | null; line: string; onLine: (line: string) => void; onSend: (line: string) => void; onCancel: () => void }) {
   const t = COPY[lang]
   return (
     <form className="flex w-full max-w-[34rem] flex-col items-start gap-6" onSubmit={(e) => { e.preventDefault(); onSend(line.trim()) }}>
@@ -296,7 +326,7 @@ function Typing({ lang, stop, line, onLine, onSend, onCancel }: { lang: Lang; st
 function Yours({ told, lang }: { told: Told; lang: Lang }) {
   const t = COPY[lang]
   return (
-    <p className="max-w-[44ch] text-lead"><span className="text-muted-foreground">{told.renamed ? t.renamed : t.said}</span> “{told.told}”</p>
+    <p className="max-w-[44ch] text-lead"><span className="text-muted-foreground">{told.renamed ? t.renamed : t[told.source]}</span> “{told.told}”</p>
   )
 }
 
