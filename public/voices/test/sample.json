@@ -1,0 +1,82 @@
+{
+ "text": "Bus number 47 will come at 8:35 in the morning.",
+ "code": "ta",
+ "goes": [
+  {
+   "model": "bulbul:v3",
+   "said": "47 எண் பேருந்து காலை 08:35 மணிக்கு வரும்.",
+   "clip": "/voices/test/bulbul-v3.wav",
+   "heard": "47 என்று ஒரு காலை 8 மணிக்குள் உங்களை என்னிடம் சந்திக்கவும்."
+  },
+  {
+   "model": "bulbul:v4-flash",
+   "said": "47 எண் பேருந்து காலை 08:35 மணிக்கு வரும்.",
+   "clip": "/voices/test/bulbul-v4-flash.wav",
+   "heard": "47 எம் பேருந்து காலை 8:35 நிமிடம் மணிக்கு வரும்."
+  },
+  {
+   "model": "latest",
+   "said": "47 எண் பேருந்து காலை 08:35 மணிக்கு வரும்.",
+   "clip": "/voices/test/latest.wav",
+   "heard": "47, 8:30, காலை 8:30, 8:30 மணி."
+  }
+ ],
+ "steps": [
+  {
+   "reading": {
+    "speaker": "aravind_ta_suspense",
+    "heard": "47 என்ற பெயரில் நாளை 8 மணி முதல் 5:30 மணி வரை.",
+    "clip": "/voices/test/aravind_ta_suspense.wav",
+    "kept": 0.32142857142857145
+   }
+  },
+  {
+   "reading": {
+    "speaker": "aravind_ta_ads",
+    "heard": "47 என் பேருந்து காலை 08:35 மணிக்கு வரும்.",
+    "clip": "/voices/test/aravind_ta_ads.wav",
+    "kept": 0.8214285714285714
+   }
+  },
+  {
+   "reading": {
+    "speaker": "gokul_ta_narration",
+    "heard": "47 எண் பெரினிங் காலை 8 மணி 35 நிமிடம் மணிக்கு வரும்.",
+    "clip": "/voices/test/gokul_ta_narration.wav",
+    "kept": 0.65
+   }
+  },
+  {
+   "reading": {
+    "speaker": "vijay_ta_narration",
+    "heard": "47 ஏஎம் தேதி காலை 8 மணி 35 நிமிடம் மணிக்கு வரும்.",
+    "clip": "/voices/test/vijay_ta_narration.wav",
+    "kept": 0.35714285714285715
+   }
+  },
+  {
+   "reading": {
+    "speaker": "suchitra_kn_narration",
+    "heard": "47 எண் பேருந்து காலை 08:35 மணி மணிக்கு வரும்.",
+    "clip": "/voices/test/suchitra_kn_narration.wav",
+    "kept": 0.8928571428571429
+   }
+  },
+  {
+   "reading": {
+    "speaker": "ashok_hi_character",
+    "heard": "47 எண் பேருந்து காலை 08:35 மணிக்கு வரும்.",
+    "clip": "/voices/test/ashok_hi_character.wav",
+    "kept": 0.7857142857142857
+   }
+  },
+  {
+   "proof": {
+    "best": "suchitra_kn_narration",
+    "before": 0.525,
+    "after": 0.75,
+    "twice": 0.9523809523809523
+   }
+  }
+ ]
+}

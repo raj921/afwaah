@@ -1,0 +1,50 @@
+import { beforeEach, expect, test, vi } from 'vitest'
+import { receive, send } from '@/lib/stream'
+
+const LINE = { text: 'The auto came', code: 'ta' }
+const post = (body: string, headers: Record<string, string> = {}) =>
+  new Request('http://localhost/api', { method: 'POST', body, headers: { 'sec-fetch-site': 'same-origin', 'content-length': String(body.length), ...headers } })
+
+const asked = vi.fn(async () => new Response('no', { status: 400 }))
+beforeEach(() => {
+  vi.resetModules()
+  vi.stubEnv('SARVAM_API_KEY', 'test')
+  vi.stubEnv('LIVE_RUMOUR', '')
+  vi.stubGlobal('fetch', asked.mockClear())
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+})
+
+test.each([['test', 'ta'], ['audition', 'ta'], ['advise', 'en']])('/api/%s spends nothing on a request it should refuse', async (name, code) => {
+  const { POST } = await import(`./${name}/route.ts`)
+  const good = JSON.stringify({ ...LINE, code })
+  const refusals: [Request, number][] = [
+    [post(good, { 'sec-fetch-site': 'cross-site' }), 403],
+    [post(good, { 'content-length': '999999' }), 413],
+    [post('not json'), 400],
+    [post(JSON.stringify({ ...LINE, code: 'constructor' })), 400],
+    [post(JSON.stringify({ ...LINE, code, text: 'x'.repeat(101) })), 400],
+    [post(JSON.stringify({ ...LINE, code, text: ['The auto came'] })), 400],
+  ]
+  for (const [request, status] of refusals) expect((await POST(request)).status).toBe(status)
+  vi.stubEnv('LIVE_RUMOUR', 'off')
+  expect((await POST(post(good))).status).toBe(503)
+  expect(asked).not.toHaveBeenCalled()
+})
+test.each([['test', 4, 'ta'], ['audition', 3, 'ta'], ['advise', 3, 'en']])('/api/%s runs %i times in a minute, then asks visitors to wait', async (name, runs, code) => {
+  const { POST } = await import(`./${name}/route.ts`)
+  const statuses: number[] = []
+  for (let i = 0; i <= runs; i++) {
+    const r: Response = await POST(post(JSON.stringify({ ...LINE, code })))
+    statuses.push(r.status)
+    await r.text()
+  }
+  expect(statuses).toEqual([...Array<number>(runs).fill(200), 429])
+})
+test('what is streamed arrives whole and in order, in any script', async () => {
+  const items = [{ line: 'ராஜா\nசிரிக்கிறார்' }, { line: 'राजा' }, { n: 3 }]
+  async function* make() { yield* items }
+  vi.stubGlobal('fetch', async () => send(make, new Request('http://localhost')))
+  const got: unknown[] = []
+  for await (const item of receive('/x', '', new AbortController().signal)) got.push(item)
+  expect(got).toEqual(items)
+})

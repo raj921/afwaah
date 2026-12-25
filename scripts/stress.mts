@@ -2,10 +2,11 @@
 // Run: npm run stress -- bulbul:v3 bulbul:v4-flash [--kinds plain,mixed]   Every request costs credits.
 // `latest` is the preview model. Its name is private, so it comes from LATEST_VOICE_MODEL in .env and is never printed or saved.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { hear, speak } from '../src/lib/loop'
+import { hear, speak } from '../src/lib/sarvam'
 import { crowd, seeded } from '../src/lib/noise'
 import { type Row, share } from '../src/lib/scores'
 import { STORY } from '../src/lib/story'
+import { speaker } from '../src/lib/versus'
 import LINES from './lines.json'
 
 const args = process.argv.slice(2)
@@ -18,9 +19,8 @@ if (args.includes('latest') && !latest) throw new Error('Set LATEST_VOICE_MODEL 
 
 /** Decibels the crowd is louder than the voice. Null is no crowd at all, which shows mistakes that are not the noise's fault. */
 const LEVELS = [null, 0, 4, 8]
-const jobs = args.flatMap((model) => STORY.flatMap(({ code, voice }) =>
-  Object.entries(LINES[code as keyof typeof LINES]).filter(([kind]) => !kinds || kinds.includes(kind)).map(([kind, line]) => ({ model, code, kind, line, // The Kannada toy's voice is missing from the latest model, so both v4 models use one they share.
-    speaker: model === 'bulbul:v3' ? undefined : code === 'kn' ? 'suchitra_kn_narration' : voice })),
+const jobs = args.flatMap((model) => STORY.flatMap((toy) =>
+  Object.entries(LINES[toy.code as keyof typeof LINES]).filter(([kind]) => !kinds || kinds.includes(kind)).map(([kind, line]) => ({ model, code: toy.code, kind, line, speaker: speaker(model, toy) })),
 ))
 /** Finished lines are kept between runs, so a rerun only pays for what is missing. Delete the file to start again. */
 const results: Row[] = JSON.parse(await readFile('stress/results.json', 'utf8').catch(() => '[]'))

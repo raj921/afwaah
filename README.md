@@ -16,7 +16,11 @@ In one test, "Our neighbour got a puppy" ended as "Our neighbour is kissing a pu
 
 After a live story, **What broke?** shows which words the crowd swallowed in each language, and what Saaras heard instead.
 
-**[Voice test](https://afwaah.vercel.app/test)** is for anyone choosing a voice for an app that talks to people on a street or at a station. Type a line, pick one of ten languages, and Bulbul v3 and v4 Flash both say it in the same loud crowd. You can play both, and see which words Saaras could still make out. In one test, v3's "Your auto is waiting at gate number 4" was heard as "Your auto booking number 44900", while v4 Flash got every word through.
+**[Voice test](https://afwaah.vercel.app/test)** is for anyone choosing a voice for an app that talks to people on a street or at a station. Type a line, pick one of ten languages, and Bulbul v3, v4 Flash and Sarvam's latest TTS model each say it in the same loud crowd. You can play them all, and see which words Saaras could still make out. In one test, v3's "Your auto is waiting at gate number 4" was heard as "Your auto booking number 44900", while v4 Flash got every word through.
+
+**Find a clearer speaker** then has up to six Bulbul speakers (two for Odia and Malayalam) read your line in the same four crowds. The clearest one is tested again in four new crowds, next to the speaker you started with. If it does worse there, the page tells you to keep the first one. **Play a saved test** shows a real run without a key.
+
+**Let an agent test your app** needs only a sentence about your app. A Sarvam Cowork agent picks the language, writes three lines the app might say, runs our crowd test on each, and explains what got lost. It takes about 15 seconds.
 
 The first version was built between 22 and 24 December, before the hackathon opened, and committed here on 25 December. Work continues through the build week.
 
@@ -33,9 +37,10 @@ The first version was built between 22 and 24 December, before the hackathon ope
 | Bulbul | Gives each toy its voice |
 | Saaras | Listens for the next toy through the crowd |
 | Sarvam Translate | Passes a line on unchanged when no new version is good enough |
+| Cowork: Managed Agents | Plans and runs a voice test for a visitor's app, using our crowd test as its tool |
 | Content Studio: Dubbing API | Dubs the demo's narrator into Hindi, in the same voice |
 
-The dub is made by `scripts/dub.mts`. Every other call is in `src/lib/loop.ts`.
+The dub is made by `scripts/dub.mts`. Every other call is in `src/lib/sarvam.ts`.
 
 ## Ten languages
 
@@ -59,16 +64,19 @@ npm install
 npm run dev
 ```
 
-To whisper your own line, put `SARVAM_API_KEY` in `.env`. Without it, the sample still works. The key stays on the server.
+To whisper your own line, copy `.env.example` to `.env` and fill in `SARVAM_API_KEY`. Without it, the sample story and the saved voice test still work. The key stays on the server.
 
 - `LIVE_RUMOUR=off` turns the live part off.
-- `RUMOURS_PER_DAY` caps how many live stories a server will run in a day, and separately how many voice tests (60 of each if not set).
+- `RUMOURS_PER_DAY` caps how many live stories a server will run in a day, and separately how many voice tests, auditions and agent runs (60 of each if not set).
+- `LATEST_VOICE_MODEL` is the name Sarvam gave you for its latest TTS model. Without it, that voice sits out, and v4 Flash auditions instead.
 
-Checks: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`.
+Checks: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`. GitHub runs all four on every push.
 
 The sample recordings are in `public/voices`. `npm run voices` makes them again.
 
 `npm run stress -- bulbul:v3 bulbul:v4-flash` speaks 24 test lines with each voice model, buries them in the same crowd, and counts the words Saaras can still make out. Add `--kinds plain` for a small run. It uses credits. Add `latest` to include Sarvam's latest TTS model, with its name in `LATEST_VOICE_MODEL` in `.env`. Finished lines are kept in `stress/results.json`, so a rerun only pays for what is missing.
+
+`npm run auditions` runs the page's audition on eight lines and saves `stress/auditions.json`. `npm run sample` records the saved voice test again. Both use credits.
 
 `npm run dub -- narration.wav hi-IN out` dubs a recording or video with Sarvam's Dubbing API and saves the new voice and its subtitles. It costs about ₹40 a minute. For the demo, only the narrator was dubbed: the toys keep their own languages.
 
@@ -86,6 +94,18 @@ Words Saaras still understood, out of what it heard with no crowd. 24 lines in 6
 - v3 spoke with a different speaker, with its own pace, so part of its gap may come from that and not the model.
 - Each language has only four lines, written by the author and not yet checked by native speakers. Every transcript is in `stress/results.json`.
 
+The speaker matters too. On the eight plain and number lines in Tamil, Telugu, Marathi and Kannada, 8 dB louder, with Sarvam's latest TTS model:
+
+| Reading | Words that got through |
+|---|---|
+| The speaker we started with | 75% |
+| The audition's winner | 85% |
+| The winner, saying it twice | 95% |
+
+- These are averages over four crowds that played no part in picking the winner. On two of the eight lines the winner did worse than the first speaker there.
+- "Twice" counts a word if either of two listens caught it.
+- We first had Sarvam-105B rewrite the lines to be clearer. That did not help reliably, so it was dropped.
+
 ## The live loop
 
 1. **Dictate** turns a whisper into text, in whichever language it was spoken. "Our neighbour, no no, our teacher got a puppy" becomes "Our teacher got a puppy". For a photo, **Document AI** looks for a headline while **Gemma 4** describes the picture. A headline of three words or more is used; otherwise the description is.
@@ -96,14 +116,14 @@ Words Saaras still understood, out of what it heard with no crowd. 24 lines in 6
 
 A toy's turn takes about 1 to 3 seconds to make and 7 to play, so the story starts after about 2 seconds, or 4 with a photo, and then stays ahead.
 
-Visitors' recordings, photos and lines are not saved by this site. A photo is made smaller in the browser first, which also removes where and when it was taken. Sarvam's Document AI [keeps uploads for 45 days](https://docs.sarvam.ai/doc-ai/resources/data-retention) by default. Each visitor gets 4 stories and 4 voice tests in 10 minutes. Counts are kept in each server's memory, so with several servers the limits are looser.
+Visitors' recordings, photos and lines are not saved by this site. A photo is made smaller in the browser first, which also removes where and when it was taken. Sarvam's Document AI [keeps uploads for 45 days](https://docs.sarvam.ai/doc-ai/resources/data-retention) by default. Each visitor gets 4 stories, 4 voice tests, 4 auditions and 4 agent runs in 10 minutes. Counts are kept in each server's memory, so with several servers the limits are looser.
 
 ## How it works
 
-- `src/lib/loop.ts`: the live loop. `src/lib/noise.ts`: the crowd. `src/lib/broke.ts`: which words were lost. `src/lib/limits.ts`: who may run it, and how often.
+- `src/lib/loop.ts`: the live loop. `src/lib/sarvam.ts`: every call to Sarvam. `src/lib/judge.ts`: what Prism is asked. `src/lib/script.ts`: the scripts and translation rules. `src/lib/noise.ts`: the crowd. `src/lib/broke.ts`: which words were lost. `src/lib/limits.ts`: who may run it, and how often.
 - `src/app/api/rumour/route.ts`: checks the request and streams each toy's turn as soon as it is ready.
-- `src/app/api/test/route.ts`: runs one voice test. `src/lib/scores.ts`: turns the saved test results into the table on that page.
-- `src/lib/whisper.ts`: records or shrinks a photo in the browser, and reads that stream.
+- `src/lib/versus.ts`: the voice test and the audition, run by `src/app/api/test/route.ts` and `src/app/api/audition/route.ts`. `src/lib/tester.ts`: the Cowork agent, its instructions and its tool, run by `src/app/api/advise/route.ts`. The site makes the agent the first time it is needed. `src/lib/scores.ts`: turns the saved test results into the table on that page.
+- `src/lib/whisper.ts`: records or shrinks a photo in the browser. `src/lib/stream.ts`: sends and reads the live streams.
 - `src/lib/rumour.ts`: who hears the rumour and when. `arrival(person) = min over tellers of (time told + distance / speed)`, within each teller's reach.
 - `src/lib/story.ts`: the toys, their languages and voices, the sample story, and all interface text in English and Hindi.
 - `src/lib/voice.ts`: plays the recordings and measures their loudness, which moves the speaker's mouth and arms.

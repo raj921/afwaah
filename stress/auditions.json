@@ -1,0 +1,82 @@
+[
+ {
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "first": "aravind_ta_suspense",
+  "best": "aravind_ta_ads",
+  "before": 0.8214285714285714,
+  "after": 0.6785714285714286,
+  "twice": 0.9047619047619048
+ },
+ {
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "first": "aravind_ta_suspense",
+  "best": "ashok_hi_character",
+  "before": 0.2857142857142857,
+  "after": 0.7857142857142857,
+  "twice": 0.8571428571428571
+ },
+ {
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "first": "kavitha_te_conversation",
+  "best": "pooja_te_conversation",
+  "before": 0.75,
+  "after": 1,
+  "twice": 1
+ },
+ {
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "first": "kavitha_te_conversation",
+  "best": "pooja_te_conversation",
+  "before": 0.8214285714285714,
+  "after": 1,
+  "twice": 1
+ },
+ {
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "first": "nilesh_mr_conversation",
+  "best": "mrunal_mr_narration",
+  "before": 0.8571428571428571,
+  "after": 0.6785714285714286,
+  "twice": 0.9523809523809523
+ },
+ {
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "first": "nilesh_mr_conversation",
+  "best": "mrunal_mr_narration",
+  "before": 0.6388888888888888,
+  "after": 0.8055555555555556,
+  "twice": 0.9259259259259259
+ },
+ {
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "first": "suchitra_kn_narration",
+  "best": "suchitra_kn_narration",
+  "before": 0.8928571428571429,
+  "after": 0.8928571428571429,
+  "twice": 0.9761904761904762
+ },
+ {
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "first": "suchitra_kn_narration",
+  "best": "ashok_hi_character",
+  "before": 0.9166666666666666,
+  "after": 0.9583333333333334,
+  "twice": 1
+ }
+]

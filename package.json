@@ -1,5 +1,5 @@
 {
-  "name": "sarvam-hackthon",
+  "name": "afwaah",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "voices": "npx -y tsx --env-file=.env scripts/voices.mjs",
     "stress": "npx -y tsx --env-file=.env scripts/stress.mts",
+    "sample": "npx -y tsx --env-file=.env scripts/sample.mts",
+    "auditions": "npx -y tsx --env-file=.env scripts/auditions.mts",
     "dub": "npx -y tsx --env-file=.env scripts/dub.mts"
   },
   "dependencies": {

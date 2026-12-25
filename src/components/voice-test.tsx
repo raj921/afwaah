@@ -1,43 +1,55 @@
-import { Play, RotateCcw, Send } from 'lucide-react'
+import { AudioLines, Bot, Play, RotateCcw, Send } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { survived } from '@/lib/broke'
-import type { Go, Stop, Test } from '@/lib/loop'
-import type { Scores } from '@/lib/scores'
+import type { Stop } from '@/lib/sarvam'
+import { MODELS, NAMES, type Scores } from '@/lib/scores'
 import { COPY, type Lang, spoken, TONGUES } from '@/lib/story'
+import type { Go, Step, Test } from '@/lib/versus'
+import { Advice } from './advice'
+import { Audition } from './audition'
 import { Button } from './ui/button'
 
-const NAMES: Record<string, string> = { 'bulbul:v3': 'Bulbul v3', 'bulbul:v4-flash': 'Bulbul v4 Flash' }
+/** One real test, kept by `npm run sample`, for when the live one is off. */
+const SAVED = '/voices/test/sample.json'
+type Found = { text: string; code: string; goes: Go[]; steps?: Step[] }
 
 /** A line with the words the crowd took crossed out. */
 export function Marks({ marks }: { marks: ReturnType<typeof survived> }) {
   return marks.map((m, n) => <span key={n}>{m.kept ? m.word : <del className="text-rumour">{m.word}</del>} </span>)
 }
 
-/** Anyone can put two Bulbul versions in the same crowd, with their own line, and hear and see what is left. */
+/** Anyone can put the Bulbul versions in the same crowd, with their own line, and hear and see what is left. */
 export function VoiceTest({ lang, scores, onWake, onPlay }: { lang: Lang; scores: Scores; onWake: () => void; onPlay: (clip: string) => void }) {
   const t = COPY[lang]
   const [line, setLine] = useState<string | null>(null)
   const [code, setCode] = useState('hi')
   const [busy, setBusy] = useState(false)
   const [stop, setStop] = useState<Stop | null>(null)
-  const [found, setFound] = useState<{ code: string; goes: Go[] } | null>(null)
+  const [found, setFound] = useState<Found | null>(null)
+  const [auditioning, setAuditioning] = useState(false)
+  const [advising, setAdvising] = useState(false)
   const run = useRef<AbortController | null>(null)
   useEffect(() => () => run.current?.abort(), [])
   // Until the visitor types, the example follows the page's language.
   const text = line ?? t.testLine
+  const name = (model: string) => (model === 'latest' ? t.latest : NAMES[model])
 
-  const ask = async () => {
+  const show = async (load: (signal: AbortSignal) => Promise<Found | { stop: Stop }>) => {
     onWake()
     const mine = (run.current = new AbortController())
     setBusy(true)
     setStop(null)
-    const news: Test = await fetch('/api/test', { method: 'POST', body: JSON.stringify({ text, code }), signal: mine.signal })
-      .then((r) => r.json()).catch(() => ({ stop: 'failed' }))
+    const news = await load(mine.signal).catch((): { stop: Stop } => ({ stop: 'failed' }))
     if (mine.signal.aborted) return
     setBusy(false)
     if ('stop' in news) setStop(news.stop)
-    else setFound({ code, goes: news.goes })
+    else setFound(news)
   }
+  const ask = () => show(async (signal) => {
+    const news: Test = await (await fetch('/api/test', { method: 'POST', body: JSON.stringify({ text, code }), signal })).json()
+    return 'stop' in news ? news : { text, code, goes: news.goes }
+  })
+  const replay = () => show(async (signal) => (await fetch(SAVED, { signal })).json())
 
   if (busy) {
     return (
@@ -48,27 +60,34 @@ export function VoiceTest({ lang, scores, onWake, onPlay }: { lang: Lang; scores
       </>
     )
   }
+  if (advising) return <Advice lang={lang} onWake={onWake} onPlay={onPlay} onBack={() => setAdvising(false)} />
+  if (found && auditioning) return <Audition lang={lang} text={found.text} code={found.code} saved={found.steps} onWake={onWake} onPlay={onPlay} onBack={() => setAuditioning(false)} />
   if (found) {
     const goes = found.goes.map((go) => {
       const marks = survived(go.said, go.heard)
       return { ...go, marks, kept: marks.filter((m) => m.kept).length }
     })
-    const [old, now] = goes.map((g) => g.kept / g.marks.length)
+    const most = Math.max(...goes.map((g) => g.kept / g.marks.length))
+    const winners = goes.filter((g) => g.kept / g.marks.length === most).map((g) => name(g.model))
     return (
       <>
-        <h1 role="status" className="text-title font-bold text-balance lang-hi:leading-tight">{old === now ? t.tie : t.winner(NAMES[goes[now > old ? 1 : 0].model])}</h1>
+        <h1 role="status" className="text-title font-bold text-balance lang-hi:leading-tight">{winners.length === goes.length ? t.tie : t.winner(new Intl.ListFormat(lang).format(winners))}</h1>
+        <p className="text-lead text-muted-foreground">{found.text}</p>
         <ol className="flex w-full max-w-[34rem] flex-col gap-6">
           {goes.map((g) => (
             <li key={g.model} className="flex flex-col items-start gap-2">
-              <p><strong className="font-semibold">{NAMES[g.model]}</strong> <span className="text-muted-foreground">{t.kept(g.kept, g.marks.length)}</span></p>
+              <p><strong className="font-semibold">{name(g.model)}</strong> <span className="text-muted-foreground">{t.kept(g.kept, g.marks.length)}</span></p>
               <p lang={spoken(found.code)} className="text-line"><Marks marks={g.marks} /></p>
               {g.kept < g.marks.length && <p className="text-muted-foreground">{t.heardAs}: <span lang={spoken(found.code)}>{g.heard || t.nothing}</span></p>}
-              <Button variant="outline" aria-label={`${t.hear}: ${NAMES[g.model]}`} onClick={() => { onWake(); onPlay(`data:audio/wav;base64,${g.clip}`) }}><Play />{t.hear}</Button>
+              <Button variant="outline" aria-label={`${t.hear}: ${name(g.model)}`} onClick={() => { onWake(); onPlay(g.clip) }}><Play />{t.hear}</Button>
             </li>
           ))}
         </ol>
         <p className="max-w-[44ch] text-muted-foreground">{t.fair}</p>
-        <Button onClick={() => setFound(null)}><RotateCcw />{t.retest}</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={() => setAuditioning(true)}><AudioLines />{t.audition}</Button>
+          <Button variant="outline" onClick={() => setFound(null)}><RotateCcw />{t.retest}</Button>
+        </div>
       </>
     )
   }
@@ -86,14 +105,18 @@ export function VoiceTest({ lang, scores, onWake, onPlay }: { lang: Lang; scores
               {Object.entries(TONGUES).map(([c, name]) => <option key={c} value={c}>{name[lang]}</option>)}
             </select>
           </label>
-        <Button type="submit"><Send />{t.runTest}</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit"><Send />{t.runTest}</Button>
+          <Button variant="outline" onClick={() => void replay()}><Play />{t.saved}</Button>
+        </div>
       </form>
+      <Button variant="outline" onClick={() => setAdvising(true)}><Bot />{t.appOpen}</Button>
       <table className="w-full max-w-[34rem] text-left tabular-nums">
         <caption className="pb-2 text-left text-muted-foreground">{t.table}</caption>
         <thead>
           <tr className="border-b-2 border-edge align-bottom">
             <td />
-            {[...Object.values(NAMES), t.latest].map((name) => <th key={name} scope="col" className="py-2 pl-4 text-right font-semibold">{name}</th>)}
+            {MODELS.map((model) => <th key={model} scope="col" className="py-2 pl-4 text-right font-semibold">{name(model)}</th>)}
           </tr>
         </thead>
         <tbody>

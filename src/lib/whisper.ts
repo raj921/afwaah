@@ -1,4 +1,5 @@
-import type { News, Stop } from './loop'
+import type { News } from './loop'
+import { receive } from './stream'
 
 /** Seconds the visitor may speak. */
 export const LONGEST = 6
@@ -50,28 +51,10 @@ export async function shrink(photo: File): Promise<Blob> {
 }
 
 /** Sends one line, spoken, typed or photographed, and hands back each toy's turn as it arrives. */
-export async function* spread(whisper: Blob | string, signal: AbortSignal, second: boolean): AsyncGenerator<News> {
-  const lost: News = { stop: 'failed' }
-  try {
-    const form = new FormData()
-    if (typeof whisper === 'string') form.set('text', whisper)
-    else form.set('file', whisper, 'line')
-    if (second) form.set('road', 'second')
-    const r = await fetch('/api/rumour', { method: 'POST', body: form, signal })
-    if (!r.ok || !r.body) {
-      yield { stop: ((await r.json().catch(() => lost)) as { stop: Stop }).stop }
-      return
-    }
-    const reader = r.body.pipeThrough(new TextDecoderStream()).getReader()
-    let rest = ''
-    for (;;) {
-      const { value, done } = await reader.read()
-      if (done) return
-      const lines = (rest + value).split('\n')
-      rest = lines.pop()!
-      for (const line of lines) yield JSON.parse(line)
-    }
-  } catch {
-    if (!signal.aborted) yield lost
-  }
+export function spread(whisper: Blob | string, signal: AbortSignal, second: boolean): AsyncGenerator<News> {
+  const form = new FormData()
+  if (typeof whisper === 'string') form.set('text', whisper)
+  else form.set('file', whisper, 'line')
+  if (second) form.set('road', 'second')
+  return receive<News>('/api/rumour', form, signal)
 }

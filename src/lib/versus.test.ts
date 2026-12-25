@@ -1,9 +1,9 @@
 import * as fc from 'fast-check'
 import { afterEach, expect, test as check, vi } from 'vitest'
 import results from '../../stress/results.json'
-import { versus } from './loop'
 import { samples, seeded } from './noise'
 import { type Row, scores, share } from './scores'
+import { versus } from './versus'
 
 afterEach(() => { vi.unstubAllGlobals() })
 
@@ -52,7 +52,7 @@ check('both voices say the same line, and each is heard with and without the cro
   expect(asked.filter((a) => a.path === 'speech-to-text')).toHaveLength(4)
   // Same voice sound, same seed: any difference between the clips would be an unfair crowd.
   expect(r.goes[0].clip).toBe(r.goes[1].clip)
-  expect(samples(Buffer.from(r.goes[0].clip, 'base64')).count).toBe(1600)
+  expect(samples(Buffer.from(r.goes[0].clip.split(',')[1], 'base64')).count).toBe(1600)
 })
 check('a line already in the right letters is spoken exactly as typed', async () => {
   const asked = fake()

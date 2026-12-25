@@ -2,8 +2,9 @@ import * as fc from 'fast-check'
 import { afterEach, expect, test, vi } from 'vitest'
 import { alike, survived, through, words } from './broke'
 import { makeLimits } from './limits'
-import { chain, changed, fresh, type News, same, written } from './loop'
+import { chain, changed, fresh, type News, same } from './loop'
 import { crowd, loudness, samples } from './noise'
+import { written } from './script'
 import { road } from './story'
 
 afterEach(() => { vi.unstubAllGlobals() })

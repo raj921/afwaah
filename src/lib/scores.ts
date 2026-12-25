@@ -15,6 +15,8 @@ export function share(all: Row[], pick: (r: Row) => boolean) {
 /** How many decibels louder than the voice the crowd is, in the hardest saved test and in the one visitors run. */
 export const HARDEST = 8
 export const MODELS = ['bulbul:v3', 'bulbul:v4-flash', 'latest'] as const
+/** What visitors call each voice. The page translates the last one. */
+export const NAMES: Record<string, string> = { 'bulbul:v3': 'Bulbul v3', 'bulbul:v4-flash': 'Bulbul v4 Flash', latest: "Sarvam's latest TTS model" }
 /** One row for each language, then one for all of them together, where `code` is null. */
 export type Scores = { code: string | null; kept: (number | null)[] }[]
 export const scores = (all: Row[]): Scores =>
