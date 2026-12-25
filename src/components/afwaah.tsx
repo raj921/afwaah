@@ -5,7 +5,7 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExtern
 import { survived, through } from '@/lib/broke'
 import type { Hop, Stop, Told } from '@/lib/loop'
 import { PEOPLE } from '@/lib/rumour'
-import { COPY, FLIGHT, HEADLINE, type Lang, LAST, LISTEN, SPEAK, STORY } from '@/lib/story'
+import { COPY, FLIGHT, HEADLINE, type Lang, LAST, LISTEN, SPEAK, STORY, TONGUES } from '@/lib/story'
 import { makeVoice } from '@/lib/voice'
 import { LONGEST, record, spread } from '@/lib/whisper'
 import { cn } from '@/lib/utils'
@@ -42,7 +42,9 @@ function flipTheme() {
 const swell = (i: number) => ({ fontWeight: 300 + (i / LAST) * 500, fontStretch: `${78 + (i / LAST) * 47}%` })
 
 type Turn = Omit<Hop, 'audio'> & { clip: string }
-const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ tries: [], line, gloss, misheard: null, seconds: 0, clip: `/voices/${code}.mp3` }))
+const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], line, gloss, misheard: null, seconds: 0, clip: `/voices/${code}.mp3` }))
+/** Sarvam calls Odia "od"; browsers and screen readers know it as "or". */
+const spoken = (code: string) => (code === 'od' ? 'or' : code)
 type Mic = Awaited<ReturnType<typeof record>>
 type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended'
 
@@ -61,6 +63,8 @@ export function Afwaah() {
   /** Kept here so a refused line is still in the box to edit. */
   const [line, setLine] = useState('')
   const run = useRef<AbortController | null>(null)
+  /** Each new story takes the other road, so two stories speak all ten languages. */
+  const second = useRef(false)
   const [picked, setPicked] = useState<number | null>(null)
   const [broke, setBroke] = useState(false)
   const [heard, setHeard] = useState(0)
@@ -129,7 +133,7 @@ export function Afwaah() {
     const signal = clear('waiting')
     let count = 0
     let end: Stop | null = null
-    for await (const news of spread(await whisper, signal)) {
+    for await (const news of spread(await whisper, signal, second.current)) {
       if (signal.aborted) return
       if ('told' in news) setTold(news)
       else if ('stop' in news) end = news.stop
@@ -145,6 +149,7 @@ export function Afwaah() {
     if (signal.aborted) return
     // A stream that ends early without saying why was cut off on the way.
     if (count < STORY.length) setStop(end ?? 'failed')
+    if (count) second.current = !second.current
     if (!count) setPhase(typeof whisper === 'string' ? 'text' : 'home')
     setDone(true)
   }
@@ -310,10 +315,10 @@ function Telling({ step, turn, lang, heard, told }: { step: number; turn: Turn; 
   return (
     <>
       <div aria-live="polite" className="flex flex-col gap-4">
-        <p className="text-lead"><strong className="font-bold">{s.who[lang]}</strong> <span className="text-muted-foreground">{s.why[lang]}</span></p>
+        <p className="text-lead"><strong className="font-bold">{s.who[lang]}</strong> <span className="text-muted-foreground">({TONGUES[turn.code][lang]}) {s.why[lang]}</span></p>
         {step === 0 && told && <Yours told={told} lang={lang} />}
         <Misheard turn={turn} lang={lang} />
-        <p lang={s.code} className={cn('text-title leading-tight', turn.line.length < 24 && 'xl:text-hero xl:leading-tight')} style={swell(step)}>{turn.line}</p>
+        <p lang={spoken(turn.code)} className={cn('text-title leading-tight', turn.line.length < 24 && 'xl:text-hero xl:leading-tight')} style={swell(step)}>{turn.line}</p>
         <p className="text-line"><Gloss turn={turn} lang={lang} /></p>
       </div>
       <p className="text-lead text-muted-foreground tabular-nums">
@@ -340,7 +345,7 @@ function Chain({ turns, lang, picked, onPick }: { turns: Turn[]; lang: Lang; pic
               className={cn('grid min-h-12 w-full max-w-[34rem] cursor-pointer grid-cols-1 items-baseline gap-x-4 rounded-lg px-4 py-2 text-left outline-none transition-colors duration-150 ease-out hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring aria-pressed:bg-muted', sample && 'sm:grid-cols-[2fr_3fr]')}
             >
               <span className={sample ? 'text-lead' : undefined}><Gloss turn={turn} lang={lang} /></span>
-              <span className="text-muted-foreground"><strong className="font-semibold text-foreground">{STORY[i].who[lang]}</strong> {STORY[i].why[lang]}</span>
+              <span className="text-muted-foreground"><strong className="font-semibold text-foreground">{STORY[i].who[lang]}</strong> ({TONGUES[turn.code][lang]}) {STORY[i].why[lang]}</span>
               {picked === i && <span className="col-span-full"><Misheard turn={turn} lang={lang} /></span>}
             </button>
           </li>
@@ -355,9 +360,9 @@ function Broke({ turns, lang }: { turns: Turn[]; lang: Lang }) {
   const t = COPY[lang]
   const rows = turns.slice(1).flatMap(({ tries }, i) => {
     if (!tries.length) return []
-    const [{ line }, { tongue, code }] = [turns[i], STORY[i]]
+    const { line, code } = turns[i]
     const marks = survived(line, tries[0].text)
-    return [{ line, tongue: tongue[lang], code, tries, marks, lost: marks.filter((m) => !m.kept).length }]
+    return [{ line, tongue: TONGUES[code][lang], code, tries, marks, lost: marks.filter((m) => !m.kept).length }]
   })
   const lost = rows.reduce((n, r) => n + r.lost, 0)
   const share = (r: (typeof rows)[number]) => r.lost / r.marks.length
@@ -374,10 +379,10 @@ function Broke({ turns, lang }: { turns: Turn[]; lang: Lang }) {
           return (
             <li key={r.code} className="flex flex-col gap-1">
               <p className="font-semibold">{r.tongue}</p>
-              <p lang={r.code} className="text-lead">
+              <p lang={spoken(r.code)} className="text-lead">
                 {r.marks.map((m, n) => <span key={n}>{m.kept ? m.word : <del className="text-rumour">{m.word}</del>} </span>)}
               </p>
-              {r.lost > 0 && <p className="text-muted-foreground">{t.heardAs}: <span lang={r.code}>{r.tries[0].text || t.nothing}</span></p>}
+              {r.lost > 0 && <p className="text-muted-foreground">{t.heardAs}: <span lang={spoken(r.code)}>{r.tries[0].text || t.nothing}</span></p>}
               {!through(r.line, last.text) ? <p className="text-muted-foreground">{t.drowned}</p> : r.tries.length > 1 && <p className="text-muted-foreground">{t.eased(last.under)}</p>}
             </li>
           )

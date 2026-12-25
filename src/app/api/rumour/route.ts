@@ -27,7 +27,7 @@ export async function POST(request: Request) {
 
   // Leaving the page stops the chain, so nothing is spent on a story nobody is watching.
   const left = new AbortController()
-  const news = chain(spoken ? voice : (text as string).trim(), AbortSignal.any([request.signal, left.signal]))
+  const news = chain(spoken ? voice : (text as string).trim(), AbortSignal.any([request.signal, left.signal]), form?.get('road') === 'second')
   const encoder = new TextEncoder()
   const stream = new ReadableStream({
     async pull(controller) {

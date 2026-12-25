@@ -32,12 +32,13 @@ export async function record() {
 }
 
 /** Sends one whisper and hands back each toy's turn as it arrives. */
-export async function* spread(whisper: Blob | string, signal: AbortSignal): AsyncGenerator<News> {
+export async function* spread(whisper: Blob | string, signal: AbortSignal, second: boolean): AsyncGenerator<News> {
   const lost: News = { stop: 'failed' }
   try {
     const form = new FormData()
     if (typeof whisper === 'string') form.set('text', whisper)
     else form.set('voice', whisper, 'whisper')
+    if (second) form.set('road', 'second')
     const r = await fetch('/api/rumour', { method: 'POST', body: form, signal })
     if (!r.ok || !r.body) {
       yield { stop: ((await r.json().catch(() => lost)) as { stop: Stop }).stop }

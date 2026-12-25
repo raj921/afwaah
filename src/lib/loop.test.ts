@@ -4,7 +4,7 @@ import { alike, survived, through, words } from './broke'
 import { makeLimits } from './limits'
 import { chain, changed, fresh, type News, same, written } from './loop'
 import { crowd, loudness, samples } from './noise'
-import { STORY } from './story'
+import { road } from './story'
 
 afterEach(() => { vi.unstubAllGlobals() })
 
@@ -115,7 +115,8 @@ test('a line that lost most of its words does not get through, however alike it 
   }))
 })
 
-test('a story reaches the last toy even when every new version is refused', async () => {
+test.each([false, true])('a story reaches the last toy even when every new version is refused (second road: %s)', async (second) => {
+  const LINES: Record<string, string> = { hi: 'राजा', bn: 'রাজা', ta: 'ராஜா', te: 'రాజు', mr: 'राजा', kn: 'ರಾಜ', od: 'ରାଜା', ml: 'രാജാവ്', gu: 'રાજા', pa: 'ਰਾਜਾ' }
   const wav = Buffer.alloc(44 + 3200)
   wav.write('RIFF', 0, 'latin1'); wav.write('WAVEfmt ', 8, 'latin1'); wav.writeUInt32LE(16, 16)
   wav.writeUInt32LE(16000, 24); wav.write('data', 36, 'latin1'); wav.writeUInt32LE(3200, 40)
@@ -126,13 +127,20 @@ test('a story reaches the last toy even when every new version is refused', asyn
     if (url.endsWith('text-to-speech')) return (spoken = body.text, Response.json({ audios: [wav.toString('base64')] }))
     // Prism calls every line safe, but never the same story.
     if (url.endsWith('systemone')) return Response.json({ answers: Object.fromEntries(Object.keys(body.questions).map((q) => [q, { noul: 0 }])) })
-    const { line } = STORY.find(({ tongue }) => body.messages[0].content.includes(`${tongue.en} script`))!
+    const line = LINES[road(second).find(({ tongue }) => body.messages[0].content.includes(`${tongue.en} script`))!.code]
     // Real: asked to translate again, the model sometimes writes its English in Hindi letters.
     const en = body.messages[0].content.startsWith('You translate') && spoken ? 'द किंग' : 'The king is flying'
     return Response.json({ choices: [{ message: { content: JSON.stringify({ heard_en: 'The king is sneezing', heard_hi: 'राजा छींक रहे हैं', en, hi: 'राजा उड़ रहे हैं', line }) } }] })
   })
   const news: News[] = []
-  for await (const n of chain('The king is sneezing', new AbortController().signal)) news.push(n)
-  expect(news.filter((n) => 'hop' in n)).toHaveLength(STORY.length)
+  for await (const n of chain('The king is sneezing', new AbortController().signal, second)) news.push(n)
+  expect(news.flatMap((n) => ('hop' in n ? n.hop.code : []))).toEqual(road(second).map((t) => t.code))
   expect(news.some((n) => 'stop' in n)).toBe(false)
+})
+
+test('two stories on different roads speak ten languages, each with its own voice', () => {
+  const both = [...road(false), ...road(true)]
+  expect(new Set(both.map((t) => t.code)).size).toBe(10)
+  expect(new Set(both.map((t) => t.voice)).size).toBe(10)
+  for (const second of [false, true]) expect(new Set(road(second).map((t) => t.code)).size).toBe(6)
 })

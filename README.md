@@ -18,6 +18,21 @@ After a live story, **What broke?** shows which words the crowd swallowed in eac
 
 The first version was built between 22 and 24 December, before the hackathon opened, and committed here on 25 December. Work continues through the build week.
 
+## Ten languages
+
+Every story uses six languages, one per toy. Four of the toys speak two, so each new story takes the other road, and two stories cover all ten.
+
+| Toy | First road | Second road |
+|---|---|---|
+| Palace cook | Hindi | Hindi |
+| Chai stall regular | Bengali | Odia |
+| Auto driver | Tamil | Malayalam |
+| Colony auntie | Telugu | Gujarati |
+| Radio jockey | Marathi | Punjabi |
+| News anchor | Kannada | Kannada |
+
+You can whisper your own line in any language Saaras understands. The buttons and text are in English and Hindi.
+
 ## Run it
 
 ```bash
@@ -68,7 +83,7 @@ Visitors' recordings and lines are not saved by this site. Each visitor gets 4 s
 - `src/app/api/rumour/route.ts`: checks the request and streams each toy's turn as soon as it is ready.
 - `src/lib/whisper.ts`: records in the browser and reads that stream.
 - `src/lib/rumour.ts`: who hears the rumour and when. `arrival(person) = min over tellers of (time told + distance / speed)`, within each teller's reach.
-- `src/lib/story.ts`: the sample story and all interface text, in English and Hindi.
+- `src/lib/story.ts`: the toys, their languages and voices, the sample story, and all interface text in English and Hindi.
 - `src/lib/voice.ts`: plays the recordings and measures their loudness, which moves the speaker's mouth and arms.
 - `src/components/world`: the toy country, in plain three.js on its WebGPU renderer, with WebGL2 as the fallback.
   - `lathe.ts`, `places.ts`, `people.ts`: every shape, turned or sawn in code. No model or texture files.

@@ -2,14 +2,23 @@
 export type Lang = 'en' | 'hi'
 export type Line = [before: string, word: string, after: string]
 
-export const STORY: { code: string; tongue: Record<Lang, string>; voice: string; line: string; who: Record<Lang, string>; why: Record<Lang, string>; gloss: Record<Lang, Line> }[] = [
+/** A language a toy speaks, with its Bulbul voice. */
+export type Tongue = { code: string; tongue: Record<Lang, string>; voice: string }
+
+/** `second` is what a toy speaks on the other road. The sample always takes the first road. */
+export const STORY: (Tongue & { second?: Tongue; line: string; who: Record<Lang, string>; why: Record<Lang, string>; gloss: Record<Lang, Line> })[] = [
   { code: 'hi', tongue: { en: 'Hindi', hi: 'हिन्दी' }, voice: 'ashok_hi_character', line: 'राजा छींक रहे हैं।', who: { en: 'Palace cook', hi: 'महल का रसोइया' }, why: { en: 'told a friend, in trust', hi: 'भरोसे में दोस्त को बताया' }, gloss: { en: ['The king is ', 'sneezing', '.'], hi: ['राजा ', 'छींक रहे', ' हैं।'] } },
-  { code: 'bn', tongue: { en: 'Bengali', hi: 'बांग्ला' }, voice: 'arnab_bn_conversation', line: 'রাজা অসুস্থ।', who: { en: 'Chai stall regular', hi: 'चाय की दुकान वाला' }, why: { en: 'wanted attention', hi: 'सबका ध्यान चाहिए था' }, gloss: { en: ['The king is ', 'sick', '.'], hi: ['राजा ', 'बीमार', ' हैं।'] } },
-  { code: 'ta', tongue: { en: 'Tamil', hi: 'तमिल' }, voice: 'aravind_ta_suspense', line: 'ராஜா கவலைக்கிடம்.', who: { en: 'Auto driver', hi: 'ऑटो वाला' }, why: { en: 'was afraid', hi: 'डर गया था' }, gloss: { en: ['The king is ', 'critical', '.'], hi: ['राजा ', 'नाज़ुक', ' हैं।'] } },
-  { code: 'te', tongue: { en: 'Telugu', hi: 'तेलुगु' }, voice: 'kavitha_te_conversation', line: 'రాజు చనిపోతున్నారు.', who: { en: 'Colony auntie', hi: 'कॉलोनी की आंटी' }, why: { en: 'meant well', hi: 'भला चाहती थीं' }, gloss: { en: ['The king is ', 'dying', '.'], hi: ['राजा ', 'मर रहे', ' हैं।'] } },
-  { code: 'mr', tongue: { en: 'Marathi', hi: 'मराठी' }, voice: 'nilesh_mr_conversation', line: 'राजा गेले!', who: { en: 'Radio jockey', hi: 'रेडियो जॉकी' }, why: { en: 'was having fun', hi: 'मज़े ले रहा था' }, gloss: { en: ['The king is ', 'gone', '!'], hi: ['राजा ', 'चले गए', '!'] } },
+  { code: 'bn', tongue: { en: 'Bengali', hi: 'बांग्ला' }, voice: 'arnab_bn_conversation', second: { code: 'od', tongue: { en: 'Odia', hi: 'ओड़िया' }, voice: 'niranjan_or_companion' }, line: 'রাজা অসুস্থ।', who: { en: 'Chai stall regular', hi: 'चाय की दुकान वाला' }, why: { en: 'wanted attention', hi: 'सबका ध्यान चाहिए था' }, gloss: { en: ['The king is ', 'sick', '.'], hi: ['राजा ', 'बीमार', ' हैं।'] } },
+  { code: 'ta', tongue: { en: 'Tamil', hi: 'तमिल' }, voice: 'aravind_ta_suspense', second: { code: 'ml', tongue: { en: 'Malayalam', hi: 'मलयालम' }, voice: 'midhun_ml_companion' }, line: 'ராஜா கவலைக்கிடம்.', who: { en: 'Auto driver', hi: 'ऑटो वाला' }, why: { en: 'was afraid', hi: 'डर गया था' }, gloss: { en: ['The king is ', 'critical', '.'], hi: ['राजा ', 'नाज़ुक', ' हैं।'] } },
+  { code: 'te', tongue: { en: 'Telugu', hi: 'तेलुगु' }, voice: 'kavitha_te_conversation', second: { code: 'gu', tongue: { en: 'Gujarati', hi: 'गुजराती' }, voice: 'pooja_gu_conversational' }, line: 'రాజు చనిపోతున్నారు.', who: { en: 'Colony auntie', hi: 'कॉलोनी की आंटी' }, why: { en: 'meant well', hi: 'भला चाहती थीं' }, gloss: { en: ['The king is ', 'dying', '.'], hi: ['राजा ', 'मर रहे', ' हैं।'] } },
+  { code: 'mr', tongue: { en: 'Marathi', hi: 'मराठी' }, voice: 'nilesh_mr_conversation', second: { code: 'pa', tongue: { en: 'Punjabi', hi: 'पंजाबी' }, voice: 'anand_pa_conversation' }, line: 'राजा गेले!', who: { en: 'Radio jockey', hi: 'रेडियो जॉकी' }, why: { en: 'was having fun', hi: 'मज़े ले रहा था' }, gloss: { en: ['The king is ', 'gone', '!'], hi: ['राजा ', 'चले गए', '!'] } },
   { code: 'kn', tongue: { en: 'Kannada', hi: 'कन्नड़' }, voice: 'prajwal_kn_narration', line: 'ರಾಜರು ಸತ್ತಿದ್ದಾರೆ!', who: { en: 'News anchor', hi: 'न्यूज़ एंकर' }, why: { en: 'needed ratings', hi: 'रेटिंग चाहिए थी' }, gloss: { en: ['The king is ', 'dead', '!'], hi: ['राजा ', 'मर गए', '!'] } },
 ]
+
+/** The six languages of one story. Two stories on different roads use all ten. */
+export const road = (second: boolean): Tongue[] => STORY.map((toy) => (second && toy.second) || toy)
+/** Every language's name by its code. */
+export const TONGUES = Object.fromEntries([...road(false), ...road(true)].map(({ code, tongue }) => [code, tongue]))
 
 export const LAST = STORY.length - 1
 /** What the newsroom screen says in the sample. */
@@ -22,7 +31,7 @@ export const SPEAK = 4.2
 export const COPY = {
   en: {
     title: 'Nobody lied. Everyone changed one word.',
-    lede: 'Whisper one harmless line. Six toys pass it on through a noisy crowd, in six languages, and a country believes it.',
+    lede: 'Whisper one harmless line. Six toys pass it on through a noisy crowd, each in another language, and a country believes it.',
     whisper: 'Whisper your own line',
     another: 'Whisper another line',
     play: 'Watch a sample',
@@ -65,7 +74,7 @@ export const COPY = {
   },
   hi: {
     title: 'किसी ने झूठ नहीं बोला। सबने बस एक शब्द बदला।',
-    lede: 'एक मामूली बात फुसफुसाइए। छह खिलौने उसे शोर भरी भीड़ में, छह भाषाओं में आगे बढ़ाते हैं, और पूरा देश यक़ीन कर लेता है।',
+    lede: 'एक मामूली बात फुसफुसाइए। छह खिलौने उसे शोर भरी भीड़ में, अलग-अलग भाषाओं में आगे बढ़ाते हैं, और पूरा देश यक़ीन कर लेता है।',
     whisper: 'अपनी बात फुसफुसाइए',
     another: 'एक और बात फुसफुसाइए',
     play: 'नमूना देखिए',
