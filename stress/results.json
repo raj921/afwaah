@@ -1,0 +1,2306 @@
+[
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": null,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 0,
+  "heard": "मेरे पड़ोसी ने कोई नया पंखा खरीदा।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 4,
+  "heard": "मेरे पड़ोसी ने कोई नया पंखा खरीद लिया।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 8,
+  "heard": "मेरे पड़ोसी ने तो नया पंखा खरीदा।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": null,
+  "heard": "अरे वाह! हमारी टीम जीत गई।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 0,
+  "heard": "अरे वाह! हमारी टीम जीत गई।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 4,
+  "heard": "अरे वाह, हमारी टीम जीत गई।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 8,
+  "heard": "अरे वाह! हमारी टीम जीत गई।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": null,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 0,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 4,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 8,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": null,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 0,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 4,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 8,
+  "heard": "24 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": null,
+  "heard": "बस नंबर 47 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 0,
+  "heard": "बस नंबर 47 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 4,
+  "heard": "बस नंबर 47 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 8,
+  "heard": "बस नंबर 45 सुबह 8:15 बजे पर आई।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": null,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 0,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছেন।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 4,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনবে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 8,
+  "heard": "আমার প্রতিবেশী পাল নদীর পাশে থাকে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": null,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 0,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 4,
+  "heard": "আমার ল্যাপটপ আপডেটের পর খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 8,
+  "heard": "আমার ল্যাপটপ আপডেটের কাজ খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": null,
+  "heard": "আরে বাহ! আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 0,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 4,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 8,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": null,
+  "heard": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 0,
+  "heard": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 4,
+  "heard": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய உசிலை வாங்கினார்."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 8,
+  "heard": "என் சப்பத்து வீட்டுக்காரன் இன்று புதிய பைக் வாங்கினான்."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": null,
+  "heard": "என் லேப்டாப் அப்டேட் பிறகு ரொம்ப ஸ்லோ ஆகிவிட்டது."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 0,
+  "heard": "என் லேப்டாப் அப்டேட் பிடிக்குது, ஸ்லோ ஆகிவிட்டது."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 4,
+  "heard": "உங்க லேப்டாப் அப்டேட் போறது ரொம்ப ஸ்லோ ஆகிடுச்சு."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 8,
+  "heard": "நீங்க ஆப் அப்டேட் பண்ணிட்டீங்கன்னா சொல்லுங்க."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": null,
+  "heard": "47 எண் பேருந்து காலை 08:35 மணிக்கு வரும்."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 0,
+  "heard": "47 எண் பேருந்து காலை 8 மணி 35 நிமிடம் மணிக்கு வரும்."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 4,
+  "heard": "47 எண் பேருந்து காலை 8 மணி 35 நிமிடம் மணிக்கு வரும்."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 8,
+  "heard": "47 எண் பேருந்து காலை 8:35 நிமிடம் புறப்படும்."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": null,
+  "heard": "அடடா, நம்ம அணி ஜெயித்து விட்டது."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 0,
+  "heard": "அடடா, நம்ம அணி ஜெயித்துவிட்டது."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 4,
+  "heard": "அடடா, நம்ம அணி ஜெயிக்கிவிட்டது."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 8,
+  "heard": "அடடா, நம்ம அறிவு நழுவிவிட்டது."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": null,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 0,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 4,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 8,
+  "heard": "మా పత్ని ఆయనను గొప్ప స్నేహితునిగా అన్నారు."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": null,
+  "heard": "47 నంబర్ బస్సు ఉదయం 8:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 0,
+  "heard": "47 నంబర్ బస్సు ఉదయం 08:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 4,
+  "heard": "47 నంబర్ బస్సు ఉదయం 8 గంటల 35 నిమిషాలకు బయలుదేరుతుంది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 8,
+  "heard": "35వ నెంబర్ గల పాటను 8వ నిమిషం నుంచి 10వ నిమిషం వరకు ఉంటుంది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": null,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 0,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 4,
+  "heard": "నా లాస్ట్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 8,
+  "heard": "నా లాక్డౌన్ అప్డేట్ తర్వాత చాలా బాగుంది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": null,
+  "heard": "అబ్బా, మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 0,
+  "heard": "అబ్బా, మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 4,
+  "heard": "అబ్బా, మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 8,
+  "heard": "అబ్బా, నేను జస్ట్ కి అన్నాను."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": null,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 0,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 4,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 8,
+  "heard": "माझ्या शेतऱ्याने काल नवीन पंक्चर भरून काढला."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": null,
+  "heard": "47 नंबरची बस सकाळी 8:35 मिनिटांना येईल."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 0,
+  "heard": "47 नंबरची बस सकाळी 8 वाजून 35 मिनिटे जाईल."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 4,
+  "heard": "47 नंबरची बस सकाळी 8 वाजून 35 मिनिटे लाईन आहे."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 8,
+  "heard": "47 नंबरची बस सकाळी 8 वाजून 25 मिनिटांनी आहे."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": null,
+  "heard": "माझा लॅपटॉप अपडेट नंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 0,
+  "heard": "माझा लॅपटॉप अपडेट नंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 4,
+  "heard": "माझा लॅपटॉप अपडेट नंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 8,
+  "heard": "माझा लॅपटॉप अपडेटमेंट खूप स्लो झाला आहे."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": null,
+  "heard": "अरे वा! आपला संघ जिंकला।"
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 0,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 4,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 8,
+  "heard": "अरे वा, आपला छंद जुळला."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": null,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 0,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 4,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿಮಗೆ ಹೊಸ ಪ್ಲಾನ್ ತಂದರು."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 8,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": null,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35ಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 0,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35 ನಿಮಿಷಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 4,
+  "heard": "47 ನಂಬರ್ ಬಸ್ 8 ಗಂಟೆ 35 ನಿಮಿಷಕ್ಕೆ ಬರಬೇಕು."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 8,
+  "heard": "47 ನಂಬರ್ ಬಸ್ 8 ಗಂಟೆ 35 ನಿಮಿಷಕ್ಕೆ ಬರ್ತದೆ."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": null,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 0,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 4,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 8,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಆಗಿರಬಹುದು, ತುಂಬಾ ಸ್ಲೋ ಆಗ್ತಿದೆ."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": null,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 0,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 4,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "bulbul:v3",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 8,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": null,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 0,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 4,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 8,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": null,
+  "heard": "बस नंबर 47 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 0,
+  "heard": "बस नंबर 47 सुबह 8 बजकर 35 मिनट पर आएगी।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 4,
+  "heard": "बस नंबर 47 सुबह 8 बजकर 35 मिनट पर आएगी।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 8,
+  "heard": "बस नंबर 47 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": null,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 0,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 4,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 8,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": null,
+  "heard": "अरे वाह! हमारी टीम जीत गई।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 0,
+  "heard": "अरे वाह! हमारी टीम जीत गई।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 4,
+  "heard": "अरे वाह, हमारी टीम जीत गई।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 8,
+  "heard": "अरे वाह! हमारी टीम जीत गई।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": null,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 0,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 4,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 8,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": null,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 0,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 4,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 8,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": null,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 0,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 4,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 8,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": null,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 0,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 4,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 8,
+  "heard": "আরে বাপ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": null,
+  "heard": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 0,
+  "heard": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 4,
+  "heard": "என் பக்கத்து வீட்டுக்காரன் நேற்று புதிய விசிறி வாங்கினான்."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 8,
+  "heard": "என் பக்கத்து வீட்டுக்காரன் நேற்று புதிய விசிறி வாங்கினான்."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": null,
+  "heard": "47 எண் பேருந்து காலை 08:35 மணிக்கு வரும்."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 0,
+  "heard": "47 எண் பேருந்து காலை 08:35 மணிக்கு வரும்."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 4,
+  "heard": "47 என் பேருந்து காலை 08:35 மணிக்கு வரும்."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 8,
+  "heard": "47 என்று காலை 8 மணி 35 நிமிடம் மணிக்கு."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": null,
+  "heard": "என் லேப்டாப் அப்டேட் பிறகு ரொம்ப ஸ்லோ ஆகிவிட்டது."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 0,
+  "heard": "என் லேப்டாப் அப்டேட் பிறகு ரொம்ப ஸ்லோ ஆகிக்கிட்டு."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 4,
+  "heard": "என் லேப்டாப் அப்டேட் பிறகு ரொம்ப ஸ்லோ ஆக்கிட்டு."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 8,
+  "heard": "என் லேப்டாப் அப்டேட் பிறகு ரொம்ப ஸ்லோவாக இருக்கு."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": null,
+  "heard": "அடடா, நம்ம அணி ஜெயித்து விட்டது."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 0,
+  "heard": "அடடா, நம்ம அணி ஜெயித்து விட்டது."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 4,
+  "heard": "அடடா, நம்ம அணி ஜெயித்து விட்டது."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 8,
+  "heard": "அடடா, நம்ம அணி ஜெயித்துவிட்டது."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": null,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 0,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 4,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 8,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త తాన్ బండి తెచ్చాడు."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": null,
+  "heard": "47 నంబర్ బస్సు ఉదయం 8:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 0,
+  "heard": "47 నంబర్ బస్సు ఉదయం 08:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 4,
+  "heard": "47 నంబర్ బస్సు ఉదయం 08:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 8,
+  "heard": "47 నెంబర్ బస్సు ఉదయం 08:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": null,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 0,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 4,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 8,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": null,
+  "heard": "అబ్బా మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 0,
+  "heard": "అబ్బా, మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 4,
+  "heard": "అబ్బా, మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 8,
+  "heard": "ఆ మన జట్టు వెలిచింది."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": null,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला।"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 0,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 4,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 8,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": null,
+  "heard": "47 नंबरची बस सकाळी 8 वाजून 35 मिनिटांना येईल."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 0,
+  "heard": "47 नंबरची बस सकाळी 08:35 मिनिटाला येईल."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 4,
+  "heard": "47 नंबरची बस सकाळी 08:35 मिनिटेला येईल."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 8,
+  "heard": "47 नंबरची बस सकाळी 08:35 मिनिटेला येईल."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": null,
+  "heard": "माझा लॅपटॉप अपडेटनंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 0,
+  "heard": "माझा लॅपटॉप अपडेट नंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 4,
+  "heard": "माझा लॅपटॉप अपडेट नंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 8,
+  "heard": "माझा लॅपटॉप अपडेटनंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": null,
+  "heard": "अरे वा, आपला संघ जिंकला?"
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 0,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 4,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 8,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": null,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 0,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 4,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "excited",
+  "line": "अरे वा! आपला संघ जिंकला!",
+  "under": 8,
+  "heard": "अरे वा, आपला संघ जिंकला."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": null,
+  "heard": "అబ్బా, మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 0,
+  "heard": "అబ్బా, మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 4,
+  "heard": "అబ్బా, మన జట్టు గెలిచింది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "excited",
+  "line": "అబ్బా! మన జట్టు గెలిచింది!",
+  "under": 8,
+  "heard": "అబ్బా, మన చెట్టు వెలిగిందే."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": null,
+  "heard": "47 नंबरची बस सकाळी 8 वाजून 35 मिनिटेला येईल."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 0,
+  "heard": "47 नंबरची बस सकाळी 08:35 मिनिटेला येईल."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 4,
+  "heard": "47 नंबरची बस सकाळी 08:35 मिनिटेला येईल."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "numbers",
+  "line": "47 नंबरची बस सकाळी 8:35 ला येईल.",
+  "under": 8,
+  "heard": "47 नंबरची बस सकाळी 08:35 मिनिटेला येईल."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": null,
+  "heard": "माझा लॅपटॉप अपडेटनंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 0,
+  "heard": "माझा लॅपटॉप अपडेटनंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 4,
+  "heard": "माझा लॅपटॉप अपडेटनंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "mixed",
+  "line": "माझा laptop update नंतर खूप slow झाला आहे.",
+  "under": 8,
+  "heard": "माझा लॅपटॉप अपडेट नंतर खूप स्लो झाला आहे."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": null,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला।"
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 0,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 4,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला."
+ },
+ {
+  "model": "latest",
+  "code": "mr",
+  "kind": "plain",
+  "line": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला.",
+  "under": 8,
+  "heard": "माझ्या शेजाऱ्याने काल नवीन पंखा विकत घेतला."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": null,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 0,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 4,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 8,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆಲ್ಲಿತು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": null,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 0,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 4,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 8,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": null,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 0,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 4,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 8,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": null,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35ಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 0,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35 ನಿಮಿಷಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 4,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35 ನಿಮಿಷಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "bulbul:v4-flash",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 8,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಗ್ಗೆ 08:35 ನಿಮಿಷಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": null,
+  "heard": "बस नंबर 47 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 0,
+  "heard": "बस नंबर 47 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 4,
+  "heard": "बस नंबर 43 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "numbers",
+  "line": "बस नंबर 47 सुबह 8:35 पर आएगी।",
+  "under": 8,
+  "heard": "बस नंबर 43 सुबह 8:35 पर आएगी।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": null,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 0,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 4,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "plain",
+  "line": "मेरे पड़ोसी ने कल नया पंखा खरीदा।",
+  "under": 8,
+  "heard": "मेरे पड़ोसी ने कल नया पंखा खरीदा।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": null,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 0,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 4,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "mixed",
+  "line": "मेरा laptop update के बाद बहुत slow हो गया है।",
+  "under": 8,
+  "heard": "मेरा लैपटॉप अपडेट के बाद बहुत स्लो हो गया है।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": null,
+  "heard": "अरे वाह, हमारी टीम जीत गई।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 0,
+  "heard": "अरे वाह, हमारी टीम जीत गई।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 4,
+  "heard": "अरे वाह, हमारी टीम जीत गई।"
+ },
+ {
+  "model": "latest",
+  "code": "hi",
+  "kind": "excited",
+  "line": "अरे वाह! हमारी टीम जीत गई!",
+  "under": 8,
+  "heard": "अरे वाह, हमारी टीम जीत गई।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": null,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 0,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 4,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "plain",
+  "line": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।",
+  "under": 8,
+  "heard": "আমার প্রতিবেশী কাল নতুন পাখা কিনেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": null,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 0,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 4,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "numbers",
+  "line": "৪৭ নম্বর বাস সকাল ৮:৩৫ এ আসবে।",
+  "under": 8,
+  "heard": "47 নম্বর বাস সকাল 8:35 মিনিটে আসবে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": null,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 0,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 4,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "mixed",
+  "line": "আমার laptop update এর পরে খুব slow হয়ে গেছে।",
+  "under": 8,
+  "heard": "আমার ল্যাপটপ আপডেটের পরে খুব স্লো হয়ে গেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": null,
+  "heard": "আরে বাহ! আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 0,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 4,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "bn",
+  "kind": "excited",
+  "line": "আরে বাহ! আমাদের দল জিতে গেছে!",
+  "under": 8,
+  "heard": "আরে বাহ, আমাদের দল জিতে গেছে।"
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": null,
+  "heard": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 0,
+  "heard": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 4,
+  "heard": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "plain",
+  "line": "என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்.",
+  "under": 8,
+  "heard": "என் பக்கத்து வீட்டுக்காரன் புதிய விசிறி வாங்கினான்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": null,
+  "heard": "47 எண் பேருந்து காலை 08:35 மணிக்கு வரும்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 0,
+  "heard": "47 என் பேருந்து காலை 08:35 மணிக்கு வரும்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 4,
+  "heard": "47 எண் பேருந்து காலை 8 மணி 35 நிமிடம் மணிக்கு வரும்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "numbers",
+  "line": "47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.",
+  "under": 8,
+  "heard": "04:47 மணி நேரம் காலை 08:10 மணிக்கு மீண்டும் வரும்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": null,
+  "heard": "என் லேப்டாப் அப்டேட் பிறகு ரொம்ப ஸ்லோ ஆகிவிட்டது."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 0,
+  "heard": "என் லேப்டாப் அப்டேட் பிறகு ரொம்ப ஸ்லோ ஆகிவிட்டது."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 4,
+  "heard": "என் லேப்டாப் அப்டேட், எனக்கு ரொம்ப ஸ்லோ ஹிட்."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "mixed",
+  "line": "என் laptop update பிறகு ரொம்ப slow ஆகிவிட்டது.",
+  "under": 8,
+  "heard": "என் லேப்டாப் பட்டி எனக்கு ரொம்ப ஸ்லோவா இருக்குது."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": null,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 0,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 4,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "plain",
+  "line": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు.",
+  "under": 8,
+  "heard": "మా పక్కింటి ఆయన నిన్న కొత్త ఫ్యాన్ కొన్నారు."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": null,
+  "heard": "அடடா, நம்ம அணி ஜெயித்து விட்டது."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 0,
+  "heard": "அடடா, நம்ம அணி ஜெயித்து விட்டது."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 4,
+  "heard": "அடடா, நம்ம அணி ஜெயித்துவிட்டது."
+ },
+ {
+  "model": "latest",
+  "code": "ta",
+  "kind": "excited",
+  "line": "அடடா! நம்ம அணி ஜெயித்துவிட்டது!",
+  "under": 8,
+  "heard": "அடடா, நம்ம அணி ஜெயித்துவிட்டது."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": null,
+  "heard": "47 నంబర్ బస్సు ఉదయం 08:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 0,
+  "heard": "47 నంబర్ బస్సు ఉదయం 08:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 4,
+  "heard": "47 నంబర్ బస్సు ఉదయం 08:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "numbers",
+  "line": "47 నంబర్ బస్సు ఉదయం 8:35 కి వస్తుంది.",
+  "under": 8,
+  "heard": "47 నంబర్ బస్సు ఉదయం 08:35 నిమిషాలకు వస్తుంది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": null,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 0,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 4,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "latest",
+  "code": "te",
+  "kind": "mixed",
+  "line": "నా laptop update తర్వాత చాలా slow అయిపోయింది.",
+  "under": 8,
+  "heard": "నా ల్యాప్టాప్ అప్డేట్ తర్వాత చాలా స్లో అయిపోయింది."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": null,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 0,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 4,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "plain",
+  "line": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು.",
+  "under": 8,
+  "heard": "ನನ್ನ ಪಕ್ಕದ ಮನೆಯವರು ನಿನ್ನೆ ಹೊಸ ಫ್ಯಾನ್ ತಂದರು."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": null,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35ಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 0,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35 ನಿಮಿಷಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 4,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35 ನಿಮಿಷಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "numbers",
+  "line": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 8:35 ಕ್ಕೆ ಬರುತ್ತದೆ.",
+  "under": 8,
+  "heard": "47 ನಂಬರ್ ಬಸ್ ಬೆಳಿಗ್ಗೆ 08:35ಕ್ಕೆ ಬರುತ್ತದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": null,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 0,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 4,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "mixed",
+  "line": "ನನ್ನ laptop update ಆದ ಮೇಲೆ ತುಂಬಾ slow ಆಗಿದೆ.",
+  "under": 8,
+  "heard": "ನನ್ನ ಲ್ಯಾಪ್ಟಾಪ್ ಅಪ್ಡೇಟ್ ಆದ ಮೇಲೆ ತುಂಬಾ ಸ್ಲೋ ಆಗಿದೆ."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": null,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 0,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 4,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ },
+ {
+  "model": "latest",
+  "code": "kn",
+  "kind": "excited",
+  "line": "ಅಬ್ಬಾ! ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು!",
+  "under": 8,
+  "heard": "ಅಬ್ಬಾ, ನಮ್ಮ ತಂಡ ಗೆದ್ದಿತು."
+ }
+]
