@@ -20,12 +20,18 @@ export function makeLimits(perDay: number, perMinute = RULES.minute.runs) {
   }
 }
 
-/** Why a request may not use the live models at all, or null when it may. `largest` is in bytes. */
-export function refused(request: Request, largest: number): [Stop, number] | null {
+/** Why a request may not use the live models at all, or null when it may. */
+export function closed(request: Request): [Stop, number] | null {
   // The switch to turn everything live off without a new release: remove the key, or set LIVE_RUMOUR=off.
   if (!process.env.SARVAM_API_KEY || process.env.LIVE_RUMOUR === 'off') return ['busy', 503]
   // Browsers set this header themselves, so another site cannot spend our credit through its visitors.
   if (request.headers.get('sec-fetch-site') !== 'same-origin') return ['failed', 403]
+  return null
+}
+/** The same, for a request that brings something with it. `largest` is in bytes. */
+export function refused(request: Request, largest: number): [Stop, number] | null {
+  const no = closed(request)
+  if (no) return no
   const size = Number(request.headers.get('content-length'))
   return !size || size > largest ? ['unclear', 413] : null
 }

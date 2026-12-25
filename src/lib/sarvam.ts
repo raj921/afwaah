@@ -150,3 +150,18 @@ export async function working(r: Response) {
   }
   return { said: said.trim(), waiting }
 }
+
+/** Opens one phone line to the news anchor, who lives in Sarvam's Voice Agents. */
+export async function line(signal: AbortSignal): Promise<string> {
+  const r = await fetch(`https://apps.sarvam.ai/api/app-runtime/${process.env.VOICE_AGENT}/url?interaction_type=call`, {
+    headers: { 'x-api-key': process.env.VOICE_AGENT_KEY! },
+    signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
+  })
+  if (!r.ok) {
+    console.error(`Sarvam's voice agent answered ${r.status}: ${(await r.text()).slice(0, 300)}`)
+    throw new Halt(r.status === 429 ? 'busy' : 'failed')
+  }
+  const url = new URL((await r.json()).url)
+  for (const [name, value] of Object.entries({ interaction_type: 'call', user_identifier: 'visitor', user_identifier_type: 'custom', input_sample_rate: '16000', output_sample_rate: '16000' })) url.searchParams.set(name, value)
+  return url.href
+}

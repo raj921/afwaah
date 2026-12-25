@@ -20,6 +20,8 @@ export type Cue = {
   step: number
   focus: number | null
   playing: boolean
+  /** The visitor is on the phone with the news anchor. */
+  calling: boolean
   /** The visitor is whispering, so the first toy leans in. */
   listening: boolean
   /** What the newsroom screen says once the last toy has the story. */
@@ -204,7 +206,7 @@ export async function createWorld(canvas: HTMLCanvasElement, voice: () => number
   const pipeline = new RenderPipeline(renderer)
   pipeline.outputNode = vec4(focused.rgb.add(glow.rgb.mul(mix(float(0.12), float(1), night))).mul(float(1).sub(corner)), 1)
 
-  let cue: Cue = { step: -1, focus: null, playing: false, listening: false, headline: '', dark: true, calm: false }
+  let cue: Cue = { step: -1, focus: null, playing: false, calling: false, listening: false, headline: '', dark: true, calm: false }
   let told = -1
   let began = 0
   let clock = 0
@@ -246,7 +248,7 @@ export async function createWorld(canvas: HTMLCanvasElement, voice: () => number
     parrot.update(step, idle, cue.step, flown, whisper, cue.calm)
     const loud = mouth.to(voice(), step)
     tellers.forEach((t, i) => {
-      const mine = cue.playing && i === cue.step
+      const mine = (cue.playing && i === cue.step) || (cue.calling && i === LAST)
       const act = cue.listening && i === 0 ? 'listen' : !mine || flown < 0.75 ? 'idle' : clock - began < FLIGHT + LISTEN ? 'listen' : 'speak'
       t.update(step, idle, act, act === 'listen' ? VIEW[i] + 0.5 : VIEW[i], act === 'speak' ? clamp01(loud) : 0, cue.calm)
     })

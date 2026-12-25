@@ -2,6 +2,9 @@
 export function makeVoice() {
   let audio: { ctx: AudioContext; gain: GainNode; meter: AnalyserNode } | null = null
   let now: AudioBufferSourceNode | null = null
+  /** Pieces of a phone call that are waiting to play, and when the last of them ends. */
+  const queue = new Set<AudioBufferSourceNode>()
+  let end = 0
   let turn = 0
   let quiet = false
   const wave = new Uint8Array(512)
@@ -14,6 +17,9 @@ export function makeVoice() {
     turn++
     now?.stop()
     now = null
+    queue.forEach((piece) => piece.stop())
+    queue.clear()
+    end = 0
   }
 
   return {
@@ -46,6 +52,20 @@ export function makeVoice() {
         console.warn('A voice clip did not play; the story carries on in text.', error)
       }
     },
+    /** Plays the next piece of a phone call straight after the one before it. */
+    follow(pcm: Int16Array, rate: number) {
+      if (!audio) return
+      const sound = audio.ctx.createBuffer(1, pcm.length, rate)
+      sound.copyToChannel(Float32Array.from(pcm, (v) => v / 32768), 0)
+      const piece = audio.ctx.createBufferSource()
+      piece.buffer = sound
+      piece.connect(audio.meter)
+      piece.onended = () => queue.delete(piece)
+      queue.add(piece)
+      end = Math.max(end, audio.ctx.currentTime)
+      piece.start(end)
+      end += sound.duration
+    },
     hush,
     mute(on: boolean) {
       quiet = on
@@ -54,9 +74,10 @@ export function makeVoice() {
     },
     /** 0 is silence, 1 is as loud as speech gets. Measured before the mute, so the toys still move with the sound off. */
     level() {
-      if (!audio || !now) return 0
+      if (!audio || !(now || queue.size)) return 0
       audio.meter.getByteTimeDomainData(wave)
       return Math.min(1, Math.sqrt(wave.reduce((n, v) => n + ((v - 128) / 128) ** 2, 0) / wave.length) * 5)
     },
   }
 }
+export type Voice = ReturnType<typeof makeVoice>

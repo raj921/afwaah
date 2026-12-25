@@ -1,5 +1,5 @@
 'use client'
-import { ArrowLeft, AudioLines, Camera, Keyboard, Mic, Moon, Play, Send, SkipForward, Sun, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, AudioLines, Camera, Keyboard, Mic, Moon, Phone, Play, Send, SkipForward, Sun, Volume2, VolumeX } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react'
@@ -13,6 +13,7 @@ import { makeVoice } from '@/lib/voice'
 import { LONGEST, record, shrink, spread } from '@/lib/whisper'
 import { cn } from '@/lib/utils'
 import { Button } from './ui/button'
+import { Call } from './call'
 import { Marks, VoiceTest } from './voice-test'
 
 const World = dynamic(() => import('./world/scene'), {
@@ -50,7 +51,7 @@ const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], 
 type Mic = Awaited<ReturnType<typeof record>>
 /** Why there is no story: the server's reasons, and the two only the browser knows. */
 type Problem = Stop | 'nomic' | 'nophoto'
-type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended' | 'test'
+type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended' | 'call' | 'test'
 
 export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scores }) {
   const [lang, setLang] = useState<Lang>('en')
@@ -192,7 +193,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
     world.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
   }
   const listening = phase === 'voice' || phase === 'waiting'
-  const shown = playing ? step : listening ? 0 : picked
+  const shown = playing ? step : listening ? 0 : phase === 'call' ? LAST : picked
   const live = turns !== SAMPLE
   /** The toy that moved the story furthest. The sample was not measured, so it has none. */
   const twist = turns.reduce<Turn | null>((most, turn) => (turn.moved > (most?.moved ?? 0) ? turn : most), null)
@@ -226,7 +227,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
           {broken ? (
             <p className="absolute inset-0 grid place-items-center p-12 text-center text-muted-foreground lg:left-1/2">{t.broken}</p>
           ) : (
-            <World step={step} focus={shown} playing={playing} listening={listening} headline={live ? (turns[LAST]?.line ?? '') : HEADLINE} dark={dark} calm={calm} label={t.world} voice={voice.level} onHeard={setHeard} onFail={fail} />
+            <World step={step} focus={shown} playing={playing} calling={phase === 'call'} listening={listening} headline={live ? (turns[LAST]?.line ?? '') : HEADLINE} dark={dark} calm={calm} label={t.world} voice={voice.level} onHeard={setHeard} onFail={fail} />
           )}
         </div>
 
@@ -249,6 +250,8 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
               {told ? <Yours told={told} lang={lang} /> : <span className="h-8 w-2/3 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />}
               <Button variant="outline" onClick={() => clear('home')}>{t.cancel}</Button>
             </>
+          ) : phase === 'call' ? (
+            <Call lang={lang} rumour={turns[LAST].gloss[lang].join('')} truth={told?.told ?? STORY[0].gloss[lang].join('')} voice={voice} onBack={() => setPhase('ended')} />
           ) : broke ? (
             <>
               <Broke turns={turns} lang={lang} />
@@ -271,6 +274,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
               ) : stop ? <p role="alert" className="max-w-[44ch] text-lead">{t[stop]}</p> : <p className="max-w-[44ch] text-lead text-muted-foreground">{t.lede}</p>}
               <div className="flex flex-wrap gap-2">
                 <Button onClick={listen}><Mic />{phase === 'ended' ? t.another : t.whisper}</Button>
+                {phase === 'ended' && turns.length === STORY.length && <Button variant="outline" onClick={() => setPhase('call')}><Phone />{t.call}</Button>}
                 {tested && <Button variant="outline" onClick={() => setBroke(true)}><AudioLines />{t.broke}</Button>}
                 <Button variant="outline" onClick={() => file.current?.click()}><Camera />{t.photo}</Button>
                 <Button variant="outline" onClick={() => clear('text')}><Keyboard />{t.type}</Button>

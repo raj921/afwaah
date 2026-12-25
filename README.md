@@ -14,6 +14,8 @@ You can whisper a line, type it, or use a photo of a headline, a sign or anythin
 
 In one test, "Our neighbour got a puppy" ended as "Our neighbour is kissing a purple lion".
 
+When a story ends, **Ring the news anchor** starts a live phone call. The anchor believes the rumour and says a parrot saw it. Tell them what was really said, and they read out a correction on air. A call lasts up to two minutes, in English or any of ten Indian languages.
+
 After a live story, **What broke?** shows which words the crowd swallowed in each language, and what Saaras heard instead.
 
 **[Voice test](https://afwaah.vercel.app/test)** is for anyone choosing a voice for an app that talks to people on a street or at a station. Type a line, pick one of ten languages, and Bulbul v3, v4 Flash and Sarvam's latest TTS model each say it in the same loud crowd. You can play them all, and see which words Saaras could still make out. In one test, v3's "Your auto is waiting at gate number 4" was heard as "Your auto booking number 44900", while v4 Flash got every word through.
@@ -37,6 +39,7 @@ The first version was built between 22 and 24 December, before the hackathon ope
 | Bulbul | Gives each toy its voice |
 | Saaras | Listens for the next toy through the crowd |
 | Sarvam Translate | Passes a line on unchanged when no new version is good enough |
+| Voice Agents | Plays the news anchor in a live phone call, and decides when the visitor has put the rumour right |
 | Cowork: Managed Agents | Plans and runs a voice test for a visitor's app, using our crowd test as its tool |
 | Content Studio: Dubbing API | Dubs the demo's narrator into Hindi, in the same voice |
 
@@ -68,6 +71,7 @@ To whisper your own line, copy `.env.example` to `.env` and fill in `SARVAM_API_
 
 - `LIVE_RUMOUR=off` turns the live part off.
 - `RUMOURS_PER_DAY` caps how many live stories a server will run in a day, and separately how many voice tests, auditions and agent runs (60 of each if not set).
+- `VOICE_AGENT_KEY` and `VOICE_AGENT` open the phone line to the news anchor, at most 30 calls a day on each server. The key stays on the server: the page only gets an address that works for one call. Without them, the line is always busy.
 - `LATEST_VOICE_MODEL` is the name Sarvam gave you for its latest TTS model. Without it, that voice sits out, and v4 Flash auditions instead.
 
 Checks: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`. GitHub runs all four on every push.
@@ -116,13 +120,14 @@ The speaker matters too. On the eight plain and number lines in Tamil, Telugu, M
 
 A toy's turn takes about 1 to 3 seconds to make and 7 to play, so the story starts after about 2 seconds, or 4 with a photo, and then stays ahead.
 
-Visitors' recordings, photos and lines are not saved by this site. A photo is made smaller in the browser first, which also removes where and when it was taken. Sarvam's Document AI [keeps uploads for 45 days](https://docs.sarvam.ai/doc-ai/resources/data-retention) by default. Each visitor gets 4 stories, 4 voice tests, 4 auditions and 4 agent runs in 10 minutes. Counts are kept in each server's memory, so with several servers the limits are looser.
+Visitors' recordings, photos and lines are not saved by this site. A phone call is different: Sarvam records it, and we can play it back. The page says so before the call starts. A photo is made smaller in the browser first, which also removes where and when it was taken. Sarvam's Document AI [keeps uploads for 45 days](https://docs.sarvam.ai/doc-ai/resources/data-retention) by default. Each visitor gets 4 stories, 4 voice tests, 4 auditions and 4 agent runs in 10 minutes. Counts are kept in each server's memory, so with several servers the limits are looser.
 
 ## How it works
 
 - `src/lib/loop.ts`: the live loop. `src/lib/sarvam.ts`: every call to Sarvam. `src/lib/judge.ts`: what Prism is asked. `src/lib/script.ts`: the scripts and translation rules. `src/lib/noise.ts`: the crowd. `src/lib/broke.ts`: which words were lost. `src/lib/limits.ts`: who may run it, and how often.
 - `src/app/api/rumour/route.ts`: checks the request and streams each toy's turn as soon as it is ready.
 - `src/lib/versus.ts`: the voice test and the audition, run by `src/app/api/test/route.ts` and `src/app/api/audition/route.ts`. `src/lib/tester.ts`: the Cowork agent, its instructions and its tool, run by `src/app/api/advise/route.ts`. The site makes the agent the first time it is needed. `src/lib/scores.ts`: turns the saved test results into the table on that page.
+- `src/lib/call.ts`: the phone call. `src/app/api/call/route.ts` opens the line, and `public/microphone.js` turns the microphone into the sound Sarvam expects.
 - `src/lib/whisper.ts`: records or shrinks a photo in the browser. `src/lib/stream.ts`: sends and reads the live streams.
 - `src/lib/rumour.ts`: who hears the rumour and when. `arrival(person) = min over tellers of (time told + distance / speed)`, within each teller's reach.
 - `src/lib/story.ts`: the toys, their languages and voices, the sample story, and all interface text in English and Hindi.
