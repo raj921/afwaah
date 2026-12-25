@@ -1,0 +1,101 @@
+import * as fc from 'fast-check'
+import { expect, test } from 'vitest'
+import { alike, survived, words } from './broke'
+import { makeLimits } from './limits'
+import { changed, fresh, same, written } from './loop'
+import { crowd, loudness, samples } from './noise'
+
+const word = fc.stringMatching(/^[a-zऀ-ह]{1,7}[.,!?]?$/)
+const sentence = fc.array(word, { minLength: 1, maxLength: 9 }).map((w) => w.join(' '))
+
+test('marking a change never alters the sentence', () => {
+  fc.assert(fc.property(sentence, sentence, (a, b) => { expect(changed(a, b).join('')).toBe(b) }))
+})
+test('the mark falls on the word that changed, without its full stop', () => {
+  expect(changed('The neighbour gave us sweets.', 'The neighbour gave us elephants.')).toEqual(['The neighbour gave us ', 'elephants', '.'])
+  expect(changed('My cat ate it.', 'My angry cat ate it.')).toEqual(['My ', 'angry', ' cat ate it.'])
+  expect(changed('My cat ate it.', 'My cat ate it.')[1]).toBe('')
+})
+test('punctuation and capitals are not a mishearing', () => {
+  expect(same('राजा आ गए।', 'राजा आ गए')).toBe(true)
+  expect(same('The King left!', 'the king left')).toBe(true)
+  expect(same('राजा आ गए', 'राजा सो गए')).toBe(false)
+})
+test('a line in the wrong letters is caught', () => {
+  expect(written('నేటితో ఆ పాలవాడికి 5-వ రోజు కోపం.', /^\p{Script=Telugu}+$/u)).toBe(true)
+  expect(written('ஆயிரம் வருடాలకు తర్వాత', /^\p{Script=Telugu}+$/u)).toBe(false)
+  expect(written('123!', /^\p{Script=Telugu}+$/u)).toBe(false)
+})
+
+/** A minimal WAV: a steady tone, with an extra block before the sound as some encoders write. */
+function tone(count: number, height: number) {
+  const b = Buffer.alloc(54 + count * 2)
+  b.write('RIFF', 0); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt32LE(16000, 24)
+  b.write('LIST', 36); b.writeUInt32LE(2, 40); b.write('data', 46); b.writeUInt32LE(count * 2, 50)
+  for (let i = 0; i < count; i++) b.writeInt16LE(Math.round(Math.sin(i / 5) * height), 54 + i * 2)
+  return b
+}
+test('the crowd is as loud as asked, and never clips or changes the length', () => {
+  fc.assert(fc.property(fc.integer({ min: 4000, max: 9000 }), fc.integer({ min: 200, max: 1500 }), fc.integer({ min: 0, max: 10 }), (count, height, under) => {
+    const quiet = tone(count, height)
+    const loud = crowd(quiet, under)
+    expect(samples(loud)).toEqual(samples(quiet))
+    // Voice and noise are independent, so their powers add.
+    expect(loudness(loud) / (loudness(quiet) * Math.sqrt(1 + 10 ** (under / 10)))).toBeCloseTo(1, 0)
+  }), { numRuns: 40 })
+  const packed = crowd(tone(8000, 32000), 10)
+  expect(loudness(packed)).toBeLessThan(32000)
+})
+test('something that is not sound is refused', () => {
+  expect(() => samples(Buffer.from('<html>not a wav file at all</html>'))).toThrow()
+})
+
+test('no visitor and no minute can go over its limit, however the visits arrive', () => {
+  fc.assert(fc.property(fc.array(fc.tuple(fc.integer({ min: 0, max: 4 }), fc.integer({ min: 0, max: 90_000 })), { maxLength: 120 }), (visits) => {
+    const mayRun = makeLimits(30)
+    let now = 0
+    const ran: { who: string; at: number }[] = []
+    for (const [who, wait] of visits) {
+      now += wait
+      if (mayRun(`v${who}`, now)) ran.push({ who: `v${who}`, at: now })
+    }
+    expect(ran.length).toBeLessThanOrEqual(30)
+    for (const r of ran) {
+      expect(ran.filter((o) => o.at <= r.at && r.at - o.at < 60_000).length).toBeLessThanOrEqual(5)
+      expect(ran.filter((o) => o.who === r.who && o.at <= r.at && r.at - o.at < 600_000).length).toBeLessThanOrEqual(4)
+    }
+  }))
+})
+
+test('how alike two lines sound runs from 0 to 1 and does not depend on their order', () => {
+  fc.assert(fc.property(sentence, sentence, (a, b) => {
+    expect(alike(a, a)).toBe(1)
+    expect(alike(a, b)).toBeCloseTo(alike(b, a), 10)
+    expect(alike(a, b)).toBeGreaterThanOrEqual(0)
+    expect(alike(a, b)).toBeLessThanOrEqual(1)
+  }))
+  // Two real mishearings: the first keeps the story going, the second loses it.
+  expect(alike('ಹಾಲು ಮಾರುವವನು ಊರು ಬಿಟ್ಟು ಹೋಗಿದ್ದಾನೆ', 'ಹಾಲು ಮಾರುವವನು ಊರಿಗೆ ಹೋಗುತ್ತಾನೆ')).toBeGreaterThan(0.55)
+  expect(alike('ಹಾಲು ಮಾರುವವನು ಊರು ಬಿಟ್ಟು ಹೋಗಿದ್ದಾನೆ', 'ಮಾಲಿ ಮಾತಾಡುವವರು')).toBeLessThan(0.55)
+})
+
+test('every spoken word is marked once, in order, as kept or lost', () => {
+  fc.assert(fc.property(sentence, sentence, (said, heard) => {
+    const marks = survived(said, heard)
+    expect(marks.map((m) => m.word)).toEqual(said.split(/\s+/).filter((w) => words(w).length))
+    expect(marks.filter((m) => m.kept).length).toBeLessThanOrEqual(words(heard).length)
+    expect(survived(said, said).every((m) => m.kept)).toBe(true)
+    expect(survived(said, '').some((m) => m.kept)).toBe(false)
+  }))
+  const lost = (said: string, heard: string) => survived(said, heard).filter((m) => !m.kept).map((m) => m.word)
+  expect(lost('मेरे पड़ोसी ने नया पंखा खरीदा।', 'मेरे पड़ोसी ने पंखा खरीदा')).toEqual(['नया'])
+  // One word heard twice still only counts for one of the two that were said.
+  expect(lost('नया पंखा नया', 'नया')).toHaveLength(2)
+})
+
+test('a toy cannot take the story back to a word it already used', () => {
+  const earlier = ['My neighbour bought a new fan', 'My neighbour ate a new fan']
+  expect(fresh('My neighbour ate a new fan', 'My neighbour bought a new fan', earlier)).toBe(false)
+  expect(fresh('My neighbour ate a new fan', 'My neighbour married a new fan', earlier)).toBe(true)
+  fc.assert(fc.property(sentence, sentence, (heard, now) => { expect(fresh(heard, now, [])).toBe(true) }))
+})
