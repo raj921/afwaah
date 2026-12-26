@@ -1,8 +1,8 @@
 'use client'
-import { ArrowLeft, AudioLines, Camera, Clapperboard, Keyboard, Mic, Moon, Phone, Play, Send, SkipForward, Sun, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, AudioLines, Camera, Clapperboard, Keyboard, Mic as MicIcon, Moon, Phone, Play, Send, SkipForward, Sun, Volume2, VolumeX } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { survived, through } from '@/lib/broke'
 import type { Hop, Told } from '@/lib/loop'
 import type { Stop } from '@/lib/sarvam'
@@ -10,11 +10,13 @@ import { PEOPLE } from '@/lib/rumour'
 import { COPY, FLIGHT, HEADLINE, type Lang, LAST, LISTEN, SPEAK, spoken, STORY, TONGUES } from '@/lib/story'
 import type { Scores } from '@/lib/scores'
 import { makeVoice } from '@/lib/voice'
-import { LONGEST, record, shrink, spread } from '@/lib/whisper'
+import { record, shrink, spread } from '@/lib/whisper'
 import { cn } from '@/lib/utils'
 import { Button } from './ui/button'
 import { Call } from './call'
-import { Marks, VoiceTest } from './voice-test'
+import { Marks } from './marks'
+import { VoiceTest } from './voice-test'
+import { type Mic, Whispering } from './whispering'
 
 const World = dynamic(() => import('./world/scene'), {
   ssr: false,
@@ -48,7 +50,6 @@ const swell = (i: number) => ({ fontWeight: 300 + (i / LAST) * 500, fontStretch:
 
 type Turn = Omit<Hop, 'audio'> & { clip: string }
 const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], line, gloss, misheard: null, seconds: 0, moved: 0, clip: `/voices/${code}.mp3` }))
-type Mic = Awaited<ReturnType<typeof record>>
 /** Why there is no story: the server's reasons, and the two only the browser knows. */
 type Problem = Stop | 'nomic' | 'nophoto'
 type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended' | 'call' | 'test' | 'demo'
@@ -130,6 +131,12 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
     voice.hush()
     clear(to)
     history.replaceState(null, '', to === 'home' ? '/' : `/${to}`)
+  }
+  /** For the ear test, which makes no sense with the sound off. Says whether the clip played to its end. */
+  const listenOnce = (clip: string) => {
+    voice.wake()
+    setMuted(voice.mute(false))
+    return voice.say(clip)
   }
   const listen = async () => {
     const signal = clear('home')
@@ -234,7 +241,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
 
         <section className={cn('relative z-10 flex flex-col items-start gap-6 px-6 pb-12 lg:pointer-events-none lg:p-0 lg:*:pointer-events-auto', phase === 'demo' ? 'lg:w-[62%]' : 'lg:w-[38%]')}>
           {phase === 'test' ? (
-            <VoiceTest lang={lang} scores={scores} onWake={voice.wake} onPlay={voice.say} />
+            <VoiceTest lang={lang} scores={scores} onWake={voice.wake} onPlay={voice.say} onListen={listenOnce} />
           ) : phase === 'demo' ? (
             <>
               <h1 className="text-title font-bold text-balance lang-hi:leading-tight">{t.demoTitle}</h1>
@@ -251,7 +258,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
               {done && <Button variant="outline" onClick={skip}><SkipForward />{t.skip}</Button>}
             </>
           ) : phase === 'voice' && mic ? (
-            <Whispering mic={mic} lang={lang} onSend={() => tell(mic.stop())} onCancel={() => clear('home')} />
+            <Whispering mic={mic} title={t.whispering} hint={t.hint} done={t.send} lang={lang} onSend={() => tell(mic.stop())} onCancel={() => clear('home')} />
           ) : phase === 'text' ? (
             <Typing lang={lang} stop={stop} line={line} onLine={setLine} onSend={tell} onCancel={() => clear('home')} />
           ) : phase === 'waiting' ? (
@@ -267,7 +274,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
             <>
               <Broke turns={turns} lang={lang} />
               <div className="flex flex-wrap gap-2">
-                <Button onClick={listen}><Mic />{t.another}</Button>
+                <Button onClick={listen}><MicIcon />{t.another}</Button>
                 <Button variant="outline" onClick={() => turnTo('test')}><AudioLines />{t.test}</Button>
                 <Button variant="outline" onClick={() => setBroke(false)}><ArrowLeft />{t.back}</Button>
               </div>
@@ -284,7 +291,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
                 </>
               ) : stop ? <p role="alert" className="max-w-[44ch] text-lead">{t[stop]}</p> : <p className="max-w-[44ch] text-lead text-muted-foreground">{t.lede}</p>}
               <div className="flex flex-wrap gap-2">
-                <Button onClick={listen}><Mic />{phase === 'ended' ? t.another : t.whisper}</Button>
+                <Button onClick={listen}><MicIcon />{phase === 'ended' ? t.another : t.whisper}</Button>
                 {phase === 'ended' && turns.length === STORY.length && <Button variant="outline" onClick={() => setPhase('call')}><Phone />{t.call}</Button>}
                 {tested && <Button variant="outline" onClick={() => setBroke(true)}><AudioLines />{t.broke}</Button>}
                 <Button variant="outline" onClick={() => file.current?.click()}><Camera />{t.photo}</Button>
@@ -298,40 +305,6 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
         </section>
       </main>
     </div>
-  )
-}
-
-function Whispering({ mic, lang, onSend, onCancel }: { mic: Mic; lang: Lang; onSend: () => void; onCancel: () => void }) {
-  const t = COPY[lang]
-  const bar = useRef<HTMLSpanElement>(null)
-  const [left, setLeft] = useState(LONGEST)
-  useEffect(() => {
-    let frame = requestAnimationFrame(function draw() {
-      bar.current?.style.setProperty('scale', `${0.02 + mic.level() * 0.98} 1`)
-      frame = requestAnimationFrame(draw)
-    })
-    const clock = setInterval(() => setLeft((n) => n - 1), 1000)
-    return () => {
-      cancelAnimationFrame(frame)
-      clearInterval(clock)
-    }
-  }, [mic])
-  // Time is up: pass on whatever was said.
-  const send = useEffectEvent(onSend)
-  useEffect(() => { if (left === 0) send() }, [left])
-  return (
-    <>
-      <h1 role="status" className="text-title font-bold text-balance">{t.whispering}</h1>
-      <p className="max-w-[44ch] text-lead text-muted-foreground">{t.hint}</p>
-      <div aria-hidden className="flex w-full max-w-[34rem] items-center gap-4">
-        <span className="h-4 flex-1 overflow-hidden rounded-full bg-muted"><span ref={bar} className="block h-full origin-left rounded-full bg-foreground" /></span>
-        <span className="w-6 text-right text-line tabular-nums">{Math.max(0, left)}</span>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <Button autoFocus onClick={onSend}><Send />{t.send}</Button>
-        <Button variant="outline" onClick={onCancel}>{t.cancel}</Button>
-      </div>
-    </>
   )
 }
 

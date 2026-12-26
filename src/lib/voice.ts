@@ -35,21 +35,25 @@ export function makeVoice() {
       }
       void audio.ctx.resume()
     },
-    async say(url: string) {
+    /** Resolves when the clip is over: true if it played to its end, false if it could not play or was cut off. */
+    async say(url: string): Promise<boolean> {
       hush()
       const mine = turn
-      if (!audio) return
+      if (!audio) return false
       try {
         // decodeAudioData empties the buffer it is given, so it gets a copy.
         const sound = await audio.ctx.decodeAudioData((await load(url)).slice(0))
-        if (mine !== turn) return
-        now = audio.ctx.createBufferSource()
-        now.buffer = sound
-        now.connect(audio.meter)
-        now.start()
+        if (mine !== turn) return false
+        const clip = (now = audio.ctx.createBufferSource())
+        clip.buffer = sound
+        clip.connect(audio.meter)
+        clip.start()
+        await new Promise((over) => { clip.onended = over })
+        return mine === turn
       } catch (error) {
         clips.delete(url)
         console.warn('A voice clip did not play; the story carries on in text.', error)
+        return false
       }
     },
     /** Plays the next piece of a phone call straight after the one before it. */

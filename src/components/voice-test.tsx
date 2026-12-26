@@ -1,4 +1,4 @@
-import { AudioLines, Bot, Play, RotateCcw, Send } from 'lucide-react'
+import { AudioLines, Bot, Ear, Play, RotateCcw, Send } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { survived } from '@/lib/broke'
 import type { Stop } from '@/lib/sarvam'
@@ -7,19 +7,16 @@ import { COPY, type Lang, spoken, TONGUES } from '@/lib/story'
 import type { Go, Step, Test } from '@/lib/versus'
 import { Advice } from './advice'
 import { Audition } from './audition'
+import { Ears } from './ears'
+import { Marks } from './marks'
 import { Button } from './ui/button'
 
 /** One real test, kept by `npm run sample`, for when the live one is off. */
 const SAVED = '/voices/test/sample.json'
 type Found = { text: string; code: string; goes: Go[]; steps?: Step[] }
 
-/** A line with the words the crowd took crossed out. */
-export function Marks({ marks }: { marks: ReturnType<typeof survived> }) {
-  return marks.map((m, n) => <span key={n}>{m.kept ? m.word : <del className="text-rumour">{m.word}</del>} </span>)
-}
-
 /** Anyone can put the Bulbul versions in the same crowd, with their own line, and hear and see what is left. */
-export function VoiceTest({ lang, scores, onWake, onPlay }: { lang: Lang; scores: Scores; onWake: () => void; onPlay: (clip: string) => void }) {
+export function VoiceTest({ lang, scores, onWake, onPlay, onListen }: { lang: Lang; scores: Scores; onWake: () => void; onPlay: (clip: string) => void; onListen: (clip: string) => Promise<boolean> }) {
   const t = COPY[lang]
   const [line, setLine] = useState<string | null>(null)
   const [code, setCode] = useState('hi')
@@ -28,6 +25,7 @@ export function VoiceTest({ lang, scores, onWake, onPlay }: { lang: Lang; scores
   const [found, setFound] = useState<Found | null>(null)
   const [auditioning, setAuditioning] = useState(false)
   const [advising, setAdvising] = useState(false)
+  const [ears, setEars] = useState(false)
   const run = useRef<AbortController | null>(null)
   useEffect(() => () => run.current?.abort(), [])
   // Until the visitor types, the example follows the page's language.
@@ -61,6 +59,7 @@ export function VoiceTest({ lang, scores, onWake, onPlay }: { lang: Lang; scores
     )
   }
   if (advising) return <Advice lang={lang} onWake={onWake} onPlay={onPlay} onBack={() => setAdvising(false)} />
+  if (ears) return <Ears lang={lang} onListen={onListen} onPlay={onPlay} onBack={() => setEars(false)} />
   if (found && auditioning) return <Audition lang={lang} text={found.text} code={found.code} saved={found.steps} onWake={onWake} onPlay={onPlay} onBack={() => setAuditioning(false)} />
   if (found) {
     const goes = found.goes.map((go) => {
@@ -110,7 +109,10 @@ export function VoiceTest({ lang, scores, onWake, onPlay }: { lang: Lang; scores
           <Button variant="outline" onClick={() => void replay()}><Play />{t.saved}</Button>
         </div>
       </form>
-      <Button variant="outline" onClick={() => setAdvising(true)}><Bot />{t.appOpen}</Button>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" onClick={() => setEars(true)}><Ear />{t.earsOpen}</Button>
+        <Button variant="outline" onClick={() => setAdvising(true)}><Bot />{t.appOpen}</Button>
+      </div>
       <table className="w-full max-w-[34rem] text-left tabular-nums">
         <caption className="pb-2 text-left text-muted-foreground">{t.table}</caption>
         <thead>

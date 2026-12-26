@@ -13,6 +13,7 @@
     "stress": "npx -y tsx --env-file=.env scripts/stress.mts",
     "sample": "npx -y tsx --env-file=.env scripts/sample.mts",
     "auditions": "npx -y tsx --env-file=.env scripts/auditions.mts",
+    "ears": "npx -y tsx --env-file=.env scripts/ears.mts",
     "dub": "npx -y tsx --env-file=.env scripts/dub.mts"
   },
   "dependencies": {

@@ -65,3 +65,22 @@ test('/api/call gives out a line without its key, and only to our own page', asy
   vi.stubEnv('VOICE_AGENT_KEY', '')
   expect((await POST(post(''))).status).toBe(429)
 })
+
+test('/api/ears takes one recording for each clip, and pays for nothing else', async () => {
+  const heard = vi.fn(async () => Response.json({ transcript: ' सुना ' }))
+  vi.stubGlobal('fetch', heard)
+  const { POST } = await import('./ears/route')
+  const round = (code: string, types: string[], headers: Record<string, string> = {}) => {
+    const form = new FormData()
+    form.set('code', code)
+    for (const type of types) form.append('file', new Blob(['sound'], { type }), 'line')
+    return new Request('http://localhost/api', { method: 'POST', body: form, headers: { 'sec-fetch-site': 'same-origin', 'content-length': '900', ...headers } })
+  }
+  const three = Array<string>(3).fill('audio/webm;codecs=opus')
+  expect((await POST(round('hi', three, { 'sec-fetch-site': 'cross-site' }))).status).toBe(403)
+  expect((await POST(round('hi', three, { 'content-length': '9999999' }))).status).toBe(413)
+  for (const [code, types] of [['hi', three.slice(1)], ['hi', [...three, 'audio/webm']], ['hi', ['audio/webm', 'audio/webm', 'image/png']], ['constructor', three], ['gu', three]] as const) expect((await POST(round(code, [...types]))).status).toBe(400)
+  expect(heard).not.toHaveBeenCalled()
+  expect(await (await POST(round('hi', three))).json()).toEqual({ heard: ['सुना', 'सुना', 'सुना'] })
+  expect(heard).toHaveBeenCalledTimes(3)
+})
