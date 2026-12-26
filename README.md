@@ -8,7 +8,7 @@ Whisper one harmless line, or show a photo. Six toys pass it on through a noisy 
 
 ## State
 
-Live: [afwaah.vercel.app](https://afwaah.vercel.app). Demo video: [83 seconds on X](https://x.com/RajKuma39078041/status/2136428337535029293).
+Live: [afwaah.vercel.app](https://afwaah.vercel.app). Demo video, 83 seconds: [in English or Hindi on the site](https://afwaah.vercel.app/demo), or on X [in English](https://x.com/RajKuma39078041/status/2136428337535029293) and [dubbed into Hindi](https://x.com/RajKuma39078041/status/2136531918216900854).
 
 You can whisper a line, type it, or use a photo of a headline, a sign or anything else, and the whole chain runs live on Sarvam. There is also a sample story that needs no key: its six lines were written by hand, spoken by Bulbul, and checked with Saaras.
 
@@ -41,7 +41,7 @@ The first version was built between 22 and 24 December, before the hackathon ope
 | Sarvam Translate | Passes a line on unchanged when no new version is good enough |
 | Voice Agents | Plays the news anchor in a live phone call, and decides when the visitor has put the rumour right |
 | Cowork: Managed Agents | Plans and runs a voice test for a visitor's app, using our crowd test as its tool |
-| Content Studio: Dubbing API | Dubs the demo's narrator into Hindi, in the same voice |
+| Content Studio: Dubbing API | Dubs the narrator of the [demo video](https://afwaah.vercel.app/demo) into Hindi, in the same voice. Switch the page to Hindi to hear it |
 
 The dub is made by `scripts/dub.mts`. Every other call is in `src/lib/sarvam.ts`.
 
@@ -82,7 +82,7 @@ The sample recordings are in `public/voices`. `npm run voices` makes them again.
 
 `npm run auditions` runs the page's audition on eight lines and saves `stress/auditions.json`. `npm run sample` records the saved voice test again. Both use credits.
 
-`npm run dub -- narration.wav hi-IN out` dubs a recording or video with Sarvam's Dubbing API and saves the new voice and its subtitles. It costs about ₹40 a minute. For the demo, only the narrator was dubbed: the toys keep their own languages.
+`npm run dub -- narration.wav hi-IN out` dubs a recording or video with Sarvam's Dubbing API and saves the new voice and its subtitles. It costs about ₹40 a minute. For the demo, only the narrator was dubbed: the toys keep their own languages. The Hindi captions in `public/demo/hi.vtt` also come from the dub, with product names and numbers tidied by hand.
 
 ## What the voices survive
 

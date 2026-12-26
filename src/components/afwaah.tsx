@@ -1,5 +1,5 @@
 'use client'
-import { ArrowLeft, AudioLines, Camera, Keyboard, Mic, Moon, Phone, Play, Send, SkipForward, Sun, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, AudioLines, Camera, Clapperboard, Keyboard, Mic, Moon, Phone, Play, Send, SkipForward, Sun, Volume2, VolumeX } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react'
@@ -51,7 +51,7 @@ const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], 
 type Mic = Awaited<ReturnType<typeof record>>
 /** Why there is no story: the server's reasons, and the two only the browser knows. */
 type Problem = Stop | 'nomic' | 'nophoto'
-type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended' | 'call' | 'test'
+type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended' | 'call' | 'test' | 'demo'
 
 export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scores }) {
   const [lang, setLang] = useState<Lang>('en')
@@ -125,11 +125,11 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
     setPhase(to)
     return mine.signal
   }
-  /** The voice test has its own address, so it can be shared. */
-  const turnTo = (to: 'home' | 'test') => {
+  /** The voice test and the demo have their own addresses, so they can be shared. */
+  const turnTo = (to: 'home' | 'test' | 'demo') => {
     voice.hush()
     clear(to)
-    history.replaceState(null, '', to === 'test' ? '/test' : '/')
+    history.replaceState(null, '', to === 'home' ? '/' : `/${to}`)
   }
   const listen = async () => {
     const signal = clear('home')
@@ -192,6 +192,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
     setPicked(i)
     world.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
   }
+  const aside = phase === 'test' || phase === 'demo'
   const listening = phase === 'voice' || phase === 'waiting'
   const shown = playing ? step : listening ? 0 : phase === 'call' ? LAST : picked
   const live = turns !== SAMPLE
@@ -222,7 +223,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
       <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { const [picked] = e.target.files ?? []; e.target.value = ''; if (picked) void show(picked) }} />
 
       <main className="flex flex-1 flex-col lg:justify-center lg:px-12 lg:pb-20">
-        <div ref={world} className={cn('world group relative shrink-0 cursor-grab transition-opacity duration-150 ease-out active:cursor-grabbing lg:absolute lg:inset-0 lg:h-auto', phase === 'test' ? 'h-[24svh]' : 'h-[52svh]', (broke || phase === 'test') && 'lg:opacity-30')}>
+        <div ref={world} className={cn('world group relative shrink-0 cursor-grab transition-opacity duration-150 ease-out active:cursor-grabbing lg:absolute lg:inset-0 lg:h-auto', aside ? 'h-[24svh]' : 'h-[52svh]', (broke || aside) && 'lg:opacity-30')}>
           {!broken && <div className="absolute inset-x-[8%] top-1/3 h-1/3 animate-pulse rounded-[50%] bg-muted group-has-data-ready:hidden motion-reduce:animate-none lg:right-[4%] lg:left-[40%]" />}
           {broken ? (
             <p className="absolute inset-0 grid place-items-center p-12 text-center text-muted-foreground lg:left-1/2">{t.broken}</p>
@@ -231,9 +232,19 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
           )}
         </div>
 
-        <section className="relative z-10 flex flex-col items-start gap-6 px-6 pb-12 lg:pointer-events-none lg:w-[38%] lg:p-0 lg:*:pointer-events-auto">
+        <section className={cn('relative z-10 flex flex-col items-start gap-6 px-6 pb-12 lg:pointer-events-none lg:p-0 lg:*:pointer-events-auto', phase === 'demo' ? 'lg:w-[62%]' : 'lg:w-[38%]')}>
           {phase === 'test' ? (
             <VoiceTest lang={lang} scores={scores} onWake={voice.wake} onPlay={voice.say} />
+          ) : phase === 'demo' ? (
+            <>
+              <h1 className="text-title font-bold text-balance lang-hi:leading-tight">{t.demoTitle}</h1>
+              {/* The narrator speaks the page's language. A new key makes the browser load the other video. */}
+              <video key={lang} controls playsInline preload="none" muted={muted} poster={`/demo/${lang}.jpg`} src={`/demo/${lang}.mp4`} aria-label={t.demo} className="aspect-video w-full rounded-lg bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring">
+                <track kind="captions" src={`/demo/${lang}.vtt`} srcLang={lang} label={lang === 'hi' ? 'हिन्दी' : 'English'} />
+              </video>
+              <p className="max-w-[60ch] text-muted-foreground">{t.demoNote}</p>
+              <Button variant="outline" onClick={() => turnTo('home')}><ArrowLeft />{t.back}</Button>
+            </>
           ) : playing ? (
             <>
               <Telling step={step} turn={turn} lang={lang} heard={heard} told={told} />
@@ -279,6 +290,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
                 <Button variant="outline" onClick={() => file.current?.click()}><Camera />{t.photo}</Button>
                 <Button variant="outline" onClick={() => clear('text')}><Keyboard />{t.type}</Button>
                 <Button variant="ghost" onClick={() => clear('playing', SAMPLE)}><Play />{t.play}</Button>
+                {phase === 'home' && <Button variant="ghost" onClick={() => turnTo('demo')}><Clapperboard />{t.demo}</Button>}
               </div>
               {phase === 'home' && <p className="max-w-[44ch] text-muted-foreground">{t.privacy} {t.note}</p>}
             </>
