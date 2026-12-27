@@ -28,14 +28,14 @@ After a live story, **What broke?** shows which words the crowd swallowed in eac
 
 The first version was built between 22 and 24 December, before the hackathon opened, and committed here on 25 December. Work continues through the build week.
 
-## Top Beta Tester Findings
+## What we found
 
-Full reproducible report with exact transcripts, caveats, and engineering suggestions: **[FEEDBACK.md](FEEDBACK.md)**.
+Full write-up with exact transcripts, caveats, and commands: [FEEDBACK.md](FEEDBACK.md).
 
-- **Tamil dropped to 58% on Sarvam's latest TTS model (+8 dB):** `15/26` (58%) vs Bulbul v4 Flash `18/26` (69%) and v3 `13/26` (50%). On `ta/mixed`, the latest model dropped **−28.6pp** (`5/7` → `3/7`).
-- **Silent time/number corruption in two independent Tamil runs:** on `"Bus number 47 at 8:35"`, the latest model produced `04:47` & `08:10` in `stress/results.json`, and **`8:30` repeated 3×** (`2/7`, 29%) in the playable saved test ([hear it live on `/test`](https://afwaah.vercel.app/test)), while v4 Flash kept both `47` and `8:35` (`6/7`, 86%). Outside Tamil, `latest` flipped Hindi `47 → 43` and `bulbul:v3` Telugu collapsed to `8/25` (**32%**).
-- **Speaker auditions overfit — "say it twice" won 8/8:** across 8 lines in fresh held-out crowds (`stress/auditions.json`), the starting speaker averaged **74.8%**, the audition winner **85.0%**, and the winner said twice **95.2%**. Two of eight winners regressed on fresh crowds (`ta/plain`, `mr/plain`). Hindi speaker `ashok_hi_character` won `ta/numbers` (**+50.0pp**), speaking Tamil in **8.00s** vs **4.88–5.68s** for native Tamil speakers.
-- **Human Ears at +10 dB (`src/lib/ears.json`):** Saaras averaged `73/117` (**62.4%**) across 18 playable clips — Hindi `83%`, Bengali `85%`, Kannada/Marathi `63%`, Telugu `61%`, and **Tamil `2/18` (11%)**.
+- At +8 dB, Tamil dropped to 58% (`15/26`) on Sarvam's latest TTS model, down from 69% (`18/26`) on Bulbul v4 Flash and 50% (`13/26`) on v3. `ta/mixed` fell 28.6 points (`5/7` to `3/7`).
+- On the Tamil line "Bus number 47 at 8:35", the latest model got the bus number or time wrong in two separate runs: `04:47` and `08:10` in `stress/results.json`, and `8:30` three times (`2/7`) in the playable saved test on [/test](https://afwaah.vercel.app/test). v4 Flash kept both `47` and `8:35` (`6/7`). In Hindi, the latest model flipped `47` to `43`. In Telugu, Bulbul v3 dropped to `8/25` (32%).
+- In eight speaker auditions checked in four fresh crowds (`stress/auditions.json`), the starting speaker averaged 74.8%, the winner averaged 85.0%, and the winner repeated twice hit 95.2%. Two of eight winners did worse in the fresh crowds (`ta/plain`, `mr/plain`). Hindi speaker `ashok_hi_character` won `ta/numbers` (+50.0 points), reading the line in 8.00 seconds vs 4.88 to 5.68 seconds for native Tamil speakers.
+- At +10 dB on the 18 Test your ears clips (`src/lib/ears.json`), Saaras caught `73/117` words (62.4%): Hindi 83%, Bengali 85%, Kannada and Marathi 63%, Telugu 61%, and Tamil `2/18` (11%).
 
 ![Tamil was the hardest to hear in a crowd](docs/voice-test.png)
 ![My test picked the wrong winner](docs/audition.png)
