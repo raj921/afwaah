@@ -11,6 +11,11 @@ export class Halt extends Error {
 }
 
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
+// The preview model's name is private, and Sarvam repeats it in its errors.
+const redact = (text: string) => {
+  const model = process.env.LATEST_VOICE_MODEL
+  return model ? text.replace(new RegExp(model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), 'latest') : text
+}
 
 /** Without a body it only asks, which is how a Document AI job is followed. */
 async function sarvam(path: string, body: object | FormData | undefined, signal: AbortSignal, retries = 4, wait = 400) {
@@ -23,12 +28,12 @@ async function sarvam(path: string, body: object | FormData | undefined, signal:
   })
   if (r.ok) return r.json()
   // Too busy is worth another try after a short, uneven wait that doubles, so many visitors do not all come back at once. A story plays more slowly than it is made, so waiting up to 18 seconds in all beats ending it.
-  if (retries && (r.status === 429 || r.status >= 500)) {
+  if (retries && !signal.aborted && (r.status === 429 || r.status >= 500)) {
     await pause(wait * (1 + Math.random() * 2))
+    signal.throwIfAborted()
     return sarvam(path, body, signal, retries - 1, wait * 2)
   }
-  // The preview model's name is private, and Sarvam repeats it in its errors.
-  const why = (await r.text()).replaceAll(process.env.LATEST_VOICE_MODEL || 'no preview model', 'latest')
+  const why = redact(await r.text())
   console.error(`Sarvam ${path} answered ${r.status}: ${why.slice(0, 300)}`)
   throw new Halt(r.status === 429 ? 'busy' : 'failed')
 }
@@ -97,7 +102,10 @@ export const chat = async (system: string, user: object, reply: object, temperat
   }
   // Gemma has its own limit and also writes all ten languages, so when Sarvam-105B is busy the story still grows.
   const { choices } = await sarvam('v1/chat/completions', { ...ask, model: 'sarvam-105b', reasoning_effort: null }, signal, 1)
-    .catch(() => sarvam('v2/chat/completions', { ...ask, model: 'gemma4' }, signal, retries))
+    .catch((error) => {
+      if (signal.aborted) throw error
+      return sarvam('v2/chat/completions', { ...ask, model: 'gemma4' }, signal, retries)
+    })
   try {
     return JSON.parse(choices[0].message.content)
   } catch {
@@ -127,12 +135,12 @@ type AgentEvent = { type: string; delta?: string; data?: { requestId: string; ca
 export async function cowork(path: string, body: object | undefined, signal: AbortSignal, once?: string): Promise<Response> {
   const r = await fetch(`https://chat.sarvamclaw.sarvam.ai/${path}`, {
     method: body ? 'POST' : 'GET',
-    headers: { authorization: `Bearer ${process.env.SARVAM_API_KEY}`, 'x-panja-origin': 'managed_agents', 'content-type': 'application/json', ...(once ? { 'idempotency-key': once } : {}) },
-    body: JSON.stringify(body),
-    signal,
+    headers: { authorization: `Bearer ${process.env.SARVAM_API_KEY}`, 'x-panja-origin': 'managed_agents', ...(body ? { 'content-type': 'application/json' } : {}), ...(once ? { 'idempotency-key': once } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
   })
   if (r.ok) return r
-  console.error(`Cowork answered ${r.status}: ${(await r.text()).slice(0, 300)}`)
+  console.error(`Cowork answered ${r.status}: ${redact(await r.text()).slice(0, 300)}`)
   throw new Halt(r.status === 429 ? 'busy' : 'failed')
 }
 
@@ -143,7 +151,12 @@ export async function working(r: Response) {
   for await (const line of lines(r.body!)) {
     const data = line.startsWith('data:') ? line.slice(5).trim() : ''
     if (!data || data === '[DONE]') continue
-    const event: AgentEvent = JSON.parse(data)
+    let event: AgentEvent
+    try {
+      event = JSON.parse(data)
+    } catch {
+      continue
+    }
     if (event.type === 'error') throw new Halt('failed')
     if (event.type === 'text-delta') said += event.delta
     if (event.type === 'data-function-call-request') waiting = event.data
@@ -158,7 +171,7 @@ export async function line(signal: AbortSignal): Promise<string> {
     signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
   })
   if (!r.ok) {
-    console.error(`Sarvam's voice agent answered ${r.status}: ${(await r.text()).slice(0, 300)}`)
+    console.error(`Sarvam's voice agent answered ${r.status}: ${redact(await r.text()).slice(0, 300)}`)
     throw new Halt(r.status === 429 ? 'busy' : 'failed')
   }
   const url = new URL((await r.json()).url)

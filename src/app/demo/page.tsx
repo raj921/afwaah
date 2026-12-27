@@ -3,9 +3,26 @@ import { Afwaah } from '@/components/afwaah'
 import { type Row, scores } from '@/lib/scores'
 import results from '../../../stress/results.json'
 
+const TITLE = 'Afwaah: the demo in 83 seconds'
+const DESCRIPTION = 'How one harmless line becomes a rumour in six Indian languages. The narrator speaks English or Hindi.'
+
 export const metadata: Metadata = {
-  title: 'Afwaah: the demo in 83 seconds',
-  description: 'How one harmless line becomes a rumour in six Indian languages. The narrator speaks English or Hindi.',
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'Afwaah',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: '/demo',
+    images: [{ url: '/demo/en.jpg', width: 1280, height: 720, alt: 'Afwaah demo video' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/demo/en.jpg'],
+  },
 }
 
 export default function Page() {

@@ -32,8 +32,10 @@ export function closed(request: Request): [Stop, number] | null {
 export function refused(request: Request, largest: number): [Stop, number] | null {
   const no = closed(request)
   if (no) return no
-  const size = Number(request.headers.get('content-length'))
-  return !size || size > largest ? ['unclear', 413] : null
+  const raw = request.headers.get('content-length')
+  if (raw === null) return null
+  const size = Number(raw)
+  return Number.isNaN(size) || size < 0 || size > largest ? ['unclear', 413] : null
 }
 export const visitor = (request: Request) => request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local'
 

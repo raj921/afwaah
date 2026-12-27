@@ -14,9 +14,13 @@ import { Button } from './ui/button'
 /** One real test, kept by `npm run sample`, for when the live one is off. */
 const SAVED = '/voices/test/sample.json'
 type Found = { text: string; code: string; goes: Go[]; steps?: Step[] }
+export type AuditionRow = { code: string; kind: string; line: string; first: string; best: string; before: number; after: number; twice: number }
+
+const pct = (share: number) => Math.round(share * 100)
+const avg = (rows: AuditionRow[], pick: (r: AuditionRow) => number) => pct(rows.reduce((sum, r) => sum + pick(r), 0) / rows.length)
 
 /** Anyone can put the Bulbul versions in the same crowd, with their own line, and hear and see what is left. */
-export function VoiceTest({ lang, scores, onWake, onPlay, onListen }: { lang: Lang; scores: Scores; onWake: () => void; onPlay: (clip: string) => void; onListen: (clip: string) => Promise<boolean> }) {
+export function VoiceTest({ lang, scores, auditions, onWake, onPlay, onListen }: { lang: Lang; scores: Scores; auditions?: AuditionRow[]; onWake: () => void; onPlay: (clip: string) => void; onListen: (clip: string) => Promise<boolean> }) {
   const t = COPY[lang]
   const [line, setLine] = useState<string | null>(null)
   const [code, setCode] = useState('hi')
@@ -64,10 +68,11 @@ export function VoiceTest({ lang, scores, onWake, onPlay, onListen }: { lang: La
   if (found) {
     const goes = found.goes.map((go) => {
       const marks = survived(go.said, go.heard)
-      return { ...go, marks, kept: marks.filter((m) => m.kept).length }
+      const kept = marks.filter((m) => m.kept).length
+      return { ...go, marks, kept, share: marks.length ? kept / marks.length : 0 }
     })
-    const most = Math.max(...goes.map((g) => g.kept / g.marks.length))
-    const winners = goes.filter((g) => g.kept / g.marks.length === most).map((g) => name(g.model))
+    const most = Math.max(...goes.map((g) => g.share))
+    const winners = goes.filter((g) => g.share === most).map((g) => name(g.model))
     return (
       <>
         <h1 role="status" className="text-title font-bold text-balance lang-hi:leading-tight">{winners.length === goes.length ? t.tie : t.winner(new Intl.ListFormat(lang).format(winners))}</h1>
@@ -108,6 +113,7 @@ export function VoiceTest({ lang, scores, onWake, onPlay, onListen }: { lang: La
           <Button type="submit"><Send />{t.runTest}</Button>
           <Button variant="outline" onClick={() => void replay()}><Play />{t.saved}</Button>
         </div>
+        <p className="max-w-[44ch] text-muted-foreground">{t.savedNote}</p>
       </form>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" onClick={() => setEars(true)}><Ear />{t.earsOpen}</Button>
@@ -125,12 +131,44 @@ export function VoiceTest({ lang, scores, onWake, onPlay, onListen }: { lang: La
           {scores.map((row) => (
             <tr key={row.code} className={row.code ? undefined : 'border-t-2 border-edge font-semibold'}>
               <th scope="row" className="py-2 font-semibold whitespace-nowrap">{row.code ? TONGUES[row.code][lang] : t.all}</th>
-              {row.kept.map((n, i) => <td key={i} className="py-2 pl-4 text-right">{n}%</td>)}
+              {row.kept.map((n, i) => <td key={i} className="py-2 pl-4 text-right">{n === null ? '—' : `${n}%`}</td>)}
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="max-w-[44ch] text-muted-foreground">{t.fair} {t.small}</p>
+      <p className="max-w-[44ch] text-muted-foreground">{t.fair} {t.small} {t.caveat}</p>
+      {auditions && auditions.length > 0 && (
+        <>
+          <table className="w-full max-w-[34rem] text-left tabular-nums">
+            <caption className="pb-2 text-left text-muted-foreground">{t.auditionTable}</caption>
+            <thead>
+              <tr className="border-b-2 border-edge align-bottom">
+                <td />
+                <th scope="col" className="py-2 pl-4 text-right font-semibold">{t.auditionFirst}</th>
+                <th scope="col" className="py-2 pl-4 text-right font-semibold">{t.auditionWinner}</th>
+                <th scope="col" className="py-2 pl-4 text-right font-semibold">{t.auditionTwice}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {auditions.map((r) => (
+                <tr key={`${r.code}-${r.kind}`}>
+                  <th scope="row" className="py-2 font-semibold whitespace-nowrap">{TONGUES[r.code]?.[lang] ?? r.code} <span className="font-normal text-muted-foreground">({t[r.kind === 'numbers' ? 'kind_numbers' : 'kind_plain']})</span></th>
+                  <td className="py-2 pl-4 text-right">{pct(r.before)}%</td>
+                  <td className={r.after < r.before ? 'py-2 pl-4 text-right text-rumour' : 'py-2 pl-4 text-right'}>{pct(r.after)}%</td>
+                  <td className="py-2 pl-4 text-right">{pct(r.twice)}%</td>
+                </tr>
+              ))}
+              <tr className="border-t-2 border-edge font-semibold">
+                <th scope="row" className="py-2 font-semibold whitespace-nowrap">{t.auditionAll}</th>
+                <td className="py-2 pl-4 text-right">{avg(auditions, (r) => r.before)}%</td>
+                <td className="py-2 pl-4 text-right">{avg(auditions, (r) => r.after)}%</td>
+                <td className="py-2 pl-4 text-right">{avg(auditions, (r) => r.twice)}%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="max-w-[44ch] text-muted-foreground">{t.auditionNote}</p>
+        </>
+      )}
     </>
   )
 }

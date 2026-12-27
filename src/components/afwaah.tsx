@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
 import { Button } from './ui/button'
 import { Call } from './call'
 import { Marks } from './marks'
-import { VoiceTest } from './voice-test'
+import { type AuditionRow, VoiceTest } from './voice-test'
 import { type Mic, Whispering } from './whispering'
 
 const World = dynamic(() => import('./world/scene'), {
@@ -54,7 +54,7 @@ const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], 
 type Problem = Stop | 'nomic' | 'nophoto'
 type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended' | 'call' | 'test' | 'demo'
 
-export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scores }) {
+export function Afwaah({ start = 'home', scores, auditions }: { start?: Phase; scores: Scores; auditions?: AuditionRow[] }) {
   const [lang, setLang] = useState<Lang>('en')
   const [phase, setPhase] = useState<Phase>(start)
   const [turns, setTurns] = useState(SAMPLE)
@@ -106,6 +106,20 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
   useEffect(() => () => { void mic?.stop() }, [mic])
   useEffect(() => () => run.current?.abort(), [])
   useEffect(() => () => { if (photo) URL.revokeObjectURL(photo) }, [photo])
+  useEffect(() => { document.documentElement.lang = lang }, [lang])
+  useEffect(() => {
+    const syncTitle = (to: Phase) => {
+      document.title = to === 'test' ? t.titleTest : to === 'demo' ? t.titleDemo : t.titleHome
+    }
+    syncTitle(phase)
+    const onPop = () => {
+      const next: Phase = location.pathname === '/test' ? 'test' : location.pathname === '/demo' ? 'demo' : 'home'
+      setPhase(next)
+      syncTitle(next)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [phase, t.titleHome, t.titleTest, t.titleDemo])
   const fail = useCallback(() => setBroken(true), [])
 
   /** Clears the stage. Whatever was still on its way for the last story is dropped. */
@@ -131,6 +145,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
     voice.hush()
     clear(to)
     history.replaceState(null, '', to === 'home' ? '/' : `/${to}`)
+    document.title = to === 'test' ? t.titleTest : to === 'demo' ? t.titleDemo : t.titleHome
   }
   /** For the ear test, which makes no sense with the sound off. Says whether the clip played to its end. */
   const listenOnce = (clip: string) => {
@@ -154,9 +169,21 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
   }
   const tell = async (whisper: Promise<Blob> | Blob | string) => {
     const signal = clear('waiting')
+    let input: Blob | string
+    try {
+      input = await whisper
+    } catch (error) {
+      console.warn('Could not read the recording.', error)
+      if (!signal.aborted) {
+        setStop('failed')
+        setPhase(typeof whisper === 'string' ? 'text' : 'home')
+      }
+      return
+    }
+    if (signal.aborted) return
     let count = 0
     let end: Stop | null = null
-    for await (const news of spread(await whisper, signal, second.current)) {
+    for await (const news of spread(input, signal, second.current)) {
       if (signal.aborted) return
       if ('told' in news) setTold(news)
       else if ('stop' in news) end = news.stop
@@ -211,7 +238,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
   return (
     <div lang={lang} className="relative flex min-h-svh flex-col">
       <header className="relative z-10 flex h-20 items-center justify-between px-6 lg:px-12">
-        <span className="text-line font-bold">{lang === 'hi' ? 'अफ़वाह' : 'Afwaah'}</span>
+        <button type="button" onClick={() => turnTo('home')} className="cursor-pointer text-line font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring">{lang === 'hi' ? 'अफ़वाह' : 'Afwaah'}</button>
         <div className="flex gap-1 rounded-full bg-background p-1 max-sm:-mr-4 max-sm:gap-0 max-sm:*:px-2">
           <Button variant="ghost" onClick={() => turnTo(phase === 'test' ? 'home' : 'test')}>{phase === 'test' ? t.story : t.test}</Button>
           <Button variant="ghost" lang={lang === 'en' ? 'hi' : 'en'} onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}>
@@ -241,13 +268,13 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
 
         <section className={cn('relative z-10 flex flex-col items-start gap-6 px-6 pb-12 lg:pointer-events-none lg:p-0 lg:*:pointer-events-auto', phase === 'demo' ? 'lg:w-[62%]' : 'lg:w-[38%]')}>
           {phase === 'test' ? (
-            <VoiceTest lang={lang} scores={scores} onWake={voice.wake} onPlay={voice.say} onListen={listenOnce} />
+            <VoiceTest lang={lang} scores={scores} auditions={auditions} onWake={voice.wake} onPlay={voice.say} onListen={listenOnce} />
           ) : phase === 'demo' ? (
             <>
               <h1 className="text-title font-bold text-balance lang-hi:leading-tight">{t.demoTitle}</h1>
               {/* The narrator speaks the page's language. A new key makes the browser load the other video. */}
-              <video key={lang} controls playsInline preload="none" muted={muted} poster={`/demo/${lang}.jpg`} src={`/demo/${lang}.mp4`} aria-label={t.demo} className="aspect-video w-full rounded-lg bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring">
-                <track kind="captions" src={`/demo/${lang}.vtt`} srcLang={lang} label={lang === 'hi' ? 'हिन्दी' : 'English'} />
+              <video key={lang} controls playsInline preload="metadata" muted={muted} poster={`/demo/${lang}.jpg`} src={`/demo/${lang}.mp4`} aria-label={t.demo} className="aspect-video w-full rounded-lg bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring">
+                <track default kind="captions" src={`/demo/${lang}.vtt`} srcLang={lang} label={lang === 'hi' ? 'हिन्दी' : 'English'} />
               </video>
               <p className="max-w-[60ch] text-muted-foreground">{t.demoNote}</p>
               <Button variant="outline" onClick={() => turnTo('home')}><ArrowLeft />{t.back}</Button>
@@ -311,7 +338,7 @@ export function Afwaah({ start = 'home', scores }: { start?: Phase; scores: Scor
 function Typing({ lang, stop, line, onLine, onSend, onCancel }: { lang: Lang; stop: Problem | null; line: string; onLine: (line: string) => void; onSend: (line: string) => void; onCancel: () => void }) {
   const t = COPY[lang]
   return (
-    <form className="flex w-full max-w-[34rem] flex-col items-start gap-6" onSubmit={(e) => { e.preventDefault(); onSend(line.trim()) }}>
+    <form className="flex w-full max-w-[34rem] flex-col items-start gap-6" onSubmit={(e) => { e.preventDefault(); const clean = line.trim(); if (clean.length >= 5) onSend(clean) }}>
       <label htmlFor="line" className="text-title font-bold text-balance">{t.field}</label>
       {stop && <p role="alert" className="text-lead">{t[stop]}</p>}
       <input id="line" autoFocus required minLength={5} maxLength={100} autoComplete="off" value={line} onChange={(e) => onLine(e.target.value)} placeholder={t.example} className="h-14 w-full rounded-lg border-2 border-edge bg-background px-4 text-lead outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring" />

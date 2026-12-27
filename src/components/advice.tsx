@@ -40,11 +40,13 @@ export function Advice({ lang, onWake, onPlay, onBack }: { lang: Lang; onWake: (
 
   const name = (model: string) => (model === 'latest' ? t.latest : NAMES[model])
   // Adding up what each voice kept is ours to do, not the agent's.
-  const totals = (trials[0]?.voices ?? []).map(({ model }) => {
+  const models = [...new Set(trials.flatMap((l) => l.voices.map((v) => v.model)))]
+  const totals = models.map((model) => {
     const kept = trials.flatMap((l) => l.voices.filter((v) => v.model === model).map((v) => v.kept))
     return { model, kept: kept.reduce((sum, n) => sum + n, 0) / kept.length }
   })
   const best = totals.length ? totals.reduce((top, v) => (v.kept > top.kept ? v : top)) : null
+  const stopText = (why: Stop) => (why === 'unclear' ? t.app_unclear : why === 'busy' ? t.test_busy : why === 'unsafe' || why === 'named' ? t[why] : t.failed)
 
   if (!busy && !trials.length) {
     return (
@@ -52,7 +54,7 @@ export function Advice({ lang, onWake, onPlay, onBack }: { lang: Lang; onWake: (
         <h1 className="text-title font-bold text-balance lang-hi:leading-tight">{t.appTitle}</h1>
         <p className="max-w-[44ch] text-lead text-muted-foreground">{t.appLede}</p>
         <form className="flex w-full max-w-[34rem] flex-col items-start gap-4" onSubmit={(e) => { e.preventDefault(); void ask() }}>
-          {stop && <p role="alert" className="text-lead">{stop === 'unclear' ? t.app_unclear : stop === 'busy' ? t.test_busy : t[stop]}</p>}
+          {stop && <p role="alert" className="text-lead">{stopText(stop)}</p>}
           <label className="flex w-full flex-col gap-2">{t.appField}
             <input required minLength={5} maxLength={100} autoComplete="off" value={text} onChange={(e) => setApp(e.target.value)} className="h-14 w-full rounded-lg border-2 border-edge bg-background px-4 text-lead outline-none focus-visible:ring-3 focus-visible:ring-ring" />
           </label>
@@ -69,10 +71,10 @@ export function Advice({ lang, onWake, onPlay, onBack }: { lang: Lang; onWake: (
       <h1 role="status" className="text-title font-bold text-balance lang-hi:leading-tight">{busy || !best ? t.appBusy : t.appBest(name(best.model), percent(best.kept))}</h1>
       <p className="text-lead text-muted-foreground">{text}</p>
       {advice && <p className="max-w-[44ch] text-lead">{advice}</p>}
-      {stop && <p role="alert" className="text-lead">{stop === 'busy' ? t.test_busy : t.failed}</p>}
+      {stop && <p role="alert" className="text-lead">{stopText(stop)}</p>}
       <ol className="flex w-full max-w-[34rem] flex-col gap-6">
-        {trials.map((l) => (
-          <li key={l.text} className="flex flex-col gap-2">
+        {trials.map((l, i) => (
+          <li key={`${l.text}-${i}`} className="flex flex-col gap-2">
             <p lang={spoken(l.code)} className="text-line">{l.line}</p>
             <p className="text-muted-foreground">{l.text} ({TONGUES[l.code][lang]})</p>
             <ul>

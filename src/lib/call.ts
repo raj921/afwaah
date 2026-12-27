@@ -46,7 +46,12 @@ export async function ring(story: Story, voice: Voice, signal: AbortSignal, onSa
         ears.port.onmessage = ({ data }) => send('client.media.audio_chunk', { audio_base64: toBase64(data), format: 'audio/wav', sample_rate: RATE })
       }
       line.onmessage = ({ data }) => {
-        const news = JSON.parse(data)
+        let news
+        try {
+          news = JSON.parse(data)
+        } catch {
+          return
+        }
         if (news.type === 'server.system.ping') send('client.system.pong')
         // Its label says 8 kHz, but the sound comes at the rate we asked for.
         else if (news.type === 'server.media.audio_chunk' && news.audio_base64) voice.follow(fromBase64(news.audio_base64), RATE)

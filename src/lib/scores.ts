@@ -4,7 +4,11 @@ import { survived } from './broke'
 export type Row = { model: string; code: string; kind: string; line: string; under: number | null; heard: string }
 
 /** Saaras may write "laptop" in Hindi letters or "8:35" in words. That is spelling, not noise, so noisy listens are compared with what it wrote when there was no crowd. */
-const marks = (all: Row[], r: Row) => survived(r.under === null ? r.line : all.find((c) => c.under === null && c.model === r.model && c.line === r.line)!.heard, r.heard)
+const marks = (all: Row[], r: Row) => {
+  if (r.under === null) return survived(r.line, r.heard)
+  const clean = all.find((c) => c.under === null && c.model === r.model && c.code === r.code && c.kind === r.kind && c.line === r.line)
+  return clean ? survived(clean.heard, r.heard) : []
+}
 
 /** The percentage of words that got through in the rows `pick` chooses, or null when it chooses none. */
 export function share(all: Row[], pick: (r: Row) => boolean) {

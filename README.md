@@ -28,6 +28,18 @@ After a live story, **What broke?** shows which words the crowd swallowed in eac
 
 The first version was built between 22 and 24 December, before the hackathon opened, and committed here on 25 December. Work continues through the build week.
 
+## Top Beta Tester Findings
+
+Full reproducible report with exact transcripts, caveats, and engineering suggestions: **[FEEDBACK.md](FEEDBACK.md)**.
+
+- **Tamil dropped to 58% on Sarvam's latest TTS model (+8 dB):** `15/26` (58%) vs Bulbul v4 Flash `18/26` (69%) and v3 `13/26` (50%). On `ta/mixed`, the latest model dropped **−28.6pp** (`5/7` → `3/7`).
+- **Silent time/number corruption in two independent Tamil runs:** on `"Bus number 47 at 8:35"`, the latest model produced `04:47` & `08:10` in `stress/results.json`, and **`8:30` repeated 3×** (`2/7`, 29%) in the playable saved test ([hear it live on `/test`](https://afwaah.vercel.app/test)), while v4 Flash kept both `47` and `8:35` (`6/7`, 86%). Outside Tamil, `latest` flipped Hindi `47 → 43` and `bulbul:v3` Telugu collapsed to `8/25` (**32%**).
+- **Speaker auditions overfit — "say it twice" won 8/8:** across 8 lines in fresh held-out crowds (`stress/auditions.json`), the starting speaker averaged **74.8%**, the audition winner **85.0%**, and the winner said twice **95.2%**. Two of eight winners regressed on fresh crowds (`ta/plain`, `mr/plain`). Hindi speaker `ashok_hi_character` won `ta/numbers` (**+50.0pp**), speaking Tamil in **8.00s** vs **4.88–5.68s** for native Tamil speakers.
+- **Human Ears at +10 dB (`src/lib/ears.json`):** Saaras averaged `73/117` (**62.4%**) across 18 playable clips — Hindi `83%`, Bengali `85%`, Kannada/Marathi `63%`, Telugu `61%`, and **Tamil `2/18` (11%)**.
+
+![Tamil was the hardest to hear in a crowd](docs/voice-test.png)
+![My test picked the wrong winner](docs/audition.png)
+
 ## Sarvam products
 
 | Product | What it does here |
@@ -158,3 +170,7 @@ The country is fictional. Reach and speed are choices made for the story, not me
 - "Send update" form: email used on Luma (required), name, team name, Discord username, GitHub repo, live link, demo video, Sarvam products used.
 - "Add post" form: email (required), post link (required). Tag @SarvamAI and @SarvamForDevs, and add #SarvamYearEndHackathon.
 - Needed: public GitHub repo, README with setup steps, live link or demo video.
+
+## License
+
+Released under the [MIT License](LICENSE). See [FEEDBACK.md](FEEDBACK.md) for the full Beta Tester report.

@@ -33,15 +33,18 @@ export function Audition({ lang, text, code, saved, onWake, onPlay, onBack }: { 
 
   /** Bulbul's speaker names look like "suchitra_kn_narration". */
   const label = (id: string) => {
-    const [, tongue, style] = id.split('_')
-    return t.speaker(called(id), style, TONGUES[tongue][lang])
+    const [, tongue = '', style = ''] = id.split('_')
+    const tongueName = TONGUES[tongue]?.[lang] ?? (tongue === 'or' ? TONGUES.od?.[lang] : undefined) ?? tongue
+    const styleKey = `style_${style}` as keyof typeof t
+    const styleName = typeof t[styleKey] === 'string' ? t[styleKey] : style
+    return t.speaker(called(id), styleName, tongueName)
   }
-  const first = readings[0]?.speaker
+  const first = readings[0]?.speaker ?? ''
   // Some people recorded more than one style, and then the name alone says too little.
-  const brief = proof && called(proof.best) === called(first) ? label : called
+  const brief = proof && first && called(proof.best) === called(first) ? label : called
   const better = proof && proof.after > proof.before
   const pick = proof && (better ? proof.best : first)
-  const result = proof && (proof.best === first ? t.clearest(called(first), percent(proof.before))
+  const result = proof && first && (proof.best === first ? t.clearest(called(first), percent(proof.before))
     : (better ? t.clearer : t.unproven)(brief(proof.best), percent(proof.after), brief(first), percent(proof.before)))
 
   return (

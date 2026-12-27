@@ -13,9 +13,25 @@ const mlym = Anek_Malayalam({ variable: '--font-mlym', subsets: ['malayalam'], a
 const gujr = Anek_Gujarati({ variable: '--font-gujr', subsets: ['gujarati'], axes: ['wdth'], preload: false })
 const guru = Anek_Gurmukhi({ variable: '--font-guru', subsets: ['gurmukhi'], axes: ['wdth'], preload: false })
 
+const TITLE = 'Afwaah: nobody lied, everyone changed one word'
+const DESCRIPTION = 'Follow one harmless line through six people, each speaking a different Indian language, until a whole toy country believes it.'
+
 export const metadata: Metadata = {
-  title: 'Afwaah: nobody lied, everyone changed one word',
-  description: 'Follow one harmless line through six people, each speaking a different Indian language, until a whole toy country believes it.',
+  metadataBase: new URL('https://afwaah.vercel.app'),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'Afwaah',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 }
 
 // Night is the default because the story happens at night; a saved choice wins.

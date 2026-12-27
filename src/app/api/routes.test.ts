@@ -84,3 +84,35 @@ test('/api/ears takes one recording for each clip, and pays for nothing else', a
   expect(await (await POST(round('hi', three))).json()).toEqual({ heard: ['सुना', 'सुना', 'सुना'] })
   expect(heard).toHaveBeenCalledTimes(3)
 })
+
+test('/api/rumour checks input, allows chunked requests, and streams valid text', async () => {
+  const { POST } = await import('./rumour/route')
+  const sendForm = (form: FormData, headers: Record<string, string> = {}) =>
+    new Request('http://localhost/api', { method: 'POST', body: form, headers: { 'sec-fetch-site': 'same-origin', ...headers } })
+
+  const badType = new FormData()
+  badType.set('file', new Blob(['nope'], { type: 'text/plain' }), 'note.txt')
+  expect((await POST(sendForm(badType))).status).toBe(400)
+  expect((await POST(sendForm(new FormData()))).status).toBe(400)
+
+  const big = new FormData()
+  big.set('text', 'The milkman came late')
+  expect((await POST(sendForm(big, { 'content-length': '2000000' }))).status).toBe(413)
+  expect((await POST(sendForm(big, { 'content-length': 'abc' }))).status).toBe(413)
+  expect(asked).not.toHaveBeenCalled()
+
+  // No content-length header (chunked upload) should not be rejected with 413.
+  const ok = await POST(sendForm(big))
+  expect(ok.status).toBe(200)
+  expect(ok.headers.get('content-type')).toContain('application/x-ndjson')
+  await ok.text()
+})
+
+test('scores matches clean baseline by code and kind, and tolerates a missing clean row', async () => {
+  const { share } = await import('@/lib/scores')
+  const rows = [
+    { model: 'bulbul:v4-flash', code: 'hi', kind: 'plain', line: 'a b', under: null, heard: 'a b' },
+    { model: 'bulbul:v4-flash', code: 'ta', kind: 'plain', line: 'a b', under: 8, heard: 'a b' },
+  ]
+  expect(share(rows, (r) => r.under === 8)).toBeNull()
+})

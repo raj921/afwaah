@@ -48,7 +48,7 @@ let hired: Promise<string> | undefined
 export async function* advise(app: string, lang: Lang, signal: AbortSignal): AsyncGenerator<Finding> {
   try {
     if (!(await judge(app, signal)).safe) throw new Halt('unsafe')
-    hired ??= hire(signal).catch((error) => {
+    hired ??= hire(AbortSignal.timeout(15_000)).catch((error) => {
       hired = undefined
       throw error
     })
