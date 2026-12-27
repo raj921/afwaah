@@ -101,11 +101,30 @@ Two winners did worse in the fresh crowds: `ta/plain` (-14.3 points) and `mr/pla
 
 The Hindi speaker `ashok_hi_character` won both `ta/numbers` (+50.0 points) and `kn/numbers` (+4.2 points). In the saved Tamil clips in `public/voices/test/`, Ashok takes 8.00 seconds to read the sentence. The native Tamil speakers take 4.88 to 5.68 seconds (`aravind_ta_ads` 4.96s, `aravind_ta_suspense` 5.36s, `vijay_ta_narration` 4.88s, `gokul_ta_narration` 5.52s, `suchitra_kn_narration` 5.68s).
 
-Saying the line twice beat or tied the first speaker on all 8 lines (85.7% to 100.0%). A speaking-pace control in the app (Afwaah does not pass `pace` in `src/lib/sarvam.ts` yet) would let us check whether a slower native speaker matches that gain.
+Saying the line twice beat or tied the first speaker on all 8 lines (85.7% to 100.0%).
 
 ![My test picked the wrong winner](docs/audition.png)
 
-## 5. Human ears vs Saaras at +10 dB
+## 5. Testing the pace guess directly
+
+I ran a follow-up on 27 December to see if slowing down `aravind_ta_suspense` matches `ashok_hi_character` on the same Tamil bus line (`47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.`) in four seeded crowds at +8 dB (`stress/pace.json`, seeds `101`, `202`, `303`, `404`).
+
+| Model | Speaker | Pace | Length | Words matched | Got 8:35 right |
+| --- | --- | ---: | ---: | ---: | --- |
+| Sarvam's latest TTS model | `aravind_ta_suspense` | 1.0 | 6.24s | `12/28` (43%) | 2 of 4 crowds |
+| Sarvam's latest TTS model | `aravind_ta_suspense` | 0.75 | 8.29s | `13/28` (46%) | 2 of 4 crowds |
+| Sarvam's latest TTS model | `aravind_ta_suspense` | 0.65 | 9.32s | `7/28` (25%) | 0 of 4 crowds |
+| Sarvam's latest TTS model | `ashok_hi_character` | 1.0 | 7.68s | `23/28` (82%) | 4 of 4 crowds |
+| Bulbul v4 Flash | `aravind_ta_suspense` | 1.0 | 6.16s | `9/28` (32%) | 3 of 4 crowds |
+| Bulbul v4 Flash | `aravind_ta_suspense` | 0.75 | 7.23s | `18/28` (64%) | 4 of 4 crowds |
+
+Two things stood out:
+- Slowing Bulbul v4 Flash to `0.75` doubled the Tamil score from `9/28` (32%) to `18/28` (64%) and kept `8:35` in all four crowds, though `47` turned into `47-8` and `4-7` in two of them.
+- Slowing the latest model did not close the gap. At `0.75` (8.29s), `aravind_ta_suspense` was slower than `ashok_hi_character` (7.68s) and still scored 46% vs 82%. At `0.65` (9.32s), it fell to 25% and turned `47` into `37-8-2023`, losing `8:35` in all four crowds.
+
+Pace helps on `bulbul:v4-flash`, up to a point, but it does not explain why `ashok_hi_character` beats the native Tamil speaker by so much on the latest model. That points to the voice itself, not just speed. `src/lib/sarvam.ts` now accepts an optional `pace` parameter in `speak()` for further testing.
+
+## 6. Human ears vs Saaras at +10 dB
 
 The 18 clips in `src/lib/ears.json` are `bulbul:v4-flash`, 16 kHz mono WAV, 2.16 to 5.04 seconds, saved under `public/voices/ears/`. I pushed the crowd from +8 dB to +10 dB because at +8 dB Saaras caught every Hindi word, so no visitor could beat it.
 
@@ -121,7 +140,7 @@ The 18 clips in `src/lib/ears.json` are `bulbul:v4-flash`, 16 kHz mono WAV, 2.16
 
 On the plain Tamil clip at +10 dB, Saaras turned `"என் பக்கத்து வீட்டுக்காரர் நேற்று புதிய விசிறி வாங்கினார்."` into `"இப்பொழுது நீங்க."` (0 of 7 words).
 
-## 6. Scoring and API notes
+## 7. Scoring and API notes
 
 A few things worth knowing when reading these numbers or integrating the APIs:
 

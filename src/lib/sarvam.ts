@@ -81,8 +81,8 @@ export async function scene(photo: Blob, signal: AbortSignal): Promise<string> {
 }
 
 /** Speaks a line as a 16-bit WAV, which is what `crowd` can mix. */
-export async function speak(line: string, code: string, model: string, speaker: string | undefined, signal: AbortSignal): Promise<string> {
-  const { audios } = await sarvam('text-to-speech', { text: line, language_code: code, model, speaker, output_audio_codec: 'wav', speech_sample_rate: 16000 }, signal)
+export async function speak(line: string, code: string, model: string, speaker: string | undefined, signal: AbortSignal, pace?: number): Promise<string> {
+  const { audios } = await sarvam('text-to-speech', { text: line, language_code: code, model, speaker, ...(pace === undefined ? {} : { pace }), output_audio_codec: 'wav', speech_sample_rate: 16000 }, signal)
   return audios[0]
 }
 
