@@ -14,6 +14,7 @@
     "sample": "npx -y tsx --env-file=.env scripts/sample.mts",
     "auditions": "npx -y tsx --env-file=.env scripts/auditions.mts",
     "ears": "npx -y tsx --env-file=.env scripts/ears.mts",
+    "pace": "npx -y tsx --env-file=.env scripts/pace.mts",
     "dub": "npx -y tsx --env-file=.env scripts/dub.mts"
   },
   "dependencies": {

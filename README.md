@@ -1,5 +1,7 @@
 # Afwaah
 
+[![Checks](https://github.com/raj921/afwaah/actions/workflows/checks.yml/badge.svg)](https://github.com/raj921/afwaah/actions/workflows/checks.yml)
+
 Whisper one harmless line, or show a photo. Six toys pass it on through a noisy crowd, each in a different Indian language, and each changes a word. By the end, a whole toy country believes something else.
 
 ![The toy country at night](docs/night.jpg)
@@ -36,7 +38,7 @@ Full write-up with exact transcripts, caveats, and commands: [FEEDBACK.md](FEEDB
 - On the Tamil line "Bus number 47 at 8:35", the latest model got the bus number or time wrong in two separate runs: `04:47` and `08:10` in `stress/results.json`, and `8:30` three times (`2/7`) in the playable saved test on [/test](https://afwaah.vercel.app/test). v4 Flash kept both `47` and `8:35` (`6/7`). In Hindi, the latest model flipped `47` to `43`. In Telugu, Bulbul v3 dropped to `8/25` (32%).
 - In eight speaker auditions checked in four fresh crowds (`stress/auditions.json`), the starting speaker averaged 74.8%, the winner averaged 85.0%, and the winner repeated twice hit 95.2%. Two of eight winners did worse in the fresh crowds (`ta/plain`, `mr/plain`). Hindi speaker `ashok_hi_character` won `ta/numbers` (+50.0 points), reading the line in 8.00 seconds vs 4.88 to 5.68 seconds for native Tamil speakers.
 - At +10 dB on the 18 Test your ears clips (`src/lib/ears.json`), Saaras caught `73/117` words (62.4%): Hindi 83%, Bengali 85%, Kannada and Marathi 63%, Telugu 61%, and Tamil `2/18` (11%).
-- In a follow-up pace test on that Tamil bus line (`stress/pace.json`, four seeded crowds at +8 dB), slowing `aravind_ta_suspense` to `pace: 0.75` doubled Bulbul v4 Flash from 32% to 64% and kept `8:35` in all four crowds. On the latest model, `0.75` barely moved (43% to 46%) and `0.65` fell to 25% (turning `47` into `37-8-2023`), while `ashok_hi_character` at normal `pace: 1.0` got 82% and kept both `47` and `8:35` in all four crowds. So speed helps v4 Flash, but voice choice matters more than speed on the latest model.
+- In a follow-up pace test on that Tamil bus line (`stress/pace.json`, four seeded crowds at +8 dB), we ran it twice (27 Dec and 28 Dec, playable clips live on [/test](https://afwaah.vercel.app/test)). Two results held in both runs: slowing the latest model to `0.65` dropped it to 25% (`7/28`), and Hindi speaker `ashok_hi_character` at normal `pace: 1.0` won both runs (82% on 27 Dec, and 4 of 4 crowds right on both `47` and `8:35` on 28 Dec, 80% literal because two crowds formatted the time as `08:35`). You can also switch between `1.0x` and `0.75x` in the live voice test.
 
 ![Tamil was the hardest to hear in a crowd](docs/voice-test.png)
 ![My test picked the wrong winner](docs/audition.png)

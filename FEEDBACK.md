@@ -107,22 +107,23 @@ Saying the line twice beat or tied the first speaker on all 8 lines (85.7% to 10
 
 ## 5. Testing the pace guess directly
 
-I ran a follow-up on 27 December to see if slowing down `aravind_ta_suspense` matches `ashok_hi_character` on the same Tamil bus line (`47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.`) in four seeded crowds at +8 dB (`stress/pace.json`, seeds `101`, `202`, `303`, `404`).
+I ran this test twice on the same Tamil bus line (`47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.`) in four seeded crowds at +8 dB (seeds `101`, `202`, `303`, `404`). The second run (28 December) is saved in `stress/pace.json` with playable clips in `public/voices/pace/` and on [/test](https://afwaah.vercel.app/test).
 
-| Model | Speaker | Pace | Length | Words matched | Got 8:35 right |
-| --- | --- | ---: | ---: | ---: | --- |
-| Sarvam's latest TTS model | `aravind_ta_suspense` | 1.0 | 6.24s | `12/28` (43%) | 2 of 4 crowds |
-| Sarvam's latest TTS model | `aravind_ta_suspense` | 0.75 | 8.29s | `13/28` (46%) | 2 of 4 crowds |
-| Sarvam's latest TTS model | `aravind_ta_suspense` | 0.65 | 9.32s | `7/28` (25%) | 0 of 4 crowds |
-| Sarvam's latest TTS model | `ashok_hi_character` | 1.0 | 7.68s | `23/28` (82%) | 4 of 4 crowds |
-| Bulbul v4 Flash | `aravind_ta_suspense` | 1.0 | 6.16s | `9/28` (32%) | 3 of 4 crowds |
-| Bulbul v4 Flash | `aravind_ta_suspense` | 0.75 | 7.23s | `18/28` (64%) | 4 of 4 crowds |
+| Model | Speaker | Pace | 27 Dec run | 28 Dec playable run | Length (28 Dec) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Bulbul v4 Flash | `aravind_ta_suspense` | 1.0 | `9/28` (32%) | `17/28` (61%) | 5.84s |
+| Bulbul v4 Flash | `aravind_ta_suspense` | 0.75 | `18/28` (64%) | `17/28` (61%) | 7.55s |
+| Sarvam's latest TTS model | `aravind_ta_suspense` | 1.0 | `12/28` (43%) | `10/28` (36%) | 5.12s |
+| Sarvam's latest TTS model | `aravind_ta_suspense` | 0.75 | `13/28` (46%) | `19/28` (68%) | 7.66s |
+| Sarvam's latest TTS model | `aravind_ta_suspense` | 0.65 | `7/28` (25%) | `7/28` (25%) | 7.24s |
+| Sarvam's latest TTS model | `ashok_hi_character` | 1.0 | `23/28` (82%) | `32/40` (80%) | 7.20s |
 
-Two things stood out:
-- Slowing Bulbul v4 Flash to `0.75` doubled the Tamil score from `9/28` (32%) to `18/28` (64%) and kept `8:35` in all four crowds, though `47` turned into `47-8` and `4-7` in two of them.
-- Slowing the latest model did not close the gap. At `0.75` (8.29s), `aravind_ta_suspense` was slower than `ashok_hi_character` (7.68s) and still scored 46% vs 82%. At `0.65` (9.32s), it fell to 25% and turned `47` into `37-8-2023`, losing `8:35` in all four crowds.
+What stayed true across both runs:
+- Slowing the latest model to `0.65` broke Tamil both times: `7/28` (25%) on 27 Dec (`47` became `37-8-2023`, lost `8:35` in all four crowds) and `7/28` (25%) on 28 Dec (hallucinated `"இந்தியன் ஓவர்சீஸ்"` and `"77 பேரும்"`, lost `8:35` in all four crowds).
+- `ashok_hi_character` at normal `pace: 1.0` won both runs. On 28 Dec it got both `47` and `8:35` (and every word of the sentence) right in all four crowds; its 80% literal score only lost 8 words because the clean baseline wrote `"8 மணி 35 நிமிடம்"` while two noisy crowds wrote `"08:35"`.
+- A single Tamil line swings widely between generations at `1.0` and `0.75` (for instance `aravind_ta_suspense` on v4 Flash moved from 32% to 61%, and `latest` at `0.75` moved from 46% to 68%), so a single test clip is not enough to judge a voice.
 
-Pace helps on `bulbul:v4-flash`, up to a point, but it does not explain why `ashok_hi_character` beats the native Tamil speaker by so much on the latest model. That points to the voice itself, not just speed. `src/lib/sarvam.ts` now accepts an optional `pace` parameter in `speak()` for further testing.
+`src/lib/sarvam.ts` accepts an optional `pace` parameter in `speak()`, and `/test` lets visitors toggle `1.0x` vs `0.75x` live or play all six saved 28 Dec clips without a key.
 
 ## 6. Human ears vs Saaras at +10 dB
 

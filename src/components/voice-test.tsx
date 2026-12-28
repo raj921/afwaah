@@ -15,15 +15,18 @@ import { Button } from './ui/button'
 const SAVED = '/voices/test/sample.json'
 type Found = { text: string; code: string; goes: Go[]; steps?: Step[] }
 export type AuditionRow = { code: string; kind: string; line: string; first: string; best: string; before: number; after: number; twice: number }
+export type PaceRow = { id: string; model: string; speaker: string; pace: number; seconds: number; kept: number; total: number; pct: number; clip: string }
 
 const pct = (share: number) => Math.round(share * 100)
 const avg = (rows: AuditionRow[], pick: (r: AuditionRow) => number) => pct(rows.reduce((sum, r) => sum + pick(r), 0) / rows.length)
+const speakerName = (id: string) => id[0].toUpperCase() + id.slice(1, id.indexOf('_'))
 
 /** Anyone can put the Bulbul versions in the same crowd, with their own line, and hear and see what is left. */
-export function VoiceTest({ lang, scores, auditions, onWake, onPlay, onListen }: { lang: Lang; scores: Scores; auditions?: AuditionRow[]; onWake: () => void; onPlay: (clip: string) => void; onListen: (clip: string) => Promise<boolean> }) {
+export function VoiceTest({ lang, scores, auditions, pace, onWake, onPlay, onListen }: { lang: Lang; scores: Scores; auditions?: AuditionRow[]; pace?: PaceRow[]; onWake: () => void; onPlay: (clip: string) => void; onListen: (clip: string) => Promise<boolean> }) {
   const t = COPY[lang]
   const [line, setLine] = useState<string | null>(null)
   const [code, setCode] = useState('hi')
+  const [speed, setSpeed] = useState<1 | 0.75>(1)
   const [busy, setBusy] = useState(false)
   const [stop, setStop] = useState<Stop | null>(null)
   const [found, setFound] = useState<Found | null>(null)
@@ -48,7 +51,7 @@ export function VoiceTest({ lang, scores, auditions, onWake, onPlay, onListen }:
     else setFound(news)
   }
   const ask = () => show(async (signal) => {
-    const news: Test = await (await fetch('/api/test', { method: 'POST', body: JSON.stringify({ text, code }), signal })).json()
+    const news: Test = await (await fetch('/api/test', { method: 'POST', body: JSON.stringify({ text, code, pace: speed }), signal })).json()
     return 'stop' in news ? news : { text, code, goes: news.goes }
   })
   const replay = () => show(async (signal) => (await fetch(SAVED, { signal })).json())
@@ -104,11 +107,19 @@ export function VoiceTest({ lang, scores, auditions, onWake, onPlay, onListen }:
           <label className="flex w-full flex-col gap-2">{t.testField}
             <input required minLength={5} maxLength={100} autoComplete="off" value={text} onChange={(e) => setLine(e.target.value)} className="h-14 w-full rounded-lg border-2 border-edge bg-background px-4 text-lead outline-none focus-visible:ring-3 focus-visible:ring-ring" />
           </label>
-          <label className="flex flex-col gap-2">{t.testTongue}
-            <select value={code} onChange={(e) => setCode(e.target.value)} className="h-14 w-full cursor-pointer rounded-lg border-2 border-edge bg-background px-4 text-lead outline-none focus-visible:ring-3 focus-visible:ring-ring">
-              {Object.entries(TONGUES).map(([c, name]) => <option key={c} value={c}>{name[lang]}</option>)}
-            </select>
-          </label>
+          <div className="flex flex-wrap gap-4">
+            <label className="flex flex-col gap-2">{t.testTongue}
+              <select value={code} onChange={(e) => setCode(e.target.value)} className="h-14 w-full cursor-pointer rounded-lg border-2 border-edge bg-background px-4 text-lead outline-none focus-visible:ring-3 focus-visible:ring-ring">
+                {Object.entries(TONGUES).map(([c, name]) => <option key={c} value={c}>{name[lang]}</option>)}
+              </select>
+            </label>
+            <label className="flex flex-col gap-2">{t.paceField}
+              <select value={speed} onChange={(e) => setSpeed(Number(e.target.value) === 0.75 ? 0.75 : 1)} className="h-14 w-full cursor-pointer rounded-lg border-2 border-edge bg-background px-4 text-lead outline-none focus-visible:ring-3 focus-visible:ring-ring">
+                <option value={1}>{t.paceNormal}</option>
+                <option value={0.75}>{t.paceSlow}</option>
+              </select>
+            </label>
+          </div>
         <div className="flex flex-wrap gap-2">
           <Button type="submit"><Send />{t.runTest}</Button>
           <Button variant="outline" onClick={() => void replay()}><Play />{t.saved}</Button>
@@ -167,6 +178,32 @@ export function VoiceTest({ lang, scores, auditions, onWake, onPlay, onListen }:
             </tbody>
           </table>
           <p className="max-w-[44ch] text-muted-foreground">{t.auditionNote}</p>
+        </>
+      )}
+      {pace && pace.length > 0 && (
+        <>
+          <table className="w-full max-w-[34rem] text-left tabular-nums">
+            <caption className="pb-2 text-left text-muted-foreground">{t.paceTable}</caption>
+            <thead>
+              <tr className="border-b-2 border-edge align-bottom">
+                <th scope="col" className="py-2 font-semibold">{t.paceSpeaker}</th>
+                <th scope="col" className="py-2 pl-2 text-right font-semibold">{t.paceSpeed}</th>
+                <th scope="col" className="py-2 pl-2 text-right font-semibold">{t.paceScore}</th>
+                <td />
+              </tr>
+            </thead>
+            <tbody>
+              {pace.map((r) => (
+                <tr key={r.id}>
+                  <th scope="row" className="py-2 font-semibold">{speakerName(r.speaker)} <span className="font-normal text-muted-foreground">({r.model === 'latest' ? t.latest : 'v4 Flash'})</span></th>
+                  <td className="py-2 pl-2 text-right whitespace-nowrap">{r.pace}x</td>
+                  <td className={r.pct <= 36 ? 'py-2 pl-2 text-right text-rumour whitespace-nowrap' : 'py-2 pl-2 text-right whitespace-nowrap'}>{r.pct}%</td>
+                  <td className="py-1 pl-2 text-right"><Button variant="ghost" aria-label={`${t.hear}: ${speakerName(r.speaker)} ${r.pace}x`} onClick={() => { onWake(); onPlay(r.clip) }}><Play /></Button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="max-w-[44ch] text-muted-foreground">{t.paceNote}</p>
         </>
       )}
     </>

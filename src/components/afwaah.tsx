@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
 import { Button } from './ui/button'
 import { Call } from './call'
 import { Marks } from './marks'
-import { type AuditionRow, VoiceTest } from './voice-test'
+import { type AuditionRow, type PaceRow, VoiceTest } from './voice-test'
 import { type Mic, Whispering } from './whispering'
 
 const World = dynamic(() => import('./world/scene'), {
@@ -54,7 +54,7 @@ const SAMPLE: Turn[] = STORY.map(({ code, line, gloss }) => ({ code, tries: [], 
 type Problem = Stop | 'nomic' | 'nophoto'
 type Phase = 'home' | 'voice' | 'text' | 'waiting' | 'playing' | 'ended' | 'call' | 'test' | 'demo'
 
-export function Afwaah({ start = 'home', scores, auditions }: { start?: Phase; scores: Scores; auditions?: AuditionRow[] }) {
+export function Afwaah({ start = 'home', scores, auditions, pace }: { start?: Phase; scores: Scores; auditions?: AuditionRow[]; pace?: PaceRow[] }) {
   const [lang, setLang] = useState<Lang>('en')
   const [phase, setPhase] = useState<Phase>(start)
   const [turns, setTurns] = useState(SAMPLE)
@@ -268,7 +268,7 @@ export function Afwaah({ start = 'home', scores, auditions }: { start?: Phase; s
 
         <section className={cn('relative z-10 flex flex-col items-start gap-6 px-6 pb-12 lg:pointer-events-none lg:p-0 lg:*:pointer-events-auto', phase === 'demo' ? 'lg:w-[62%]' : 'lg:w-[38%]')}>
           {phase === 'test' ? (
-            <VoiceTest lang={lang} scores={scores} auditions={auditions} onWake={voice.wake} onPlay={voice.say} onListen={listenOnce} />
+            <VoiceTest lang={lang} scores={scores} auditions={auditions} pace={pace} onWake={voice.wake} onPlay={voice.say} onListen={listenOnce} />
           ) : phase === 'demo' ? (
             <>
               <h1 className="text-title font-bold text-balance lang-hi:leading-tight">{t.demoTitle}</h1>

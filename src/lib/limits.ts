@@ -40,13 +40,14 @@ export function refused(request: Request, largest: number): [Stop, number] | nul
 export const visitor = (request: Request) => request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local'
 
 /** Reads what a visitor typed and a language from a request, or says why not. `languages` holds the codes it may be. */
-export async function typed(request: Request, languages: object = TONGUES): Promise<{ text: string; code: string } | [Stop, number]> {
+export async function typed(request: Request, languages: object = TONGUES): Promise<{ text: string; code: string; pace?: number } | [Stop, number]> {
   const no = refused(request, 2_000)
   if (no) return no
   const body = await request.json().catch(() => null)
-  const [text, code] = [body?.text, body?.code]
+  const [text, code, pace] = [body?.text, body?.code, body?.pace]
   if (typeof text !== 'string' || text.trim().length < 5 || text.length > 100 || typeof code !== 'string' || !Object.hasOwn(languages, code)) return ['unclear', 400]
-  return { text: text.trim(), code }
+  const safePace = pace === 0.75 || pace === 1 ? pace : undefined
+  return { text: text.trim(), code, ...(safePace === undefined ? {} : { pace: safePace }) }
 }
 export const refuse = (stop: Stop, status: number) => Response.json({ stop }, { status, headers: { 'cache-control': 'no-store' } })
 /** One server's daily cap for each of the live features. */

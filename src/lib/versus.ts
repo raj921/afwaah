@@ -41,19 +41,19 @@ async function prepared(typed: string, code: string, signal: AbortSignal) {
 }
 
 /** Speaks a line once and has Saaras listen with no crowd, then in one crowd for each seed. */
-async function listen(line: string, code: string, model: string, seeds: number[], signal: AbortSignal, voice = speaker(model, toy(code))) {
-  const wav = Buffer.from(await speak(line, `${code}-IN`, named(model)!, voice, signal), 'base64')
+async function listen(line: string, code: string, model: string, seeds: number[], signal: AbortSignal, voice = speaker(model, toy(code)), pace?: number) {
+  const wav = Buffer.from(await speak(line, `${code}-IN`, named(model)!, voice, signal, pace), 'base64')
   const loud = seeds.map((seed) => crowd(wav, HARDEST, seeded(seed)))
   const [said, ...heard] = await Promise.all([wav, ...loud].map((sound) => hear(blob(sound), `${code}-IN`, signal)))
   return { said: said || line, heard, clip: `data:audio/wav;base64,${loud[0].toString('base64')}` }
 }
 
 /** Has each Bulbul version say a line in the same crowds. */
-async function everyVoice(line: string, code: string, crowds: number, signal: AbortSignal) {
+async function everyVoice(line: string, code: string, crowds: number, signal: AbortSignal, pace?: number) {
   const seeds = Array.from({ length: crowds }, newSeed)
   const goes = await Promise.all(MODELS.filter(named).map(async (model) => {
     try {
-      return { model, ...(await listen(line, code, model, seeds, signal)) }
+      return { model, ...(await listen(line, code, model, seeds, signal, undefined, pace)) }
     } catch (error) {
       // Preview access can end at any time, and the two public voices are still worth comparing.
       if (model !== LATEST) throw error
@@ -76,10 +76,10 @@ export async function trial(text: string, code: string, signal: AbortSignal): Pr
 }
 
 /** Has each Bulbul version say the visitor's line in the same loud crowd. */
-export async function versus(typed: string, code: string, signal: AbortSignal): Promise<Test> {
+export async function versus(typed: string, code: string, signal: AbortSignal, pace?: number): Promise<Test> {
   try {
     const line = await prepared(typed, code, signal)
-    const goes = await everyVoice(line, code, 1, signal)
+    const goes = await everyVoice(line, code, 1, signal, pace)
     return { line, goes: goes.map(({ heard, ...go }) => ({ ...go, heard: heard[0] })) }
   } catch (error) {
     return stopped(error)

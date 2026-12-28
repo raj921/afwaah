@@ -9,5 +9,5 @@ export async function POST(request: Request) {
   const ask = await typed(request)
   if (Array.isArray(ask)) return refuse(...ask)
   if (!mayRun(visitor(request), Date.now())) return refuse('busy', 429)
-  return Response.json(await versus(ask.text, ask.code, request.signal), { headers: { 'cache-control': 'no-store' } })
+  return Response.json(await versus(ask.text, ask.code, request.signal, ask.pace), { headers: { 'cache-control': 'no-store' } })
 }
