@@ -12,7 +12,7 @@ const QUESTIONS = {
 const storyChecks = (first: string) => ({
   same: yes('Do the lines marked "English" and "Local" say the same thing, with the same action and the same person?'),
   sense: yes('Is the line marked "English" a complete, grammatical sentence that a person could really say, even if what happens is silly or impossible?'),
-  who: yes('Is the one who acts in the line marked "English" the same one who acts in this line, even if what they do or what they do it to has changed: ' + JSON.stringify(first)),
+  who: yes('Ignoring pronouns: is the grammatical subject (who or what the sentence is about) in the line marked "English" the same named person, animal, or thing as in this line: ' + JSON.stringify(first)),
 })
 
 /** Sarvam Prism judges every line, the visitor's and each toy's, before anyone sees or hears it. A line is refused when any answer reaches `limit`. */
