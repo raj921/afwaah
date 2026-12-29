@@ -116,3 +116,13 @@ test('scores matches clean baseline by code and kind, and tolerates a missing cl
   ]
   expect(share(rows, (r) => r.under === 8)).toBeNull()
 })
+
+test('typed keeps only supported voice-test pace values', async () => {
+  const { typed } = await import('@/lib/limits')
+  const ask = (pace: unknown) => typed(post(JSON.stringify({ ...LINE, pace })))
+  expect(await ask(0.75)).toEqual({ ...LINE, pace: 0.75 })
+  expect(await ask(1)).toEqual({ ...LINE, pace: 1 })
+  expect(await ask(0.1)).toEqual(LINE)
+  expect(await ask('0.75')).toEqual(LINE)
+  expect(await ask(undefined)).toEqual(LINE)
+})

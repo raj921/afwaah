@@ -8,6 +8,13 @@ Whisper one harmless line, or show a photo. Six toys pass it on through a noisy 
 
 **Track:** Beta Testers, Sarvam Year-End Hackathon.
 
+## Try it in 60 seconds
+
+- Play a 6-language rumour, whisper or upload a photo, then ring the news anchor: [afwaah.vercel.app](https://afwaah.vercel.app)
+- Hear the saved Tamil `8:35` bug, speaker auditions, and 6 playable pace clips (no key needed): [afwaah.vercel.app/test](https://afwaah.vercel.app/test)
+- Watch the 83-second demo in English or dubbed Hindi (Content Studio): [afwaah.vercel.app/demo](https://afwaah.vercel.app/demo)
+- Read the full transcripts, caveats, and repro commands: [FEEDBACK.md](FEEDBACK.md)
+
 ## State
 
 Live: [afwaah.vercel.app](https://afwaah.vercel.app). Demo video, 83 seconds: [in English or Hindi on the site](https://afwaah.vercel.app/demo), or on X [in English](https://x.com/RajKuma39078041/status/2136428337535029293) and [dubbed into Hindi](https://x.com/RajKuma39078041/status/2136531918216900854).
