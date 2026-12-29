@@ -3,7 +3,7 @@ import { Afwaah } from '@/components/afwaah'
 import { type Row, scores } from '@/lib/scores'
 import results from '../../../stress/results.json'
 
-const TITLE = 'Afwaah: the demo in 83 seconds'
+const TITLE = 'Afwaah: the demo in two and a half minutes'
 const DESCRIPTION = 'How one harmless line becomes a rumour in six Indian languages. The narrator speaks English or Hindi.'
 
 export const metadata: Metadata = {

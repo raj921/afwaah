@@ -11,13 +11,13 @@ Whisper one harmless line, or show a photo. Six toys pass it on through a noisy 
 ## Try it in 60 seconds
 
 - Play a 6-language rumour, whisper or upload a photo, then ring the news anchor: [afwaah.vercel.app](https://afwaah.vercel.app)
-- Hear the saved Tamil `8:35` bug, speaker auditions, and 6 playable pace clips (no key needed): [afwaah.vercel.app/test](https://afwaah.vercel.app/test)
-- Watch the 83-second demo in English or dubbed Hindi (Content Studio): [afwaah.vercel.app/demo](https://afwaah.vercel.app/demo)
+- Hear a Tamil bus time get lost in the crowd, and see what brings it back (no key needed): [afwaah.vercel.app/test](https://afwaah.vercel.app/test)
+- Watch the two-and-a-half-minute demo in English or dubbed Hindi (Content Studio): [afwaah.vercel.app/demo](https://afwaah.vercel.app/demo)
 - Read the full transcripts, caveats, and repro commands: [FEEDBACK.md](FEEDBACK.md)
 
 ## State
 
-Live: [afwaah.vercel.app](https://afwaah.vercel.app). Demo video, 83 seconds: [in English or Hindi on the site](https://afwaah.vercel.app/demo), or on X [in English](https://x.com/RajKuma39078041/status/2136428337535029293) and [dubbed into Hindi](https://x.com/RajKuma39078041/status/2136531918216900854).
+Live: [afwaah.vercel.app](https://afwaah.vercel.app). Demo video, two and a half minutes: [in English or Hindi on the site](https://afwaah.vercel.app/demo), or the first 83-second cut on X [in English](https://x.com/RajKuma39078041/status/2136428337535029293) and [dubbed into Hindi](https://x.com/RajKuma39078041/status/2136531918216900854).
 
 You can whisper a line, type it, or use a photo of a headline, a sign or anything else, and the whole chain runs live on Sarvam. There is also a sample story that needs no key: its six lines were written by hand, spoken by Bulbul, and checked with Saaras.
 
@@ -41,11 +41,12 @@ The first version was built between 22 and 24 December, before the hackathon ope
 
 Full write-up with exact transcripts, caveats, and commands: [FEEDBACK.md](FEEDBACK.md).
 
-- At +8 dB, Tamil dropped to 58% (`15/26`) on Sarvam's latest TTS model, down from 69% (`18/26`) on Bulbul v4 Flash and 50% (`13/26`) on v3. `ta/mixed` fell 28.6 points (`5/7` to `3/7`).
-- On the Tamil line "Bus number 47 at 8:35", the latest model got the bus number or time wrong in two separate runs: `04:47` and `08:10` in `stress/results.json`, and `8:30` three times (`2/7`) in the playable saved test on [/test](https://afwaah.vercel.app/test). v4 Flash kept both `47` and `8:35` (`6/7`). In Hindi, the latest model flipped `47` to `43`. In Telugu, Bulbul v3 dropped to `8/25` (32%).
-- In eight speaker auditions checked in four fresh crowds (`stress/auditions.json`), the starting speaker averaged 74.8%, the winner averaged 85.0%, and the winner repeated twice hit 95.2%. Two of eight winners did worse in the fresh crowds (`ta/plain`, `mr/plain`). Hindi speaker `ashok_hi_character` won `ta/numbers` (+50.0 points), reading the line in 8.00 seconds vs 4.88 to 5.68 seconds for native Tamil speakers.
+- **In a loud crowd, the minutes get lost first.** We recorded the Tamil line "Bus number 47 at 8:35" eight times with v4 Flash and eight times with Sarvam's latest TTS model, and played each in four crowds (`stress/bus.json`). With no crowd, all 16 recordings were right. In the crowd, the bus number got through 54 times out of 64, and the time only 36.
+- **Saying the time twice brought most of it back.** The time then got through 58 times out of 64, and the number and time together went from 33 to 52. The two voices swapped places between batches, so we don't call either one better at this.
+- Tamil was the hardest language at this noise level: 50% of words got through on v3, 69% on v4 Flash and 58% on the latest model. That is one recording per line, so read it as a hint.
+- In eight speaker auditions (`stress/auditions.json`), the first speaker got 75% of words through, the winner 85%, and the winner said twice 95%. Two of the eight winners did worse in new crowds.
 - At +10 dB on the 18 Test your ears clips (`src/lib/ears.json`), Saaras caught `73/117` words (62.4%): Hindi 83%, Bengali 85%, Kannada and Marathi 63%, Telugu 61%, and Tamil `2/18` (11%).
-- In a follow-up pace test on that Tamil bus line (`stress/pace.json`, four seeded crowds at +8 dB), we ran it twice (27 Dec and 28 Dec, playable clips live on [/test](https://afwaah.vercel.app/test)). Two results held in both runs: slowing the latest model to `0.65` dropped it to 25% (`7/28`), and Hindi speaker `ashok_hi_character` at normal `pace: 1.0` won both runs (82% on 27 Dec, and 4 of 4 crowds right on both `47` and `8:35` on 28 Dec, 80% literal because two crowds formatted the time as `08:35`). You can also switch between `1.0x` and `0.75x` in the live voice test.
+- Slowing the latest model down to 0.65x made the same Tamil line worse in both of our runs (25% of words each time). Ashok, a Hindi speaker, read it best in both. All six clips play on [/test](https://afwaah.vercel.app/test) without a key.
 
 ![Tamil was the hardest to hear in a crowd](docs/voice-test.png)
 ![My test picked the wrong winner](docs/audition.png)
@@ -104,7 +105,7 @@ The sample recordings are in `public/voices`. `npm run voices` makes them again.
 
 `npm run stress -- bulbul:v3 bulbul:v4-flash` speaks 24 test lines with each voice model, buries them in the same crowd, and counts the words Saaras can still make out. Add `--kinds plain` for a small run. It uses credits. Add `latest` to include Sarvam's latest TTS model, with its name in `LATEST_VOICE_MODEL` in `.env`. Finished lines are kept in `stress/results.json`, so a rerun only pays for what is missing.
 
-`npm run auditions` runs the page's audition on eight lines and saves `stress/auditions.json`. `npm run sample` records the saved voice test again. `npm run ears` makes the clips for Test your ears. All three use credits.
+`npm run auditions` runs the page's audition on eight lines and saves `stress/auditions.json`. `npm run sample` records the saved voice test again. `npm run ears` makes the clips for Test your ears. `npm run bus` repeats the Tamil bus test, and `npm run subject` checks on 28 known lines that Prism can tell when a story has slid to someone else. All of these use credits.
 
 `npm run dub -- narration.wav hi-IN out` dubs a recording or video with Sarvam's Dubbing API and saves the new voice and its subtitles. It costs about ₹40 a minute. For the demo, only the narrator was dubbed: the toys keep their own languages. The Hindi captions in `public/demo/hi.vtt` also come from the dub, with product names and numbers tidied by hand.
 

@@ -53,6 +53,7 @@ export function Call({ lang, rumour, truth, voice, onBack }: { lang: Lang; rumou
           ))}
         </ol>
       )}
+      {stage !== 'ringing' && !said.some((s) => s.role === 'user') && <p className="max-w-[44ch] text-lead text-muted-foreground">{stage === 'live' ? t.callTurn : t.callQuiet}</p>}
       <div className="flex flex-wrap gap-2">
         {stage === 'over' ? (
           <>

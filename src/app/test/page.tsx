@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Afwaah } from '@/components/afwaah'
 import { type Row, scores } from '@/lib/scores'
 import auditions from '../../../stress/auditions.json'
+import bus from '../../../stress/bus.json'
 import pace from '../../../stress/pace.json'
 import results from '../../../stress/results.json'
 
@@ -26,5 +27,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <Afwaah start="test" scores={scores(results as Row[])} auditions={auditions} pace={pace.runs} />
+  return <Afwaah start="test" scores={scores(results as Row[])} auditions={auditions} pace={pace.runs} bus={bus.runs} />
 }

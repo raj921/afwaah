@@ -15,14 +15,16 @@ import { Button } from './ui/button'
 const SAVED = '/voices/test/sample.json'
 type Found = { text: string; code: string; goes: Go[]; steps?: Step[] }
 export type AuditionRow = { code: string; kind: string; line: string; first: string; best: string; before: number; after: number; twice: number }
+export type BusRow = { said: string; listens: number; bus: number; time: number; both: number }
 export type PaceRow = { id: string; model: string; speaker: string; pace: number; seconds: number; kept: number; total: number; pct: number; clip: string }
 
 const pct = (share: number) => Math.round(share * 100)
 const avg = (rows: AuditionRow[], pick: (r: AuditionRow) => number) => pct(rows.reduce((sum, r) => sum + pick(r), 0) / rows.length)
+const total = (rows: BusRow[], said: string, key: 'bus' | 'time' | 'both') => rows.filter((r) => r.said === said).reduce((sum, r) => sum + r[key], 0)
 const speakerName = (id: string) => id[0].toUpperCase() + id.slice(1, id.indexOf('_'))
 
 /** Anyone can put the Bulbul versions in the same crowd, with their own line, and hear and see what is left. */
-export function VoiceTest({ lang, scores, auditions, pace, onWake, onPlay, onListen }: { lang: Lang; scores: Scores; auditions?: AuditionRow[]; pace?: PaceRow[]; onWake: () => void; onPlay: (clip: string) => void; onListen: (clip: string) => Promise<boolean> }) {
+export function VoiceTest({ lang, scores, auditions, pace, bus, onWake, onPlay, onListen }: { lang: Lang; scores: Scores; auditions?: AuditionRow[]; pace?: PaceRow[]; bus?: BusRow[]; onWake: () => void; onPlay: (clip: string) => void; onListen: (clip: string) => Promise<boolean> }) {
   const t = COPY[lang]
   const [line, setLine] = useState<string | null>(null)
   const [code, setCode] = useState('hi')
@@ -130,6 +132,31 @@ export function VoiceTest({ lang, scores, auditions, pace, onWake, onPlay, onLis
         <Button variant="outline" onClick={() => setEars(true)}><Ear />{t.earsOpen}</Button>
         <Button variant="outline" onClick={() => setAdvising(true)}><Bot />{t.appOpen}</Button>
       </div>
+      {bus && (
+        <section className="flex w-full max-w-[34rem] flex-col gap-2">
+          <h2 className="text-line font-semibold">{t.busTitle}</h2>
+          <p className="max-w-[44ch]">{t.busLede}</p>
+          <table className="w-full text-left tabular-nums">
+            <caption className="pb-2 text-left text-muted-foreground">{t.busTable}</caption>
+            <thead>
+              <tr className="border-b-2 border-edge align-bottom">
+                <td />
+                <th scope="col" className="py-2 pl-4 text-right font-semibold">{t.busOnce}</th>
+                <th scope="col" className="py-2 pl-4 text-right font-semibold">{t.busTwice}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {([['bus', t.busNumber], ['time', t.busTime], ['both', t.busBoth]] as const).map(([key, label]) => (
+                <tr key={key} className={key === 'both' ? 'border-t-2 border-edge font-semibold' : undefined}>
+                  <th scope="row" className="py-2 font-semibold">{label}</th>
+                  {['once', 'twice'].map((said) => <td key={said} className="py-2 pl-4 text-right">{total(bus, said, key)}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="max-w-[44ch] text-muted-foreground">{t.busNote}</p>
+        </section>
+      )}
       <table className="w-full max-w-[34rem] text-left tabular-nums">
         <caption className="pb-2 text-left text-muted-foreground">{t.table}</caption>
         <thead>

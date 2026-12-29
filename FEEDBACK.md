@@ -2,7 +2,7 @@
 
 Track: Beta Testers, Sarvam Year-End Hackathon.
 Live site: [afwaah.vercel.app](https://afwaah.vercel.app), [voice test](https://afwaah.vercel.app/test), [demo](https://afwaah.vercel.app/demo).
-Saved runs: [`stress/results.json`](stress/results.json) (288 rows, 24 lines, 3 models, 4 noise levels), [`stress/auditions.json`](stress/auditions.json) (8 lines, 4 held-out crowds), [`src/lib/ears.json`](src/lib/ears.json) (18 clips, +10 dB), [`public/voices/test/sample.json`](public/voices/test/sample.json) (playable Tamil audio).
+Saved runs: [`stress/results.json`](stress/results.json) (288 rows, 24 lines, 3 models, 4 noise levels), [`stress/bus.json`](stress/bus.json) (32 recordings, 128 listens in a crowd), [`stress/auditions.json`](stress/auditions.json) (8 lines, 4 held-out crowds), [`src/lib/ears.json`](src/lib/ears.json) (18 clips, +10 dB), [`public/voices/test/sample.json`](public/voices/test/sample.json) (playable Tamil audio).
 
 Each language has four lines, written by me and not yet checked by native speakers. The preview TTS model is called "Sarvam's latest TTS model" throughout so its internal name stays private.
 
@@ -10,7 +10,7 @@ Each language has four lines, written by me and not yet checked by native speake
 
 | Finding | Priority | Product | Result | Command |
 | --- | --- | --- | --- | --- |
-| Tamil bus number and time changed in two runs | High | Latest TTS model, Saaras | `stress`: `47` to `04:47`, `8:35` to `08:10`. `sample.json`: `8:35` to `8:30` three times (`2/7` vs `6/7` for v4 Flash) | `npm run sample` |
+| In a loud crowd, Tamil bus times lose their minutes | High | Bulbul v4 Flash, latest TTS model, Saaras | Time right in 36 of 64 listens, bus number in 54. Said twice, the time was right in 58 | `npm run bus` |
 | Tamil code-mixed drop and Hindi digit change | High | Latest TTS model, Saaras | `ta/mixed` dropped 28.6 points (`5/7` to `3/7`). `hi/numbers` heard `43` instead of `47` (`6/7` vs `7/7`) | `npm run stress -- bulbul:v4-flash latest` |
 | Bulbul v3 Telugu drop at +8 dB | Medium | Bulbul v3 | Telugu `8/25` (32%) vs v4 Flash `22/25` (88%) and latest `24/25` (96%) | `npm run stress -- bulbul:v3 bulbul:v4-flash latest` |
 | Speaker auditions pick winners that lose later | Medium | Bulbul speaker selection | 8-line mean: 74.8% to 85.0% to 95.2% (twice). 2 of 8 did worse on fresh crowds. `ashok_hi_character` won `ta/numbers` (+50.0 points, 8.00s vs 4.88 to 5.68s) | `npm run auditions` |
@@ -42,27 +42,34 @@ By line kind at +8 dB: plain was 61% / 95% / 98%, excited was 77% / 83% / 90%, m
 
 ![Tamil was the hardest to hear in a crowd](docs/voice-test.png)
 
-## 1. Tamil bus number and time changed in two runs
+## 1. In a loud crowd, the minutes get lost first
 
-On the same Tamil line (`47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.`, "Bus number 47 arrives at 8:35 in the morning"), Sarvam's latest TTS model got the number or time wrong in two separate runs. Bulbul v4 Flash kept both values in both runs.
+The line is `47 எண் பேருந்து காலை 8:35 மணிக்கு வரும்.` ("Bus number 47 arrives at 8:35 in the morning"). Each voice recorded it eight times with the same speaker, and Saaras listened to every recording in four crowds at +8 dB. Then we did the same with the time said twice (`... வரும். காலை 8:35 மணிக்கு.`). Everything is in [`stress/bus.json`](stress/bus.json).
 
-In `stress/results.json` at +8 dB:
-- `bulbul:v3` (`5/7`): `"47 எண் பேருந்து காலை 8:35 நிமிடம் புறப்படும்."` (kept `47` and `8:35`).
-- `bulbul:v4-flash` (`3/7` literal): `"47 என்று காலை 8 மணி 35 நிமிடம் மணிக்கு."` (kept `47` and the exact time 8:35; lost 1 point only because `08:35` became words).
-- `latest` (`3/7`): `"04:47 மணி நேரம் காலை 08:10 மணிக்கு மீண்டும் வரும்."` (`47` became `04:47`, and `08:35` became `08:10`).
+| Voice | Line | Bus number right | Time right | Both right |
+| --- | --- | ---: | ---: | ---: |
+| Bulbul v4 Flash | Time once | 29 of 32 | 22 of 32 | 20 of 32 |
+| Bulbul v4 Flash | Time twice | 30 of 32 | 29 of 32 | 27 of 32 |
+| Sarvam's latest TTS model | Time once | 25 of 32 | 14 of 32 | 13 of 32 |
+| Sarvam's latest TTS model | Time twice | 27 of 32 | 29 of 32 | 25 of 32 |
+| Both voices | Time once | 54 of 64 | 36 of 64 | 33 of 64 |
+| Both voices | Time twice | 57 of 64 | 58 of 64 | 52 of 64 |
 
-In the saved playable test (`public/voices/test/sample.json`, +8 dB):
-- `bulbul:v3` (`3/7`, 43%, 4.27s): `"47 என்று ஒரு காலை 8 மணிக்குள் உங்களை என்னிடம் சந்திக்கவும்."`
-- `bulbul:v4-flash` (`6/7`, 86%, 5.76s): `"47 எம் பேருந்து காலை 8:35 நிமிடம் மணிக்கு வரும்."` (kept `47` and `8:35`).
-- `latest` (`2/7`, 29%, 5.52s): `"47, 8:30, காலை 8:30, 8:30 மணி."` (`08:35` became `8:30`, repeated three times).
+- With no crowd, all 32 recordings came back with the right number and the right time. The voices say it correctly, and the crowd does the damage.
+- The hour usually survives. 8:35 comes back as 8:05, 8:15 or 8:30, or as just 8. Those sound like normal bus times, so nobody would notice.
+- A time counts as right in the "twice" rows if either mention came through.
+- This does not show that one voice is better. In an earlier batch the same day, with the time said once, v4 Flash got both right 10 times out of 32 and the latest model 15. In the saved batch it was 20 and 13.
+- An earlier version of this report said the latest model got this line wrong and v4 Flash did not. That came from single recordings, and this larger test does not support it.
 
-A wrong bus time sounds completely normal to a listener, with no pause or error. It would help to run noise tests focused on Tamil digits and clock times on Bulbul and Saaras before recommending the latest model over `bulbul:v4-flash`.
+What would help: a way to make Bulbul stress or slow down only the digits, and a confidence score on numbers from Saaras, so an app knows when to ask again. Until then, say the time twice.
 
 ## 2. Why Tamil landed at 58%, plus one Hindi digit change
 
 At +8 dB in Tamil, the latest model fell from `bulbul:v4-flash`'s `18/26` (69.2%) to `15/26` (57.7%, rounded to 58%). Bulbul v3 got `13/26` (50.0%).
 
-Here is every Tamil line at +8 dB:
+These are single recordings, and section 1 shows how much one recording can differ from the next, so treat them as examples and not as a ranking.
+
+Here are three of the four Tamil lines at +8 dB:
 - `ta/mixed` dropped 28.6 points, the biggest drop from v4 Flash to latest in the whole run. v4 Flash scored `5/7` (`"என் லேப்டாப் அப்டேட் பிறகு ரொம்ப ஸ்லோவாக இருக்கு."`). The latest model scored `3/7` (`"என் லேப்டாப் பட்டி எனக்கு ரொம்ப ஸ்லோவா இருக்குது."`), turning "update" (`அப்டேட்`) into `பட்டி` and "after" (`பிறகு`) into `எனக்கு`. v3 dropped to `1/7` (14%).
 - `ta/plain` dropped 14.3 points. v4 Flash got `7/7` (`வீட்டுக்காரர்` and `வாங்கினார்` shifted endings slightly, but still scored 0.846 and 0.800 against the 0.7 threshold). The latest model got `6/7`, dropping `நேற்று` ("yesterday").
 - `ta/excited` gave all three models `3/5` because of a spacing change, not lost audio. The clean transcript was `"அடடா, நம்ம அணி ஜெயித்து விட்டது."` (5 words), and the noisy listen joined the last two words into `"ஜெயித்துவிட்டது."` (4 words). That scored 0.6957 against 0.7, so both words counted as missed.
@@ -157,6 +164,7 @@ All numbers above come from `stress/results.json`, `stress/auditions.json`, `src
 
 ```bash
 npm run stress -- bulbul:v3 bulbul:v4-flash latest
+npm run bus
 npm run auditions
 npm run ears
 npm run sample

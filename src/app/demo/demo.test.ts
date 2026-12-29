@@ -2,7 +2,7 @@ import { readFileSync, statSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { COPY } from '@/lib/story'
 
-const LENGTH = 83
+const LENGTH = 151
 const seconds = (t: string) => t.split(':').reduce((sum, part) => sum * 60 + Number(part), 0)
 
 test.each(Object.keys(COPY))('the demo in %s has a video, a poster, and captions that run in order', (lang) => {
